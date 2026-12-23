@@ -838,6 +838,119 @@
       ]
     },
     {
+      "id": 103,
+      "type": 3,
+      "title": "Gitea + PostgreSQL",
+      "description": "Deploys two services on Docker Standalone: rootless Gitea for Git hosting and a private PostgreSQL 18 database. Named volumes persist repositories, Gitea configuration and database data. HTTPS uses your existing Traefik; PostgreSQL has no published port.",
+      "note": "For new installations. Point the public hostname to Traefik and select its external Docker network, HTTPS entrypoint and certificate resolver. Only Git SSH publishes a host port (2222 by default, mapped to container port 22). Supply separate application and PostgreSQL administrator passwords. The web installer is locked and public registration is disabled by default; create the first Gitea administrator using the CLI.",
+      "categories": [
+        "Development",
+        "Source control",
+        "Git"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/joseagrc/portainer-templates/main/stacks/gitea/logo/logo.png",
+      "repository": {
+        "url": "https://github.com/joseagrc/portainer-templates",
+        "stackfile": "stacks/gitea-postgres/docker-compose.yml"
+      },
+      "env": [
+        {
+          "name": "COMPOSE_PROJECT_NAME",
+          "label": "Unique stack and router name",
+          "default": "gitea-postgres"
+        },
+        {
+          "name": "GITEA_URL",
+          "label": "Public DNS hostname (required; no scheme, path or port)"
+        },
+        {
+          "name": "NETWORK",
+          "label": "Existing external network shared with Traefik",
+          "default": "proxy"
+        },
+        {
+          "name": "TRAEFIK_ENTRYPOINT",
+          "label": "Traefik HTTPS entrypoint",
+          "default": "websecure"
+        },
+        {
+          "name": "TRAEFIK_CERT_RESOLVER",
+          "label": "Configured Traefik certificate resolver",
+          "default": "letsencrypt"
+        },
+        {
+          "name": "GITEA_SSH_PORT",
+          "label": "Public Git SSH port",
+          "description": "Choose a free host port. Gitea advertises this port in SSH clone URLs and always listens on port 22 inside the container.",
+          "default": "2222"
+        },
+        {
+          "name": "GITEA_IMAGE",
+          "label": "Rootless Gitea image repository",
+          "default": "docker.gitea.com/gitea"
+        },
+        {
+          "name": "GITEA_TAG",
+          "label": "Pinned rootless Gitea version",
+          "default": "28.5.0-rootless"
+        },
+        {
+          "name": "DATABASE_IMAGE",
+          "label": "Official PostgreSQL image repository",
+          "default": "postgres"
+        },
+        {
+          "name": "DATABASE_TAG",
+          "label": "Pinned PostgreSQL 18 image tag",
+          "default": "18.7-alpine"
+        },
+        {
+          "name": "DATABASE_NAME",
+          "label": "Application database (first initialization)",
+          "default": "gitea"
+        },
+        {
+          "name": "DATABASE_USERNAME",
+          "label": "Application role (not postgres; first initialization)",
+          "default": "gitea"
+        },
+        {
+          "name": "DATABASE_PASSWORD",
+          "label": "Unique generated application database password (required)"
+        },
+        {
+          "name": "DATABASE_ADMIN_PASSWORD",
+          "label": "Separate generated PostgreSQL administrator password (required)"
+        },
+        {
+          "name": "APP_NAME",
+          "label": "Site title",
+          "default": "Gitea"
+        },
+        {
+          "name": "TZ",
+          "label": "Time zone",
+          "default": "America/Santo_Domingo"
+        },
+        {
+          "name": "DISABLE_REGISTRATION",
+          "label": "Disable public registration",
+          "default": "true"
+        },
+        {
+          "name": "REQUIRE_SIGNIN_VIEW",
+          "label": "Require login to view the instance",
+          "default": "true"
+        },
+        {
+          "name": "GITEA_LOG_LEVEL",
+          "label": "Gitea log level",
+          "default": "Info"
+        }
+      ]
+    },
+    {
       "id": 4,
       "type": 3,
       "title": "Gitea",

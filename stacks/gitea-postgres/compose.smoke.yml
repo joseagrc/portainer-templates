@@ -1,0 +1,24 @@
+# Test overlay only: no host ports, external networks or persistent data.
+services:
+  db:
+    restart: "no"
+    volumes: !override
+      - type: tmpfs
+        target: /var/lib/postgresql
+  gitea:
+    restart: "no"
+    ports: !reset []
+    tmpfs:
+      - /tmp
+    volumes: !override
+      - type: tmpfs
+        target: /var/lib/gitea
+        tmpfs: {mode: 01777}
+      - type: tmpfs
+        target: /etc/gitea
+        tmpfs: {mode: 01777}
+    labels:
+      traefik.enable: "false"
+networks:
+  proxy: !override
+    internal: true

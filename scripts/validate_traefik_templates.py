@@ -32,6 +32,7 @@ ALLOW_HOST_PORT_TEMPLATES = {
     "pi-hole",
     "gitlab-ce",
     "gitea",
+    "gitea-postgres",  # Direct Git SSH only; HTTP remains behind Traefik.
     "forgejo",
     "gnuhealth",
     "macos",

@@ -1,0 +1,156 @@
+name: ${COMPOSE_PROJECT_NAME:-gitea-postgres}
+
+x-defaults: &defaults
+  restart: unless-stopped
+  logging:
+    driver: local
+    options:
+      max-size: "20m"
+      max-file: "5"
+      compress: "true"
+
+services:
+  db:
+    <<: *defaults
+    image: ${DATABASE_IMAGE:-postgres}:${DATABASE_TAG:-18.7-alpine}
+    networks:
+      internal:
+        aliases:
+          - "${COMPOSE_PROJECT_NAME:-gitea-postgres}-db"
+    volumes:
+      - db:/var/lib/postgresql
+    configs:
+      - source: init_app_role
+        target: /docker-entrypoint-initdb.d/10-gitea.sql
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:-gitea}
+      POSTGRES_USER: postgres
+      APP_DB_USER: ${DATABASE_USERNAME:-gitea}
+      APP_DB_PASSWORD: ${DATABASE_PASSWORD:?Database password required}
+      POSTGRES_PASSWORD: ${DATABASE_ADMIN_PASSWORD:?Separate PostgreSQL administrator password required}
+      TZ: ${TZ:-America/Santo_Domingo}
+    healthcheck:
+      # Use the service address, not a local socket or loopback trust rule.
+      test:
+        - CMD-SHELL
+        - |
+          flags=$$(PGPASSWORD="$$APP_DB_PASSWORD" psql -XwAt \
+            -h "${COMPOSE_PROJECT_NAME:-gitea-postgres}-db" -U "$$APP_DB_USER" -d "$$POSTGRES_DB" \
+            -v ON_ERROR_STOP=1 -c "SELECT pg_get_userbyid(datdba) = current_user,
+              has_schema_privilege(current_user, 'public', 'USAGE'),
+              has_schema_privilege(current_user, 'public', 'CREATE')
+              FROM pg_database WHERE datname = current_database()" 2>/dev/null) || flags=''
+          case "$$flags" in
+            't|t|t') exit 0 ;;
+            [tf]'|'[tf]'|'[tf])
+              case "$$flags" in f*) echo 'application role is not the database owner' >&2 ;; esac
+              case "$$flags" in ?'|f|'?) echo 'missing USAGE on public schema' >&2 ;; esac
+              case "$$flags" in *'|f') echo 'missing CREATE on public schema' >&2 ;; esac ;;
+            *) echo 'database connection or query failed' >&2 ;;
+          esac
+          exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  gitea:
+    <<: *defaults
+    image: ${GITEA_IMAGE:-docker.gitea.com/gitea}:${GITEA_TAG:-28.5.0-rootless}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # Allow non-root SSH on 22 in this container's network namespace only.
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: "22"
+    networks:
+      - proxy
+      - internal
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - data:/var/lib/gitea
+      - config:/etc/gitea
+    environment:
+      TZ: ${TZ:-America/Santo_Domingo}
+
+      # Application
+      GITEA__DEFAULT__APP_NAME: ${APP_NAME:-Gitea}
+      GITEA__DEFAULT__RUN_MODE: prod
+
+      # Database
+      GITEA__database__DB_TYPE: postgres
+      GITEA__database__HOST: "${COMPOSE_PROJECT_NAME:-gitea-postgres}-db:5432"
+      GITEA__database__NAME: ${DATABASE_NAME:-gitea}
+      GITEA__database__USER: ${DATABASE_USERNAME:-gitea}
+      GITEA__database__PASSWD: ${DATABASE_PASSWORD}
+
+      # Disable the web installer; provision the first administrator via the CLI.
+      GITEA__security__INSTALL_LOCK: "true"
+      GITEA__service__DISABLE_REGISTRATION: ${DISABLE_REGISTRATION:-true}
+      GITEA__service__REQUIRE_SIGNIN_VIEW: ${REQUIRE_SIGNIN_VIEW:-true}
+      GITEA__log__LEVEL: ${GITEA_LOG_LEVEL:-Info}
+
+      # Server
+      GITEA__server__DOMAIN: ${GITEA_URL:?Gitea domain required}
+      GITEA__server__ROOT_URL: https://${GITEA_URL}/
+      GITEA__server__HTTP_PORT: 3000
+      GITEA__server__START_SSH_SERVER: "true"
+      GITEA__server__SSH_DOMAIN: ${GITEA_URL}
+      GITEA__server__SSH_PORT: ${GITEA_SSH_PORT:-2222}
+      GITEA__server__SSH_LISTEN_PORT: 22
+
+    ports:
+      - "${GITEA_SSH_PORT:-2222}:22"
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=${NETWORK:-proxy}"
+      - "traefik.http.routers.${COMPOSE_PROJECT_NAME:-gitea-postgres}.rule=Host(`${GITEA_URL}`)"
+      - "traefik.http.routers.${COMPOSE_PROJECT_NAME:-gitea-postgres}.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}"
+      - "traefik.http.routers.${COMPOSE_PROJECT_NAME:-gitea-postgres}.tls=true"
+      - "traefik.http.routers.${COMPOSE_PROJECT_NAME:-gitea-postgres}.tls.certresolver=${TRAEFIK_CERT_RESOLVER:-letsencrypt}"
+      - "traefik.http.routers.${COMPOSE_PROJECT_NAME:-gitea-postgres}.service=${COMPOSE_PROJECT_NAME:-gitea-postgres}"
+      - "traefik.http.services.${COMPOSE_PROJECT_NAME:-gitea-postgres}.loadbalancer.server.port=3000"
+
+networks:
+  proxy:
+    name: ${NETWORK:-proxy}
+    external: true
+
+  internal:
+    internal: true
+
+volumes:
+  db:
+  data:
+  config:
+
+# Runs only on first initialization of an empty PostgreSQL volume.
+configs:
+  init_app_role:
+    content: |
+      \getenv app_user APP_DB_USER
+      \getenv app_password APP_DB_PASSWORD
+      \getenv app_db POSTGRES_DB
+      BEGIN;
+      -- Duplicate/reserved role errors remain visible without carrying a password.
+      CREATE ROLE :"app_user" LOGIN;
+      ALTER DATABASE :"app_db" OWNER TO :"app_user";
+      -- Scope statement/error/duration logging changes to this bootstrap transaction.
+      SET LOCAL log_statement = 'none';
+      SET LOCAL log_min_error_statement = 'panic';
+      SET LOCAL log_min_duration_statement = -1;
+      SET LOCAL log_min_duration_sample = -1;
+      SET LOCAL log_transaction_sample_rate = 0;
+      ALTER ROLE :"app_user" PASSWORD :'app_password';
+      COMMIT;
