@@ -858,75 +858,89 @@
         {
           "name": "COMPOSE_PROJECT_NAME",
           "label": "Unique stack and router name",
-          "default": "gitea-postgres"
+          "default": "gitea-postgres",
+          "description": "Use a unique lowercase name such as team-git. Keep it unchanged on updates so Compose reuses the same volumes."
         },
         {
           "name": "GITEA_URL",
-          "label": "Public DNS hostname (required; no scheme, path or port)"
+          "label": "Public DNS hostname (required; no scheme, path or port)",
+          "description": "If users will visit https://git.example.com, enter git.example.com. Replace it with your hostname pointing to Traefik; omit https://, paths and ports."
         },
         {
           "name": "NETWORK",
           "label": "Existing external network shared with Traefik",
-          "default": "proxy"
+          "default": "proxy",
+          "description": "Enter the exact name of the existing Docker network that Traefik uses, for example proxy. This is not a hostname."
         },
         {
           "name": "TRAEFIK_ENTRYPOINT",
           "label": "Traefik HTTPS entrypoint",
-          "default": "websecure"
+          "default": "websecure",
+          "description": "Use the HTTPS entrypoint name from your Traefik configuration, for example websecure, not the port number 443."
         },
         {
           "name": "TRAEFIK_CERT_RESOLVER",
           "label": "Configured Traefik certificate resolver",
-          "default": "letsencrypt"
+          "default": "letsencrypt",
+          "description": "Use the certificate resolver name configured in Traefik, for example letsencrypt. This field does not create a resolver."
         },
         {
           "name": "GITEA_SSH_PORT",
           "label": "Public Git SSH port",
-          "description": "Choose a free host port. Gitea advertises this port in SSH clone URLs and always listens on port 22 inside the container.",
+          "description": "Choose a free TCP port on the host, for example 2222. Gitea advertises it in SSH clone URLs; the container still listens on port 22.",
           "default": "2222"
         },
         {
           "name": "GITEA_IMAGE",
           "label": "Rootless Gitea image repository",
-          "default": "docker.gitea.com/gitea"
+          "default": "docker.gitea.com/gitea",
+          "description": "Use the Gitea image repository without a tag, for example docker.gitea.com/gitea. Select the rootless tag in the next field."
         },
         {
           "name": "GITEA_TAG",
           "label": "Pinned rootless Gitea version",
-          "default": "28.5.0-rootless"
+          "default": "28.5.0-rootless",
+          "description": "Use a specific release tag ending in -rootless. Keep the supplied tag unless you are performing a tested upgrade."
         },
         {
           "name": "DATABASE_IMAGE",
           "label": "Official PostgreSQL image repository",
-          "default": "postgres"
+          "default": "postgres",
+          "description": "Use the PostgreSQL image repository without a tag, for example postgres. Set the version separately below."
         },
         {
           "name": "DATABASE_TAG",
           "label": "Pinned PostgreSQL 18 image tag",
-          "default": "18.7-alpine"
+          "default": "18.7-alpine",
+          "description": "Keep a pinned PostgreSQL 18 tag. Changing the major version requires a database migration, not just a new tag."
         },
         {
           "name": "DATABASE_NAME",
           "label": "Application database (first initialization)",
-          "default": "gitea"
+          "default": "gitea",
+          "description": "Name of the database created for Gitea on first start, for example gitea. Changing this later does not rename the database."
         },
         {
           "name": "DATABASE_USERNAME",
           "label": "Application role (not postgres; first initialization)",
-          "default": "gitea"
+          "default": "gitea",
+          "description": "Dedicated PostgreSQL login for Gitea, for example gitea. Do not use postgres. This is not a Gitea web account."
         },
         {
           "name": "DATABASE_PASSWORD",
-          "label": "Unique generated application database password (required)"
+          "label": "Unique generated application database password (required)",
+          "description": "Generate a unique password for the application database login and save it in your password manager. Do not reuse the PostgreSQL administrator password."
         },
         {
           "name": "DATABASE_ADMIN_PASSWORD",
-          "label": "Separate generated PostgreSQL administrator password (required)"
+          "label": "Separate generated PostgreSQL administrator password (required)",
+          "description": "Generate a separate password for the PostgreSQL administrator. This is not the password for signing in to Gitea."
         },
         {
           "name": "TZ",
           "label": "Time zone",
-          "default": "America/Santo_Domingo"
+          "default": "America/Santo_Domingo",
+          "description": "Use a time zone name such as America/Santo_Domingo or UTC, not a numeric offset."
         },
         {
           "name": "APP_NAME",
