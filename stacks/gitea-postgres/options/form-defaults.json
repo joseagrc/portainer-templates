@@ -7,6 +7,14 @@
     "RECORD_OUTPUT": "disabled",
     "RETENTION_DAYS": "30"
   },
+  "cache": {
+    "ADAPTER": "memory",
+    "INTERVAL": "60",
+    "ITEM_TTL": "16h"
+  },
+  "cache.last_commit": {
+    "ITEM_TTL": "8760h"
+  },
   "camo": {
     "ALWAYS": "false",
     "ENABLED": "false"
@@ -28,6 +36,14 @@
     "MAX_IDLE_CONNS": "2",
     "MAX_OPEN_CONNS": "0",
     "SSL_MODE": "disable"
+  },
+  "email.incoming": {
+    "DELETE_HANDLED_MESSAGE": "true",
+    "ENABLED": "false",
+    "MAILBOX": "INBOX",
+    "MAXIMUM_MESSAGE_SIZE": "10485760",
+    "SKIP_TLS_VERIFY": "false",
+    "USE_TLS": "false"
   },
   "general": {
     "APP_NAME": "Gitea: Git with a cup of tea",
@@ -89,6 +105,15 @@
   },
   "openid": {
     "ENABLE_OPENID_SIGNIN": "false"
+  },
+  "picture": {
+    "AVATAR_MAX_FILE_SIZE": "1048576",
+    "AVATAR_MAX_HEIGHT": "4096",
+    "AVATAR_MAX_ORIGIN_SIZE": "262144",
+    "AVATAR_MAX_WIDTH": "4096",
+    "AVATAR_RENDERED_SIZE_FACTOR": "2",
+    "GRAVATAR_SOURCE": "gravatar",
+    "REPOSITORY_AVATAR_FALLBACK": "none"
   },
   "qos": {
     "ENABLED": "false",
@@ -218,6 +243,11 @@
     "RESET_PASSWD_CODE_LIVE_MINUTES": "180",
     "SHOW_MILESTONES_DASHBOARD_PAGE": "true",
     "USER_DELETE_WITH_COMMENTS_MAX_TIME": "0"
+  },
+  "session": {
+    "COOKIE_NAME": "i_like_gitea",
+    "GC_INTERVAL_TIME": "86400",
+    "SESSION_LIFE_TIME": "86400"
   },
   "ui": {
     "AMBIGUOUS_UNICODE_DETECTION": "true",

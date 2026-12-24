@@ -3684,177 +3684,212 @@
         {
           "name": "OPT__email_0X2E_incoming__ENABLED",
           "label": "[email.incoming] ENABLED",
-          "description": "Enable handling of incoming emails. Example: false. Leave blank for no override."
+          "description": "Enable handling of incoming emails. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__email_0X2E_incoming__REPLY_TO_ADDRESS",
           "label": "[email.incoming] REPLY_TO_ADDRESS",
-          "description": "The email address including the %{token} placeholder that will be replaced per user/action. Example: incoming+%{token}@example.com The placeholder must appear in the user part of the address (before the @). Example: git@example.com. Leave blank for no override."
+          "description": "The email address including the %{token} placeholder that will be replaced per user/action. Example: incoming+%{token}@example.com The placeholder must appear in the user part of the address (before the @). Example: git@example.com. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__email_0X2E_incoming__HOST",
           "label": "[email.incoming] HOST",
-          "description": "IMAP server host Example: imap.example.com. Leave blank for no override."
+          "description": "IMAP server host Example: imap.example.com. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__email_0X2E_incoming__PORT",
           "label": "[email.incoming] PORT",
-          "description": "IMAP server port Example: 993. Leave blank for no override."
+          "description": "IMAP server port Example: 993. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__email_0X2E_incoming__USERNAME",
           "label": "[email.incoming] USERNAME",
-          "description": "Username of the receiving account Example: git@example.com. Leave blank for no override."
+          "description": "Username of the receiving account Example: git@example.com. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__email_0X2E_incoming__PASSWORD",
           "label": "[email.incoming] PASSWORD",
-          "description": "Password of the receiving account Example: <your private value>. Leave blank for no override."
+          "description": "Password of the receiving account Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__email_0X2E_incoming__USE_TLS",
           "label": "[email.incoming] USE_TLS",
-          "description": "Whether the IMAP server uses TLS. Example: false. Leave blank for no override."
+          "description": "Whether the IMAP server uses TLS. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__email_0X2E_incoming__SKIP_TLS_VERIFY",
           "label": "[email.incoming] SKIP_TLS_VERIFY",
-          "description": "If set to true, completely ignores server certificate validation errors. This option is unsafe. Example: true. Leave blank for no override."
+          "description": "If set to true, completely ignores server certificate validation errors. This option is unsafe. Example: true. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__email_0X2E_incoming__MAILBOX",
           "label": "[email.incoming] MAILBOX",
-          "description": "The mailbox name where incoming mail will end up. Example: INBOX. Leave blank for no override."
+          "description": "The mailbox name where incoming mail will end up. Example: INBOX. Leave blank for no override.",
+          "default": "INBOX"
         },
         {
           "name": "OPT__email_0X2E_incoming__DELETE_HANDLED_MESSAGE",
           "label": "[email.incoming] DELETE_HANDLED_MESSAGE",
-          "description": "Whether handled messages should be deleted from the mailbox. Example: true. Leave blank for no override."
+          "description": "Whether handled messages should be deleted from the mailbox. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__email_0X2E_incoming__MAXIMUM_MESSAGE_SIZE",
           "label": "[email.incoming] MAXIMUM_MESSAGE_SIZE",
-          "description": "Maximum size of a message to handle. Bigger messages are ignored. Set to 0 to allow every size. Example: 10485760. Leave blank for no override."
+          "description": "Maximum size of a message to handle. Bigger messages are ignored. Set to 0 to allow every size. Example: 10485760. Leave blank for no override.",
+          "default": "10485760"
         },
         {
           "name": "OPT__cache__ADAPTER",
           "label": "[cache] ADAPTER",
-          "description": "Either \"memory\", \"redis\", \"memcache\", or \"twoqueue\". default is \"memory\" Example: memory. Leave blank for no override."
+          "description": "Either \"memory\", \"redis\", \"memcache\", or \"twoqueue\". default is \"memory\" Example: memory. Leave blank for no override.",
+          "default": "memory"
         },
         {
           "name": "OPT__cache__INTERVAL",
           "label": "[cache] INTERVAL",
-          "description": "For \"memory\" only, GC interval in seconds, default is 60 Example: 60. Leave blank for no override."
+          "description": "For \"memory\" only, GC interval in seconds, default is 60 Example: 60. Leave blank for no override.",
+          "default": "60"
         },
         {
           "name": "OPT__cache__HOST",
           "label": "[cache] HOST",
-          "description": "For \"redis\" and \"memcache\", connection host address redis: default to shared [redis] CONN_STR memcache: `127.0.0.1:11211` twoqueue: `{\"size\":50000,\"recent_ratio\":0.25,\"ghost_ratio\":0.5}` or `50000` Example: memcached.example.com:11211. Leave blank for no override."
+          "description": "For \"redis\" and \"memcache\", connection host address redis: default to shared [redis] CONN_STR memcache: `127.0.0.1:11211` twoqueue: `{\"size\":50000,\"recent_ratio\":0.25,\"ghost_ratio\":0.5}` or `50000` Example: memcached.example.com:11211. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cache__ITEM_TTL",
           "label": "[cache] ITEM_TTL",
-          "description": "Time to keep items in cache if not used, default is 16 hours. Setting it to -1 disables caching Example: 16h. Leave blank for no override."
+          "description": "Time to keep items in cache if not used, default is 16 hours. Setting it to -1 disables caching Example: 16h. Leave blank for no override.",
+          "default": "16h"
         },
         {
           "name": "OPT__cache_0X2E_last_commit__ITEM_TTL",
           "label": "[cache.last_commit] ITEM_TTL",
-          "description": "Time to keep items in cache if not used, default is 8760 hours. Setting it to -1 disables caching Example: 8760h. Leave blank for no override."
+          "description": "Time to keep items in cache if not used, default is 8760 hours. Setting it to -1 disables caching Example: 8760h. Leave blank for no override.",
+          "default": "8760h"
         },
         {
           "name": "OPT__session__PROVIDER",
           "label": "[session] PROVIDER",
-          "description": "Either \"memory\", \"file\", \"redis\", \"db\", \"mysql\", \"couchbase\", \"memcache\" or \"postgres\" Default is \"memory\". \"db\" will reuse the configuration in [database] Example: memory. Leave blank for no override."
+          "description": "Either \"memory\", \"file\", \"redis\", \"db\", \"mysql\", \"couchbase\", \"memcache\" or \"postgres\" Default is \"memory\". \"db\" will reuse the configuration in [database] Example: memory. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__session__PROVIDER_CONFIG",
           "label": "[session] PROVIDER_CONFIG",
-          "description": "Provider config options memory: doesn't have any config yet file: session file path, e.g. `data/sessions`, relative paths will be made absolute against _`AppWorkPath`_. redis: default to [redis] CONN_STR mysql: go-sql-driver/mysql dsn config string, e.g. `root:password@/session_table` Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Provider config options memory: doesn't have any config yet file: session file path, e.g. `data/sessions`, relative paths will be made absolute against _`AppWorkPath`_. redis: default to [redis] CONN_STR mysql: go-sql-driver/mysql dsn config string, e.g. `root:password@/session_table` Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__session__COOKIE_NAME",
           "label": "[session] COOKIE_NAME",
-          "description": "Session cookie name Example: i_like_gitea. Leave blank for no override."
+          "description": "Session cookie name Example: i_like_gitea. Leave blank for no override.",
+          "default": "i_like_gitea"
         },
         {
           "name": "OPT__session__COOKIE_SECURE",
           "label": "[session] COOKIE_SECURE",
-          "description": "If you use session in https only: true or false. If not set, it defaults to `true` if the ROOT_URL is an HTTPS URL. Example: true. Leave blank for no override."
+          "description": "If you use session in https only: true or false. If not set, it defaults to `true` if the ROOT_URL is an HTTPS URL. Example: true. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__session__GC_INTERVAL_TIME",
           "label": "[session] GC_INTERVAL_TIME",
-          "description": "Session GC time interval in seconds, default is 86400 (1 day) Example: 86400. Leave blank for no override."
+          "description": "Session GC time interval in seconds, default is 86400 (1 day) Example: 86400. Leave blank for no override.",
+          "default": "86400"
         },
         {
           "name": "OPT__session__SESSION_LIFE_TIME",
           "label": "[session] SESSION_LIFE_TIME",
-          "description": "Session life time in seconds, default is 86400 (1 day) Example: 86400. Leave blank for no override."
+          "description": "Session life time in seconds, default is 86400 (1 day) Example: 86400. Leave blank for no override.",
+          "default": "86400"
         },
         {
           "name": "OPT__session__SAME_SITE",
           "label": "[session] SAME_SITE",
-          "description": "SameSite settings. Either \"none\", \"lax\", or \"strict\" Example: lax. Leave blank for no override."
+          "description": "SameSite settings. Either \"none\", \"lax\", or \"strict\" Example: lax. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__picture__AVATAR_UPLOAD_PATH",
           "label": "[picture] AVATAR_UPLOAD_PATH",
-          "description": "Set AVATAR_UPLOAD_PATH in the picture configuration. Example: data/avatars. Leave blank for no override."
+          "description": "Set AVATAR_UPLOAD_PATH in the picture configuration. Example: data/avatars. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__picture__REPOSITORY_AVATAR_UPLOAD_PATH",
           "label": "[picture] REPOSITORY_AVATAR_UPLOAD_PATH",
-          "description": "Set REPOSITORY_AVATAR_UPLOAD_PATH in the picture configuration. Example: data/repo-avatars. Leave blank for no override."
+          "description": "Set REPOSITORY_AVATAR_UPLOAD_PATH in the picture configuration. Example: data/repo-avatars. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__picture__REPOSITORY_AVATAR_FALLBACK",
           "label": "[picture] REPOSITORY_AVATAR_FALLBACK",
-          "description": "How Gitea deals with missing repository avatars none = no avatar will be displayed; random = random avatar will be displayed; image = default image will be used Example: none. Leave blank for no override."
+          "description": "How Gitea deals with missing repository avatars none = no avatar will be displayed; random = random avatar will be displayed; image = default image will be used Example: none. Leave blank for no override.",
+          "default": "none"
         },
         {
           "name": "OPT__picture__REPOSITORY_AVATAR_FALLBACK_IMAGE",
           "label": "[picture] REPOSITORY_AVATAR_FALLBACK_IMAGE",
-          "description": "Set REPOSITORY_AVATAR_FALLBACK_IMAGE in the picture configuration. Example: /img/repo_default.png. Leave blank for no override."
+          "description": "Set REPOSITORY_AVATAR_FALLBACK_IMAGE in the picture configuration. Example: /img/repo_default.png. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__picture__AVATAR_MAX_WIDTH",
           "label": "[picture] AVATAR_MAX_WIDTH",
-          "description": "Max Width and Height of uploaded avatars. This is to limit the amount of RAM used when resizing the image. Example: 4096. Leave blank for no override."
+          "description": "Max Width and Height of uploaded avatars. This is to limit the amount of RAM used when resizing the image. Example: 4096. Leave blank for no override.",
+          "default": "4096"
         },
         {
           "name": "OPT__picture__AVATAR_MAX_HEIGHT",
           "label": "[picture] AVATAR_MAX_HEIGHT",
-          "description": "Set AVATAR_MAX_HEIGHT in the picture configuration. Example: 4096. Leave blank for no override."
+          "description": "Set AVATAR_MAX_HEIGHT in the picture configuration. Example: 4096. Leave blank for no override.",
+          "default": "4096"
         },
         {
           "name": "OPT__picture__AVATAR_RENDERED_SIZE_FACTOR",
           "label": "[picture] AVATAR_RENDERED_SIZE_FACTOR",
-          "description": "The multiplication factor for rendered avatar images. Larger values result in finer rendering on HiDPI devices. Example: 2. Leave blank for no override."
+          "description": "The multiplication factor for rendered avatar images. Larger values result in finer rendering on HiDPI devices. Example: 2. Leave blank for no override.",
+          "default": "2"
         },
         {
           "name": "OPT__picture__AVATAR_MAX_FILE_SIZE",
           "label": "[picture] AVATAR_MAX_FILE_SIZE",
-          "description": "Maximum allowed file size for uploaded avatars. This is to limit the amount of RAM used when resizing the image. Example: 1048576. Leave blank for no override."
+          "description": "Maximum allowed file size for uploaded avatars. This is to limit the amount of RAM used when resizing the image. Example: 1048576. Leave blank for no override.",
+          "default": "1048576"
         },
         {
           "name": "OPT__picture__AVATAR_MAX_ORIGIN_SIZE",
           "label": "[picture] AVATAR_MAX_ORIGIN_SIZE",
-          "description": "If the uploaded file is not larger than this byte size, the image will be used as is, without resizing/converting. Example: 262144. Leave blank for no override."
+          "description": "If the uploaded file is not larger than this byte size, the image will be used as is, without resizing/converting. Example: 262144. Leave blank for no override.",
+          "default": "262144"
         },
         {
           "name": "OPT__picture__GRAVATAR_SOURCE",
           "label": "[picture] GRAVATAR_SOURCE",
-          "description": "\"gravatar\", \"libravatar\", or any other Gravatar-compatible source, like: https://cn.gravatar.com/avatar/ Example: gravatar. Leave blank for no override."
+          "description": "\"gravatar\", \"libravatar\", or any other Gravatar-compatible source, like: https://cn.gravatar.com/avatar/ Example: gravatar. Leave blank for no override.",
+          "default": "gravatar"
         },
         {
           "name": "OPT__picture__DISABLE_GRAVATAR",
           "label": "[picture] DISABLE_GRAVATAR",
-          "description": "Deprecated, see Web UI Admin Panel -> Config -> Settings Example: false. Leave blank for no override."
+          "description": "Deprecated, see Web UI Admin Panel -> Config -> Settings Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__picture__ENABLE_FEDERATED_AVATAR",
           "label": "[picture] ENABLE_FEDERATED_AVATAR",
-          "description": "Federated avatar lookup uses DNS to discover avatar associated with emails, see https://www.libravatar.org Deprecated, see Web UI Admin Panel -> Config -> Settings Example: false. Leave blank for no override."
+          "description": "Federated avatar lookup uses DNS to discover avatar associated with emails, see https://www.libravatar.org Deprecated, see Web UI Admin Panel -> Config -> Settings Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__ENABLED",
