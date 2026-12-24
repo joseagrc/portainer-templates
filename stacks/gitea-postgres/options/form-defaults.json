@@ -38,6 +38,58 @@
     "RUN_AT_START": "true",
     "SCHEDULE": "@midnight"
   },
+  "cron.check_repo_stats": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "true",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.cleanup_action_runs": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.cleanup_actions": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.cleanup_hook_task_table": {
+    "CLEANUP_TYPE": "OlderThan",
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "NUMBER_TO_KEEP": "10",
+    "OLDER_THAN": "168h",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.deleted_branches_cleanup": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "OLDER_THAN": "24h",
+    "RUN_AT_START": "true",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.repo_health_check": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.sync_external_users": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@midnight",
+    "UPDATE_EXISTING": "true"
+  },
+  "cron.update_migration_poster_id": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "true",
+    "SCHEDULE": "@midnight"
+  },
   "cron.update_mirrors": {
     "ENABLED": "true",
     "NOTICE_ON_SUCCESS": "false",

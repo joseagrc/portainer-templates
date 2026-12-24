@@ -4116,197 +4116,236 @@
         {
           "name": "OPT__cron_0X2E_repo_health_check__SCHEDULE",
           "label": "[cron.repo_health_check] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.repo_health_check configuration. Example: @midnight. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.repo_health_check configuration. Example: @midnight. Leave blank for no override.",
+          "default": "@midnight"
         },
         {
           "name": "OPT__cron_0X2E_repo_health_check__ENABLED",
           "label": "[cron.repo_health_check] ENABLED",
-          "description": "Enable running Repository health check task periodically. Example: true. Leave blank for no override."
+          "description": "Enable running Repository health check task periodically. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_repo_health_check__RUN_AT_START",
           "label": "[cron.repo_health_check] RUN_AT_START",
-          "description": "Run Repository health check task when Gitea starts. Example: false. Leave blank for no override."
+          "description": "Run Repository health check task when Gitea starts. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_repo_health_check__NOTICE_ON_SUCCESS",
           "label": "[cron.repo_health_check] NOTICE_ON_SUCCESS",
-          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override."
+          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_repo_health_check__TIMEOUT",
           "label": "[cron.repo_health_check] TIMEOUT",
-          "description": "Set TIMEOUT in the cron.repo_health_check configuration. Example: 60s. Leave blank for no override."
+          "description": "Set TIMEOUT in the cron.repo_health_check configuration. Example: 60s. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron_0X2E_repo_health_check__ARGS",
           "label": "[cron.repo_health_check] ARGS",
-          "description": "Arguments for command 'git fsck', e.g. \"--unreachable --tags\" see more on http://git-scm.com/docs/git-fsck Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Arguments for command 'git fsck', e.g. \"--unreachable --tags\" see more on http://git-scm.com/docs/git-fsck Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron_0X2E_check_repo_stats__ENABLED",
           "label": "[cron.check_repo_stats] ENABLED",
-          "description": "Enable running check repository statistics task periodically. Example: true. Leave blank for no override."
+          "description": "Enable running check repository statistics task periodically. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_check_repo_stats__RUN_AT_START",
           "label": "[cron.check_repo_stats] RUN_AT_START",
-          "description": "Run check repository statistics task when Gitea starts. Example: true. Leave blank for no override."
+          "description": "Run check repository statistics task when Gitea starts. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_check_repo_stats__NOTICE_ON_SUCCESS",
           "label": "[cron.check_repo_stats] NOTICE_ON_SUCCESS",
-          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override."
+          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_check_repo_stats__SCHEDULE",
           "label": "[cron.check_repo_stats] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.check_repo_stats configuration. Example: @midnight. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.check_repo_stats configuration. Example: @midnight. Leave blank for no override.",
+          "default": "@midnight"
         },
         {
           "name": "OPT__cron_0X2E_update_migration_poster_id__ENABLED",
           "label": "[cron.update_migration_poster_id] ENABLED",
-          "description": "Set ENABLED in the cron.update_migration_poster_id configuration. Example: true. Leave blank for no override."
+          "description": "Set ENABLED in the cron.update_migration_poster_id configuration. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_update_migration_poster_id__RUN_AT_START",
           "label": "[cron.update_migration_poster_id] RUN_AT_START",
-          "description": "Update migrated repositories' issues and comments' posterid when starting server (default true) Example: true. Leave blank for no override."
+          "description": "Update migrated repositories' issues and comments' posterid when starting server (default true) Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_update_migration_poster_id__NOTICE_ON_SUCCESS",
           "label": "[cron.update_migration_poster_id] NOTICE_ON_SUCCESS",
-          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override."
+          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_update_migration_poster_id__SCHEDULE",
           "label": "[cron.update_migration_poster_id] SCHEDULE",
-          "description": "Interval as a duration between each synchronization. (default every 24h) Example: @midnight. Leave blank for no override."
+          "description": "Interval as a duration between each synchronization. (default every 24h) Example: @midnight. Leave blank for no override.",
+          "default": "@midnight"
         },
         {
           "name": "OPT__cron_0X2E_sync_external_users__ENABLED",
           "label": "[cron.sync_external_users] ENABLED",
-          "description": "Set ENABLED in the cron.sync_external_users configuration. Example: true. Leave blank for no override."
+          "description": "Set ENABLED in the cron.sync_external_users configuration. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_sync_external_users__RUN_AT_START",
           "label": "[cron.sync_external_users] RUN_AT_START",
-          "description": "Synchronize external user data when starting server (default false) Example: false. Leave blank for no override."
+          "description": "Synchronize external user data when starting server (default false) Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_sync_external_users__NOTICE_ON_SUCCESS",
           "label": "[cron.sync_external_users] NOTICE_ON_SUCCESS",
-          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override."
+          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_sync_external_users__SCHEDULE",
           "label": "[cron.sync_external_users] SCHEDULE",
-          "description": "Interval as a duration between each synchronization (default every 24h) Example: @midnight. Leave blank for no override."
+          "description": "Interval as a duration between each synchronization (default every 24h) Example: @midnight. Leave blank for no override.",
+          "default": "@midnight"
         },
         {
           "name": "OPT__cron_0X2E_sync_external_users__UPDATE_EXISTING",
           "label": "[cron.sync_external_users] UPDATE_EXISTING",
-          "description": "Create new users, update existing user data and disable users that are not in external source anymore (default) or only create new users if UPDATE_EXISTING is set to false Example: true. Leave blank for no override."
+          "description": "Create new users, update existing user data and disable users that are not in external source anymore (default) or only create new users if UPDATE_EXISTING is set to false Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_actions__ENABLED",
           "label": "[cron.cleanup_actions] ENABLED",
-          "description": "Set ENABLED in the cron.cleanup_actions configuration. Example: true. Leave blank for no override."
+          "description": "Set ENABLED in the cron.cleanup_actions configuration. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_actions__RUN_AT_START",
           "label": "[cron.cleanup_actions] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.cleanup_actions configuration. Example: true. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.cleanup_actions configuration. Example: true. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron_0X2E_cleanup_actions__NOTICE_ON_SUCCESS",
           "label": "[cron.cleanup_actions] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.cleanup_actions configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.cleanup_actions configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_actions__SCHEDULE",
           "label": "[cron.cleanup_actions] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.cleanup_actions configuration. Example: @midnight. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.cleanup_actions configuration. Example: @midnight. Leave blank for no override.",
+          "default": "@midnight"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_action_runs__ENABLED",
           "label": "[cron.cleanup_action_runs] ENABLED",
-          "description": "Deletes nothing while RUN_RETENTION_DAYS is 0 Example: true. Leave blank for no override."
+          "description": "Deletes nothing while RUN_RETENTION_DAYS is 0 Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_action_runs__RUN_AT_START",
           "label": "[cron.cleanup_action_runs] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.cleanup_action_runs configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.cleanup_action_runs configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_action_runs__NOTICE_ON_SUCCESS",
           "label": "[cron.cleanup_action_runs] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.cleanup_action_runs configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.cleanup_action_runs configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_action_runs__SCHEDULE",
           "label": "[cron.cleanup_action_runs] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.cleanup_action_runs configuration. Example: @midnight. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.cleanup_action_runs configuration. Example: @midnight. Leave blank for no override.",
+          "default": "@midnight"
         },
         {
           "name": "OPT__cron_0X2E_deleted_branches_cleanup__ENABLED",
           "label": "[cron.deleted_branches_cleanup] ENABLED",
-          "description": "Set ENABLED in the cron.deleted_branches_cleanup configuration. Example: true. Leave blank for no override."
+          "description": "Set ENABLED in the cron.deleted_branches_cleanup configuration. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_deleted_branches_cleanup__RUN_AT_START",
           "label": "[cron.deleted_branches_cleanup] RUN_AT_START",
-          "description": "Clean-up deleted branches when starting server (default true) Example: true. Leave blank for no override."
+          "description": "Clean-up deleted branches when starting server (default true) Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_deleted_branches_cleanup__NOTICE_ON_SUCCESS",
           "label": "[cron.deleted_branches_cleanup] NOTICE_ON_SUCCESS",
-          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override."
+          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_deleted_branches_cleanup__SCHEDULE",
           "label": "[cron.deleted_branches_cleanup] SCHEDULE",
-          "description": "Interval as a duration between each synchronization (default every 24h) Example: @midnight. Leave blank for no override."
+          "description": "Interval as a duration between each synchronization (default every 24h) Example: @midnight. Leave blank for no override.",
+          "default": "@midnight"
         },
         {
           "name": "OPT__cron_0X2E_deleted_branches_cleanup__OLDER_THAN",
           "label": "[cron.deleted_branches_cleanup] OLDER_THAN",
-          "description": "deleted branches than OLDER_THAN ago are subject to deletion Example: 24h. Leave blank for no override."
+          "description": "deleted branches than OLDER_THAN ago are subject to deletion Example: 24h. Leave blank for no override.",
+          "default": "24h"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_hook_task_table__ENABLED",
           "label": "[cron.cleanup_hook_task_table] ENABLED",
-          "description": "Whether to enable the job Example: true. Leave blank for no override."
+          "description": "Whether to enable the job Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_hook_task_table__RUN_AT_START",
           "label": "[cron.cleanup_hook_task_table] RUN_AT_START",
-          "description": "Whether to always run at start up time (if ENABLED) Example: false. Leave blank for no override."
+          "description": "Whether to always run at start up time (if ENABLED) Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_hook_task_table__NOTICE_ON_SUCCESS",
           "label": "[cron.cleanup_hook_task_table] NOTICE_ON_SUCCESS",
-          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override."
+          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_hook_task_table__SCHEDULE",
           "label": "[cron.cleanup_hook_task_table] SCHEDULE",
-          "description": "Time interval for job to run Example: @midnight. Leave blank for no override."
+          "description": "Time interval for job to run Example: @midnight. Leave blank for no override.",
+          "default": "@midnight"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_hook_task_table__CLEANUP_TYPE",
           "label": "[cron.cleanup_hook_task_table] CLEANUP_TYPE",
-          "description": "OlderThan or PerWebhook. How the records are removed, either by age (i.e. how long ago hook_task record was delivered) or by the number to keep per webhook (i.e. keep most recent x deliveries per webhook). Example: OlderThan. Leave blank for no override."
+          "description": "OlderThan or PerWebhook. How the records are removed, either by age (i.e. how long ago hook_task record was delivered) or by the number to keep per webhook (i.e. keep most recent x deliveries per webhook). Example: OlderThan. Leave blank for no override.",
+          "default": "OlderThan"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_hook_task_table__OLDER_THAN",
           "label": "[cron.cleanup_hook_task_table] OLDER_THAN",
-          "description": "If CLEANUP_TYPE is set to OlderThan, then any delivered hook_task records older than this expression will be deleted. Example: 168h. Leave blank for no override."
+          "description": "If CLEANUP_TYPE is set to OlderThan, then any delivered hook_task records older than this expression will be deleted. Example: 168h. Leave blank for no override.",
+          "default": "168h"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_hook_task_table__NUMBER_TO_KEEP",
           "label": "[cron.cleanup_hook_task_table] NUMBER_TO_KEEP",
-          "description": "If CLEANUP_TYPE is set to PerWebhook, this is number of hook_task records to keep for a webhook (i.e. keep the most recent x deliveries). Example: 10. Leave blank for no override."
+          "description": "If CLEANUP_TYPE is set to PerWebhook, this is number of hook_task records to keep for a webhook (i.e. keep the most recent x deliveries). Example: 10. Leave blank for no override.",
+          "default": "10"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_packages__ENABLED",
