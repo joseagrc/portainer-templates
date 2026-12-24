@@ -4830,202 +4830,242 @@
         {
           "name": "OPT__cron_0X2E_stop_zombie_tasks__ENABLED",
           "label": "[cron.stop_zombie_tasks] ENABLED",
-          "description": "Set ENABLED in the cron.stop_zombie_tasks configuration. Example: true. Leave blank for no override."
+          "description": "Set ENABLED in the cron.stop_zombie_tasks configuration. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_stop_zombie_tasks__RUN_AT_START",
           "label": "[cron.stop_zombie_tasks] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.stop_zombie_tasks configuration. Example: true. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.stop_zombie_tasks configuration. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_stop_zombie_tasks__NOTICE_ON_SUCCESS",
           "label": "[cron.stop_zombie_tasks] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.stop_zombie_tasks configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.stop_zombie_tasks configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_stop_zombie_tasks__SCHEDULE",
           "label": "[cron.stop_zombie_tasks] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.stop_zombie_tasks configuration. Example: @every 5m. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.stop_zombie_tasks configuration. Example: @every 5m. Leave blank for no override.",
+          "default": "@every 5m"
         },
         {
           "name": "OPT__cron_0X2E_stop_endless_tasks__ENABLED",
           "label": "[cron.stop_endless_tasks] ENABLED",
-          "description": "Set ENABLED in the cron.stop_endless_tasks configuration. Example: true. Leave blank for no override."
+          "description": "Set ENABLED in the cron.stop_endless_tasks configuration. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_stop_endless_tasks__RUN_AT_START",
           "label": "[cron.stop_endless_tasks] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.stop_endless_tasks configuration. Example: true. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.stop_endless_tasks configuration. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_stop_endless_tasks__NOTICE_ON_SUCCESS",
           "label": "[cron.stop_endless_tasks] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.stop_endless_tasks configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.stop_endless_tasks configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_stop_endless_tasks__SCHEDULE",
           "label": "[cron.stop_endless_tasks] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.stop_endless_tasks configuration. Example: @every 30m. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.stop_endless_tasks configuration. Example: @every 30m. Leave blank for no override.",
+          "default": "@every 30m"
         },
         {
           "name": "OPT__cron_0X2E_cancel_abandoned_jobs__ENABLED",
           "label": "[cron.cancel_abandoned_jobs] ENABLED",
-          "description": "Set ENABLED in the cron.cancel_abandoned_jobs configuration. Example: true. Leave blank for no override."
+          "description": "Set ENABLED in the cron.cancel_abandoned_jobs configuration. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_cancel_abandoned_jobs__RUN_AT_START",
           "label": "[cron.cancel_abandoned_jobs] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.cancel_abandoned_jobs configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.cancel_abandoned_jobs configuration. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron_0X2E_cancel_abandoned_jobs__NOTICE_ON_SUCCESS",
           "label": "[cron.cancel_abandoned_jobs] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.cancel_abandoned_jobs configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.cancel_abandoned_jobs configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_cancel_abandoned_jobs__SCHEDULE",
           "label": "[cron.cancel_abandoned_jobs] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.cancel_abandoned_jobs configuration. Example: @every 6h. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.cancel_abandoned_jobs configuration. Example: @every 6h. Leave blank for no override.",
+          "default": "@every 6h"
         },
         {
           "name": "OPT__cron_0X2E_start_schedule_tasks__ENABLED",
           "label": "[cron.start_schedule_tasks] ENABLED",
-          "description": "Set ENABLED in the cron.start_schedule_tasks configuration. Example: true. Leave blank for no override."
+          "description": "Set ENABLED in the cron.start_schedule_tasks configuration. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_start_schedule_tasks__RUN_AT_START",
           "label": "[cron.start_schedule_tasks] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.start_schedule_tasks configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.start_schedule_tasks configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_start_schedule_tasks__NOTICE_ON_SUCCESS",
           "label": "[cron.start_schedule_tasks] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.start_schedule_tasks configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.start_schedule_tasks configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_start_schedule_tasks__SCHEDULE",
           "label": "[cron.start_schedule_tasks] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.start_schedule_tasks configuration. Example: @every 1m. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.start_schedule_tasks configuration. Example: @every 1m. Leave blank for no override.",
+          "default": "@every 1m"
         },
         {
           "name": "OPT__mirror__ENABLED",
           "label": "[mirror] ENABLED",
-          "description": "Enables the mirror functionality. Set to **false** to disable all mirrors. Pre-existing mirrors remain valid but won't be updated; may be converted to regular repo. Example: true. Leave blank for no override."
+          "description": "Enables the mirror functionality. Set to **false** to disable all mirrors. Pre-existing mirrors remain valid but won't be updated; may be converted to regular repo. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__mirror__DISABLE_NEW_PULL",
           "label": "[mirror] DISABLE_NEW_PULL",
-          "description": "Disable the creation of **new** pull mirrors. Pre-existing mirrors remain valid. Will be ignored if `mirror.ENABLED` is `false`. Example: false. Leave blank for no override."
+          "description": "Disable the creation of **new** pull mirrors. Pre-existing mirrors remain valid. Will be ignored if `mirror.ENABLED` is `false`. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__mirror__DISABLE_NEW_PUSH",
           "label": "[mirror] DISABLE_NEW_PUSH",
-          "description": "Disable the creation of **new** push mirrors. Pre-existing mirrors remain valid. Will be ignored if `mirror.ENABLED` is `false`. Example: false. Leave blank for no override."
+          "description": "Disable the creation of **new** push mirrors. Pre-existing mirrors remain valid. Will be ignored if `mirror.ENABLED` is `false`. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__mirror__DEFAULT_INTERVAL",
           "label": "[mirror] DEFAULT_INTERVAL",
-          "description": "Default interval as a duration between each check Example: 8h. Leave blank for no override."
+          "description": "Default interval as a duration between each check Example: 8h. Leave blank for no override.",
+          "default": "8h"
         },
         {
           "name": "OPT__mirror__MIN_INTERVAL",
           "label": "[mirror] MIN_INTERVAL",
-          "description": "Min interval as a duration must be > 1m Example: 10m. Leave blank for no override."
+          "description": "Min interval as a duration must be > 1m Example: 10m. Leave blank for no override.",
+          "default": "10m"
         },
         {
           "name": "OPT__api__ENABLE_SWAGGER",
           "label": "[api] ENABLE_SWAGGER",
-          "description": "Enables the API documentation endpoints (/api/swagger, /api/v1/swagger, …). True or false. Example: true. Leave blank for no override."
+          "description": "Enables the API documentation endpoints (/api/swagger, /api/v1/swagger, …). True or false. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__api__MAX_RESPONSE_ITEMS",
           "label": "[api] MAX_RESPONSE_ITEMS",
-          "description": "Max number of items in a page Example: 50. Leave blank for no override."
+          "description": "Max number of items in a page Example: 50. Leave blank for no override.",
+          "default": "50"
         },
         {
           "name": "OPT__api__DEFAULT_PAGING_NUM",
           "label": "[api] DEFAULT_PAGING_NUM",
-          "description": "Default paging number of api Example: 30. Leave blank for no override."
+          "description": "Default paging number of api Example: 30. Leave blank for no override.",
+          "default": "30"
         },
         {
           "name": "OPT__api__DEFAULT_GIT_TREES_PER_PAGE",
           "label": "[api] DEFAULT_GIT_TREES_PER_PAGE",
-          "description": "Default and maximum number of items per page for git trees api Example: 1000. Leave blank for no override."
+          "description": "Default and maximum number of items per page for git trees api Example: 1000. Leave blank for no override.",
+          "default": "1000"
         },
         {
           "name": "OPT__api__DEFAULT_MAX_BLOB_SIZE",
           "label": "[api] DEFAULT_MAX_BLOB_SIZE",
-          "description": "Default max size of a blob returned by the blobs API (default is 10MiB) Example: 10485760. Leave blank for no override."
+          "description": "Default max size of a blob returned by the blobs API (default is 10MiB) Example: 10485760. Leave blank for no override.",
+          "default": "10485760"
         },
         {
           "name": "OPT__api__DEFAULT_MAX_RESPONSE_SIZE",
           "label": "[api] DEFAULT_MAX_RESPONSE_SIZE",
-          "description": "Default max combined size of all blobs returned by the files API (default is 100MiB) Example: 104857600. Leave blank for no override."
+          "description": "Default max combined size of all blobs returned by the files API (default is 100MiB) Example: 104857600. Leave blank for no override.",
+          "default": "104857600"
         },
         {
           "name": "OPT__i18n__LANGS",
           "label": "[i18n] LANGS",
-          "description": "The first locale will be used as the default if user browser's language doesn't match any locale in the list. Example: en-US,zh-CN,zh-HK,zh-TW,de-DE,fr-FR,nl-NL,lv-LV,ru-RU,uk-UA,ja-JP,es-ES,pt-BR,pt-PT,pl-PL,bg-BG,it-IT,fi-FI,tr-TR,cs-CZ,sv-SE,ko-KR,el-GR,fa-IR,hu-HU,id-ID,ml-IN. Leave blank for no override."
+          "description": "The first locale will be used as the default if user browser's language doesn't match any locale in the list. Example: en-US,zh-CN,zh-HK,zh-TW,de-DE,fr-FR,nl-NL,lv-LV,ru-RU,uk-UA,ja-JP,es-ES,pt-BR,pt-PT,pl-PL,bg-BG,it-IT,fi-FI,tr-TR,cs-CZ,sv-SE,ko-KR,el-GR,fa-IR,hu-HU,id-ID,ml-IN. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__i18n__NAMES",
           "label": "[i18n] NAMES",
-          "description": "Set NAMES in the i18n configuration. Example: English,简体中文,繁體中文（香港）,繁體中文（台灣）,Deutsch,Français,Nederlands,Latviešu,Русский,Українська,日本語,Español,Português do Brasil,Português de Portugal,Polski,Български,Italiano,Suomi,Türkçe,Čeština,Српски,Svenska,한국어,Ελληνικά,فارسی,Magyar nyelv,Bahasa Indonesia,മലയാളം. Leave blank for no override."
+          "description": "Set NAMES in the i18n configuration. Example: English,简体中文,繁體中文（香港）,繁體中文（台灣）,Deutsch,Français,Nederlands,Latviešu,Русский,Українська,日本語,Español,Português do Brasil,Português de Portugal,Polski,Български,Italiano,Suomi,Türkçe,Čeština,Српски,Svenska,한국어,Ελληνικά,فارسی,Magyar nyelv,Bahasa Indonesia,മലയാളം. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__highlight_0X2E_mapping___0X2E_toml",
           "label": "[highlight.mapping] .toml",
-          "description": "Extension mapping to highlight class, for example: Example: ini. Leave blank for no override."
+          "description": "Extension mapping to highlight class, for example: Example: ini. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__highlight_0X2E_mapping___0X2E_my_0X2D_js",
           "label": "[highlight.mapping] .my-js",
-          "description": "Set .my-js in the highlight.mapping configuration. Example: JavaScript. Leave blank for no override."
+          "description": "Set .my-js in the highlight.mapping configuration. Example: JavaScript. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__other__SHOW_FOOTER_VERSION",
           "label": "[other] SHOW_FOOTER_VERSION",
-          "description": "Show version information about Gitea and Go in the footer Example: true. Leave blank for no override."
+          "description": "Show version information about Gitea and Go in the footer Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__other__SHOW_FOOTER_TEMPLATE_LOAD_TIME",
           "label": "[other] SHOW_FOOTER_TEMPLATE_LOAD_TIME",
-          "description": "Show template execution time in the footer Example: true. Leave blank for no override."
+          "description": "Show template execution time in the footer Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__other__SHOW_FOOTER_POWERED_BY",
           "label": "[other] SHOW_FOOTER_POWERED_BY",
-          "description": "Show the \"powered by\" text in the footer Example: true. Leave blank for no override."
+          "description": "Show the \"powered by\" text in the footer Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__other__ENABLE_SITEMAP",
           "label": "[other] ENABLE_SITEMAP",
-          "description": "Generate sitemap. Defaults to `true`. Example: true. Leave blank for no override."
+          "description": "Generate sitemap. Defaults to `true`. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__other__ENABLE_FEED",
           "label": "[other] ENABLE_FEED",
-          "description": "Enable/Disable RSS/Atom feed Example: true. Leave blank for no override."
+          "description": "Enable/Disable RSS/Atom feed Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__markup__MERMAID_MAX_SOURCE_CHARACTERS",
           "label": "[markup] MERMAID_MAX_SOURCE_CHARACTERS",
-          "description": "Set the maximum number of characters in a mermaid source. (Set to -1 to disable limits) Example: 50000. Leave blank for no override."
+          "description": "Set the maximum number of characters in a mermaid source. (Set to -1 to disable limits) Example: 50000. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markup_0X2E_sanitizer_0X2E_1__ELEMENT",
           "label": "[markup.sanitizer.1] ELEMENT",
-          "description": "The following keys can appear once to define a sanitation policy rule. This section can appear multiple times by adding a unique alphanumeric suffix to define multiple rules. e.g., [markup.sanitizer.1] -> [markup.sanitizer.2] -> [markup.sanitizer.TeX] Example: span. Leave blank for no override."
+          "description": "The following keys can appear once to define a sanitation policy rule. This section can appear multiple times by adding a unique alphanumeric suffix to define multiple rules. e.g., [markup.sanitizer.1] -> [markup.sanitizer.2] -> [markup.sanitizer.TeX] Example: span. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markup_0X2E_sanitizer_0X2E_1__ALLOW_ATTR",
           "label": "[markup.sanitizer.1] ALLOW_ATTR",
-          "description": "Set ALLOW_ATTR in the markup.sanitizer.1 configuration. Example: class. Leave blank for no override."
+          "description": "Set ALLOW_ATTR in the markup.sanitizer.1 configuration. Example: class. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markup_0X2E_sanitizer_0X2E_1__REGEXP",
           "label": "[markup.sanitizer.1] REGEXP",
-          "description": "Set REGEXP in the markup.sanitizer.1 configuration. Example: ^(info|warning|error)$. Leave blank for no override."
+          "description": "Set REGEXP in the markup.sanitizer.1 configuration. Example: ^(info|warning|error)$. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markup_0X2E_asciidoc__ENABLED",
