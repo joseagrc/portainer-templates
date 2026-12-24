@@ -1482,177 +1482,212 @@
         {
           "name": "OPT__security__SECRET_KEY",
           "label": "[security] SECRET_KEY",
-          "description": "Global secret key that will be used This key is VERY IMPORTANT. If you lose it, the data encrypted by it (like 2FA secret) can't be decrypted anymore. Example: <your private value>. Leave blank for no override."
+          "description": "Global secret key that will be used This key is VERY IMPORTANT. If you lose it, the data encrypted by it (like 2FA secret) can't be decrypted anymore. Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__security__SECRET_KEY_URI",
           "label": "[security] SECRET_KEY_URI",
-          "description": "Alternative location to specify secret key, instead of this file; you cannot specify both this and SECRET_KEY, and must pick one This key is VERY IMPORTANT. If you lose it, the data encrypted by it (like 2FA secret) can't be decrypted anymore. Example: file:/etc/gitea/secret_key. Leave blank for no override."
+          "description": "Alternative location to specify secret key, instead of this file; you cannot specify both this and SECRET_KEY, and must pick one This key is VERY IMPORTANT. If you lose it, the data encrypted by it (like 2FA secret) can't be decrypted anymore. Example: file:/etc/gitea/secret_key. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__security__INTERNAL_TOKEN",
           "label": "[security] INTERNAL_TOKEN",
-          "description": "Secret used to validate communication within Gitea binary. Example: <your private value>. Leave blank for no override."
+          "description": "Secret used to validate communication within Gitea binary. Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__security__INTERNAL_TOKEN_URI",
           "label": "[security] INTERNAL_TOKEN_URI",
-          "description": "Alternative location to specify internal token, instead of this file; you cannot specify both this and INTERNAL_TOKEN, and must pick one Example: file:/etc/gitea/internal_token. Leave blank for no override."
+          "description": "Alternative location to specify internal token, instead of this file; you cannot specify both this and INTERNAL_TOKEN, and must pick one Example: file:/etc/gitea/internal_token. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__security__LOGIN_REMEMBER_DAYS",
           "label": "[security] LOGIN_REMEMBER_DAYS",
-          "description": "How long to remember that a user is logged in before requiring relogin (in days) Example: 31. Leave blank for no override."
+          "description": "How long to remember that a user is logged in before requiring relogin (in days) Example: 31. Leave blank for no override.",
+          "default": "31"
         },
         {
           "name": "OPT__security__COOKIE_REMEMBER_NAME",
           "label": "[security] COOKIE_REMEMBER_NAME",
-          "description": "Name of cookie used to store authentication information. Example: gitea_incredible. Leave blank for no override."
+          "description": "Name of cookie used to store authentication information. Example: gitea_incredible. Leave blank for no override.",
+          "default": "gitea_incredible"
         },
         {
           "name": "OPT__security__REVERSE_PROXY_LOGOUT_REDIRECT",
           "label": "[security] REVERSE_PROXY_LOGOUT_REDIRECT",
-          "description": "URL or path that Gitea should redirect users to *after* performing its own logout. Use this, if needed, when authentication is handled by a reverse proxy or SSO. For example: \"/my-sso/logout?return=/my-sso/home\" Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "URL or path that Gitea should redirect users to *after* performing its own logout. Use this, if needed, when authentication is handled by a reverse proxy or SSO. For example: \"/my-sso/logout?return=/my-sso/home\" Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__security__REVERSE_PROXY_AUTHENTICATION_USER",
           "label": "[security] REVERSE_PROXY_AUTHENTICATION_USER",
-          "description": "Reverse proxy authentication header name of user name, email, and full name Example: X-WEBAUTH-USER. Leave blank for no override."
+          "description": "Reverse proxy authentication header name of user name, email, and full name Example: X-WEBAUTH-USER. Leave blank for no override.",
+          "default": "X-WEBAUTH-USER"
         },
         {
           "name": "OPT__security__REVERSE_PROXY_AUTHENTICATION_EMAIL",
           "label": "[security] REVERSE_PROXY_AUTHENTICATION_EMAIL",
-          "description": "Set REVERSE_PROXY_AUTHENTICATION_EMAIL in the security configuration. Example: X-WEBAUTH-EMAIL. Leave blank for no override."
+          "description": "Set REVERSE_PROXY_AUTHENTICATION_EMAIL in the security configuration. Example: X-WEBAUTH-EMAIL. Leave blank for no override.",
+          "default": "X-WEBAUTH-EMAIL"
         },
         {
           "name": "OPT__security__REVERSE_PROXY_AUTHENTICATION_FULL_NAME",
           "label": "[security] REVERSE_PROXY_AUTHENTICATION_FULL_NAME",
-          "description": "Set REVERSE_PROXY_AUTHENTICATION_FULL_NAME in the security configuration. Example: X-WEBAUTH-FULLNAME. Leave blank for no override."
+          "description": "Set REVERSE_PROXY_AUTHENTICATION_FULL_NAME in the security configuration. Example: X-WEBAUTH-FULLNAME. Leave blank for no override.",
+          "default": "X-WEBAUTH-FULLNAME"
         },
         {
           "name": "OPT__security__REVERSE_PROXY_LIMIT",
           "label": "[security] REVERSE_PROXY_LIMIT",
-          "description": "Interpret X-Forwarded-For header or the X-Real-IP header and set this as the remote IP for the request Example: 1. Leave blank for no override."
+          "description": "Interpret X-Forwarded-For header or the X-Real-IP header and set this as the remote IP for the request Example: 1. Leave blank for no override.",
+          "default": "1"
         },
         {
           "name": "OPT__security__REVERSE_PROXY_TRUSTED_PROXIES",
           "label": "[security] REVERSE_PROXY_TRUSTED_PROXIES",
-          "description": "List of IP addresses and networks separated by comma of trusted proxy servers. Use `*` to trust all. Example: 127.0.0.0/8,::1/128. Leave blank for no override."
+          "description": "List of IP addresses and networks separated by comma of trusted proxy servers. Use `*` to trust all. Example: 127.0.0.0/8,::1/128. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__security__MIN_PASSWORD_LENGTH",
           "label": "[security] MIN_PASSWORD_LENGTH",
-          "description": "The minimum password length for new Users Example: 8. Leave blank for no override."
+          "description": "The minimum password length for new Users Example: 8. Leave blank for no override.",
+          "default": "8"
         },
         {
           "name": "OPT__security__IMPORT_LOCAL_PATHS",
           "label": "[security] IMPORT_LOCAL_PATHS",
-          "description": "Set to true to allow users to import local server paths Example: false. Leave blank for no override."
+          "description": "Set to true to allow users to import local server paths Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__security__DISABLE_GIT_HOOKS",
           "label": "[security] DISABLE_GIT_HOOKS",
-          "description": "Set to false to allow users with git hook privileges to create custom git hooks. Custom git hooks can be used to perform arbitrary code execution on the host operating system. This enables the users to access and modify this config file and the Gitea database and interrupt the Gitea service. By modifying the Gitea database, users can gain Gitea administrator privileges. It also enables them to access other resources available to the user on the operating system that is running the Gitea instance and perform arbitrary actions in the name of the Gitea OS user. WARNING: This maybe harmful to you website or your operating system. WARNING: Setting this to true does not change existing hooks in git repos; adjust it before if necessary. Example: true. Leave blank for no override."
+          "description": "Set to false to allow users with git hook privileges to create custom git hooks. Custom git hooks can be used to perform arbitrary code execution on the host operating system. This enables the users to access and modify this config file and the Gitea database and interrupt the Gitea service. By modifying the Gitea database, users can gain Gitea administrator privileges. It also enables them to access other resources available to the user on the operating system that is running the Gitea instance and perform arbitrary actions in the name of the Gitea OS user. WARNING: This maybe harmful to you website or your operating system. WARNING: Setting this to true does not change existing hooks in git repos; adjust it before if necessary. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__security__DISABLE_WEBHOOKS",
           "label": "[security] DISABLE_WEBHOOKS",
-          "description": "Set to true to disable webhooks feature. Example: false. Leave blank for no override."
+          "description": "Set to true to disable webhooks feature. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__security__ONLY_ALLOW_PUSH_IF_GITEA_ENVIRONMENT_SET",
           "label": "[security] ONLY_ALLOW_PUSH_IF_GITEA_ENVIRONMENT_SET",
-          "description": "Set to false to allow pushes to gitea repositories despite having an incomplete environment - NOT RECOMMENDED Example: true. Leave blank for no override."
+          "description": "Set to false to allow pushes to gitea repositories despite having an incomplete environment - NOT RECOMMENDED Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__security__PASSWORD_COMPLEXITY",
           "label": "[security] PASSWORD_COMPLEXITY",
-          "description": "Set PASSWORD_COMPLEXITY in the security configuration. Example: off. Leave blank for no override."
+          "description": "Set PASSWORD_COMPLEXITY in the security configuration. Example: off. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__security__PASSWORD_HASH_ALGO",
           "label": "[security] PASSWORD_HASH_ALGO",
-          "description": "Password Hash algorithm, either \"argon2\", \"pbkdf2\", \"scrypt\" or \"bcrypt\" Example: pbkdf2. Leave blank for no override."
+          "description": "Password Hash algorithm, either \"argon2\", \"pbkdf2\", \"scrypt\" or \"bcrypt\" Example: pbkdf2. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__security__PASSWORD_CHECK_PWN",
           "label": "[security] PASSWORD_CHECK_PWN",
-          "description": "Validate against https://haveibeenpwned.com/Passwords to see if a password has been exposed Example: false. Leave blank for no override."
+          "description": "Validate against https://haveibeenpwned.com/Passwords to see if a password has been exposed Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__security__SUCCESSFUL_TOKENS_CACHE_SIZE",
           "label": "[security] SUCCESSFUL_TOKENS_CACHE_SIZE",
-          "description": "Cache successful token hashes. API tokens are stored in the DB as pbkdf2 hashes however, this means that there is a potentially significant hashing load when there are multiple API operations. This cache will store the successfully hashed tokens in a LRU cache as a balance between performance and security. Example: 20. Leave blank for no override."
+          "description": "Cache successful token hashes. API tokens are stored in the DB as pbkdf2 hashes however, this means that there is a potentially significant hashing load when there are multiple API operations. This cache will store the successfully hashed tokens in a LRU cache as a balance between performance and security. Example: 20. Leave blank for no override.",
+          "default": "20"
         },
         {
           "name": "OPT__security__DISABLE_QUERY_AUTH_TOKEN",
           "label": "[security] DISABLE_QUERY_AUTH_TOKEN",
-          "description": "Reject API tokens sent in URL query string (Accept Header-based API tokens only). This avoids security vulnerabilities stemming from cached/logged plain-text API tokens. In future releases, this will become the default behavior Example: false. Leave blank for no override."
+          "description": "Reject API tokens sent in URL query string (Accept Header-based API tokens only). This avoids security vulnerabilities stemming from cached/logged plain-text API tokens. In future releases, this will become the default behavior Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__security__RECORD_USER_SIGNUP_METADATA",
           "label": "[security] RECORD_USER_SIGNUP_METADATA",
-          "description": "On user registration, record the IP address and user agent of the user to help identify potential abuse. Example: false. Leave blank for no override."
+          "description": "On user registration, record the IP address and user agent of the user to help identify potential abuse. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__security__TWO_FACTOR_AUTH",
           "label": "[security] TWO_FACTOR_AUTH",
-          "description": "Set the two-factor auth behavior. Set to \"enforced\", to force users to enroll into Two-Factor Authentication, users without 2FA have no access to repositories via API or web. Example: enforced. Leave blank for no override."
+          "description": "Set the two-factor auth behavior. Set to \"enforced\", to force users to enroll into Two-Factor Authentication, users without 2FA have no access to repositories via API or web. Example: enforced. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__security__X_FRAME_OPTIONS",
           "label": "[security] X_FRAME_OPTIONS",
-          "description": "The value of the X-Frame-Options HTTP header for all responses. Use \"unset\" to remove the header. Example: SAMEORIGIN. Leave blank for no override."
+          "description": "The value of the X-Frame-Options HTTP header for all responses. Use \"unset\" to remove the header. Example: SAMEORIGIN. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__security__X_CONTENT_TYPE_OPTIONS",
           "label": "[security] X_CONTENT_TYPE_OPTIONS",
-          "description": "The value of the X-Content-Type-Options HTTP header for all responses. Use \"unset\" to remove the header. Example: nosniff. Leave blank for no override."
+          "description": "The value of the X-Content-Type-Options HTTP header for all responses. Use \"unset\" to remove the header. Example: nosniff. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__security__CONTENT_SECURITY_POLICY_GENERAL",
           "label": "[security] CONTENT_SECURITY_POLICY_GENERAL",
-          "description": "The value of the general Content-Security-Policy for most web pages. Leave it empty to apply the default policy, or set it to \"unset\" to disable Content-Security-Policy. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "The value of the general Content-Security-Policy for most web pages. Leave it empty to apply the default policy, or set it to \"unset\" to disable Content-Security-Policy. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__security__EGRESS_MODE",
           "label": "[security] EGRESS_MODE",
-          "description": "Egress mode toggles between strictness of outgoing requests: Lax requires non-public targets (private, loopback, link-local, CGNAT and special-use ranges) to be allowed, it allows all public ones Strict requires an explicit allow of all addresses Example: lax. Leave blank for no override."
+          "description": "Egress mode toggles between strictness of outgoing requests: Lax requires non-public targets (private, loopback, link-local, CGNAT and special-use ranges) to be allowed, it allows all public ones Strict requires an explicit allow of all addresses Example: lax. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__security__ALLOWED_HOST_LIST",
           "label": "[security] ALLOWED_HOST_LIST",
-          "description": "Webhook and oauth2 clients can only call allowed hosts for security reasons. Comma separated list, eg: 192.168.1.0/24:3000, [2001:db8::/32]:9090, *.mydomain.com:[80|443] Built-in: loopback (for localhost), private (for LAN/intranet and CGNAT) CIDR list: 1.2.3.0/8, 2001:db8::/32, and with a port [2001:db8::/32]:9090 (IPv6 addresses and CIDRs need brackets when a port is given) Host matching: \"example.com\" matches the host and any subdomain, dot-anchored so \"notexample.com\" never matches; \"*.example.com\" and \".example.com\" match only subdomains, the apex itself is excluded. IDN names must be given as punycode. All addresses can have ports specified. Accepted port specs: a single port: 192.168.1.0/24:3000 a range, both bounds inclusive: *.mydomain.com:3000-3010 a bracketed set of ports and ranges, | separated: *.mydomain.com:[80|443|3000-3010] all ports: *.mydomain.com:* A portless entry covers all ports in Lax mode, only 80 and 443 in Strict mode Port specs apply only where the list is consulted: in Lax mode that is non-public targets alone, public targets are allowed on every port whatever the list says. In Strict mode every target is checked, so ports restrict public hosts too. Non-public targets need an IP or built-in entry, a host name entry alone never covers them. Reserved addresses (the IPv4-embedding NAT64, Teredo and 6to4 ranges, this-network, multicast and broadcast) are denied whatever the list says. To reach them configure an HTTP proxy This list is enforced on direct connections only. When an HTTP proxy is configured, restricting the proxied target is the proxy server's responsibility. Example: git.example.com. Leave blank for no override."
+          "description": "Webhook and oauth2 clients can only call allowed hosts for security reasons. Comma separated list, eg: 192.168.1.0/24:3000, [2001:db8::/32]:9090, *.mydomain.com:[80|443] Built-in: loopback (for localhost), private (for LAN/intranet and CGNAT) CIDR list: 1.2.3.0/8, 2001:db8::/32, and with a port [2001:db8::/32]:9090 (IPv6 addresses and CIDRs need brackets when a port is given) Host matching: \"example.com\" matches the host and any subdomain, dot-anchored so \"notexample.com\" never matches; \"*.example.com\" and \".example.com\" match only subdomains, the apex itself is excluded. IDN names must be given as punycode. All addresses can have ports specified. Accepted port specs: a single port: 192.168.1.0/24:3000 a range, both bounds inclusive: *.mydomain.com:3000-3010 a bracketed set of ports and ranges, | separated: *.mydomain.com:[80|443|3000-3010] all ports: *.mydomain.com:* A portless entry covers all ports in Lax mode, only 80 and 443 in Strict mode Port specs apply only where the list is consulted: in Lax mode that is non-public targets alone, public targets are allowed on every port whatever the list says. In Strict mode every target is checked, so ports restrict public hosts too. Non-public targets need an IP or built-in entry, a host name entry alone never covers them. Reserved addresses (the IPv4-embedding NAT64, Teredo and 6to4 ranges, this-network, multicast and broadcast) are denied whatever the list says. To reach them configure an HTTP proxy This list is enforced on direct connections only. When an HTTP proxy is configured, restricting the proxied target is the proxy server's responsibility. Example: git.example.com. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__audit__RECORD_OUTPUT",
           "label": "[audit] RECORD_OUTPUT",
-          "description": "Where security relevant events are recorded: \"disabled\" or \"database\". With \"database\" the events are shown in the admin, organization, repository and user settings. Example: disabled. Leave blank for no override."
+          "description": "Where security relevant events are recorded: \"disabled\" or \"database\". With \"database\" the events are shown in the admin, organization, repository and user settings. Example: disabled. Leave blank for no override.",
+          "default": "disabled"
         },
         {
           "name": "OPT__audit__RETENTION_DAYS",
           "label": "[audit] RETENTION_DAYS",
-          "description": "Days to keep recorded events, 0 keeps them forever. Pruning is done by the \"cron.delete_old_audit_events\" task. Example: 30. Leave blank for no override."
+          "description": "Days to keep recorded events, 0 keeps them forever. Pruning is done by the \"cron.delete_old_audit_events\" task. Example: 30. Leave blank for no override.",
+          "default": "30"
         },
         {
           "name": "OPT__camo__ENABLED",
           "label": "[camo] ENABLED",
-          "description": "if the camo is enabled Example: false. Leave blank for no override."
+          "description": "if the camo is enabled Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__camo__SERVER_URL",
           "label": "[camo] SERVER_URL",
-          "description": "url to a camo image proxy, it **is required** if camo is enabled. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "url to a camo image proxy, it **is required** if camo is enabled. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__camo__HMAC_KEY",
           "label": "[camo] HMAC_KEY",
-          "description": "HMAC to encode urls with, it **is required** if camo is enabled. Example: <your private value>. Leave blank for no override."
+          "description": "HMAC to encode urls with, it **is required** if camo is enabled. Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__camo__ALWAYS",
           "label": "[camo] ALWAYS",
-          "description": "Set to true to use camo for https too lese only non https urls are proxyed ALLWAYS is deprecated and will be removed in the future Example: false. Leave blank for no override."
+          "description": "Set to true to use camo for https too lese only non https urls are proxyed ALLWAYS is deprecated and will be removed in the future Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__oauth2__ENABLED",

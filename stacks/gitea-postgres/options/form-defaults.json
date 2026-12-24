@@ -1,4 +1,12 @@
 {
+  "audit": {
+    "RECORD_OUTPUT": "disabled",
+    "RETENTION_DAYS": "30"
+  },
+  "camo": {
+    "ALWAYS": "false",
+    "ENABLED": "false"
+  },
   "database": {
     "AUTO_MIGRATION": "true",
     "CONN_MAX_LIFETIME": "0s",
@@ -13,6 +21,22 @@
   "general": {
     "APP_NAME": "Gitea: Git with a cup of tea",
     "RUN_MODE": "prod"
+  },
+  "security": {
+    "COOKIE_REMEMBER_NAME": "gitea_incredible",
+    "DISABLE_GIT_HOOKS": "true",
+    "DISABLE_WEBHOOKS": "false",
+    "IMPORT_LOCAL_PATHS": "false",
+    "LOGIN_REMEMBER_DAYS": "31",
+    "MIN_PASSWORD_LENGTH": "8",
+    "ONLY_ALLOW_PUSH_IF_GITEA_ENVIRONMENT_SET": "true",
+    "PASSWORD_CHECK_PWN": "false",
+    "RECORD_USER_SIGNUP_METADATA": "false",
+    "REVERSE_PROXY_AUTHENTICATION_EMAIL": "X-WEBAUTH-EMAIL",
+    "REVERSE_PROXY_AUTHENTICATION_FULL_NAME": "X-WEBAUTH-FULLNAME",
+    "REVERSE_PROXY_AUTHENTICATION_USER": "X-WEBAUTH-USER",
+    "REVERSE_PROXY_LIMIT": "1",
+    "SUCCESSFUL_TOKENS_CACHE_SIZE": "20"
   },
   "server": {
     "ACME_ACCEPTTOS": "false",
