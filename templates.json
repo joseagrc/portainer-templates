@@ -2136,212 +2136,254 @@
         {
           "name": "OPT__service__ACTIVE_CODE_LIVE_MINUTES",
           "label": "[service] ACTIVE_CODE_LIVE_MINUTES",
-          "description": "Time limit to confirm account/email registration Example: 180. Leave blank for no override."
+          "description": "Time limit to confirm account/email registration Example: 180. Leave blank for no override.",
+          "default": "180"
         },
         {
           "name": "OPT__service__RESET_PASSWD_CODE_LIVE_MINUTES",
           "label": "[service] RESET_PASSWD_CODE_LIVE_MINUTES",
-          "description": "Time limit to perform the reset of a forgotten password Example: 180. Leave blank for no override."
+          "description": "Time limit to perform the reset of a forgotten password Example: 180. Leave blank for no override.",
+          "default": "180"
         },
         {
           "name": "OPT__service__REGISTER_EMAIL_CONFIRM",
           "label": "[service] REGISTER_EMAIL_CONFIRM",
-          "description": "Whether a new user needs to confirm their email when registering. Example: false. Leave blank for no override."
+          "description": "Whether a new user needs to confirm their email when registering. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__REGISTER_MANUAL_CONFIRM",
           "label": "[service] REGISTER_MANUAL_CONFIRM",
-          "description": "Whether a new user needs to be confirmed manually after registration. (Requires `REGISTER_EMAIL_CONFIRM` to be disabled.) Example: false. Leave blank for no override."
+          "description": "Whether a new user needs to be confirmed manually after registration. (Requires `REGISTER_EMAIL_CONFIRM` to be disabled.) Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__EMAIL_DOMAIN_ALLOWLIST",
           "label": "[service] EMAIL_DOMAIN_ALLOWLIST",
-          "description": "List of domain names that are allowed to be used to register on a Gitea instance, wildcard is supported eg: gitea.io,example.com,*.mydomain.com Example: example.com. Leave blank for no override."
+          "description": "List of domain names that are allowed to be used to register on a Gitea instance, wildcard is supported eg: gitea.io,example.com,*.mydomain.com Example: example.com. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__EMAIL_DOMAIN_BLOCKLIST",
           "label": "[service] EMAIL_DOMAIN_BLOCKLIST",
-          "description": "Comma-separated list of domain names that are not allowed to be used to register on a Gitea instance, wildcard is supported Example: example.net. Leave blank for no override."
+          "description": "Comma-separated list of domain names that are not allowed to be used to register on a Gitea instance, wildcard is supported Example: example.net. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "DISABLE_REGISTRATION",
           "label": "[service] DISABLE_REGISTRATION",
-          "description": "Disallow registration, only allow admins to create accounts. Example: false. Leave blank for no override."
+          "description": "Disallow registration, only allow admins to create accounts. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__ALLOW_ONLY_INTERNAL_REGISTRATION",
           "label": "[service] ALLOW_ONLY_INTERNAL_REGISTRATION",
-          "description": "Allow registration only using gitea itself, it works only when DISABLE_REGISTRATION is false Example: false. Leave blank for no override."
+          "description": "Allow registration only using gitea itself, it works only when DISABLE_REGISTRATION is false Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__ALLOW_ONLY_EXTERNAL_REGISTRATION",
           "label": "[service] ALLOW_ONLY_EXTERNAL_REGISTRATION",
-          "description": "Allow registration only using third-party services, it works only when DISABLE_REGISTRATION is false Example: false. Leave blank for no override."
+          "description": "Allow registration only using third-party services, it works only when DISABLE_REGISTRATION is false Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "REQUIRE_SIGNIN_VIEW",
           "label": "[service] REQUIRE_SIGNIN_VIEW",
-          "description": "User must sign in to view anything. It could be set to \"expensive\" to block anonymous users accessing some pages which consume a lot of resources, for example: block anonymous AI crawlers from accessing repo code pages. The \"expensive\" mode is experimental and subject to change. Example: false. Leave blank for no override."
+          "description": "User must sign in to view anything. It could be set to \"expensive\" to block anonymous users accessing some pages which consume a lot of resources, for example: block anonymous AI crawlers from accessing repo code pages. The \"expensive\" mode is experimental and subject to change. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__ENABLE_NOTIFY_MAIL",
           "label": "[service] ENABLE_NOTIFY_MAIL",
-          "description": "Mail notification Example: false. Leave blank for no override."
+          "description": "Mail notification Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__ENABLE_BASIC_AUTHENTICATION",
           "label": "[service] ENABLE_BASIC_AUTHENTICATION",
-          "description": "This setting enables gitea to be signed in with HTTP BASIC Authentication using the user's password If you set this to false you will not be able to access the tokens endpoints on the API with your password Please note that setting this to false will not disable OAuth Basic or Basic authentication using a token Example: true. Leave blank for no override."
+          "description": "This setting enables gitea to be signed in with HTTP BASIC Authentication using the user's password If you set this to false you will not be able to access the tokens endpoints on the API with your password Please note that setting this to false will not disable OAuth Basic or Basic authentication using a token Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__service__ENABLE_PASSWORD_SIGNIN_FORM",
           "label": "[service] ENABLE_PASSWORD_SIGNIN_FORM",
-          "description": "Show the password sign-in form (for password-based login), otherwise, only show OAuth2 or passkey login methods if they are enabled. If you set it to false, maybe it also needs to set ENABLE_BASIC_AUTHENTICATION to false to completely disable password-based authentication. Example: true. Leave blank for no override."
+          "description": "Show the password sign-in form (for password-based login), otherwise, only show OAuth2 or passkey login methods if they are enabled. If you set it to false, maybe it also needs to set ENABLE_BASIC_AUTHENTICATION to false to completely disable password-based authentication. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__service__ENABLE_PASSKEY_AUTHENTICATION",
           "label": "[service] ENABLE_PASSKEY_AUTHENTICATION",
-          "description": "Allow users to sign-in with a passkey Example: true. Leave blank for no override."
+          "description": "Allow users to sign-in with a passkey Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__service__ENABLE_REVERSE_PROXY_AUTHENTICATION",
           "label": "[service] ENABLE_REVERSE_PROXY_AUTHENTICATION",
-          "description": "More detail: https://github.com/gogits/gogs/issues/165 Example: false. Leave blank for no override."
+          "description": "More detail: https://github.com/gogits/gogs/issues/165 Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__ENABLE_REVERSE_PROXY_AUTHENTICATION_API",
           "label": "[service] ENABLE_REVERSE_PROXY_AUTHENTICATION_API",
-          "description": "Set ENABLE_REVERSE_PROXY_AUTHENTICATION_API in the service configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLE_REVERSE_PROXY_AUTHENTICATION_API in the service configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__ENABLE_REVERSE_PROXY_AUTO_REGISTRATION",
           "label": "[service] ENABLE_REVERSE_PROXY_AUTO_REGISTRATION",
-          "description": "Set ENABLE_REVERSE_PROXY_AUTO_REGISTRATION in the service configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLE_REVERSE_PROXY_AUTO_REGISTRATION in the service configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__ENABLE_REVERSE_PROXY_EMAIL",
           "label": "[service] ENABLE_REVERSE_PROXY_EMAIL",
-          "description": "Set ENABLE_REVERSE_PROXY_EMAIL in the service configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLE_REVERSE_PROXY_EMAIL in the service configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__ENABLE_REVERSE_PROXY_FULL_NAME",
           "label": "[service] ENABLE_REVERSE_PROXY_FULL_NAME",
-          "description": "Set ENABLE_REVERSE_PROXY_FULL_NAME in the service configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLE_REVERSE_PROXY_FULL_NAME in the service configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__ENABLE_CAPTCHA",
           "label": "[service] ENABLE_CAPTCHA",
-          "description": "Enable captcha validation for registration Example: false. Leave blank for no override."
+          "description": "Enable captcha validation for registration Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__REQUIRE_CAPTCHA_FOR_LOGIN",
           "label": "[service] REQUIRE_CAPTCHA_FOR_LOGIN",
-          "description": "Enable this to require captcha validation for login Example: false. Leave blank for no override."
+          "description": "Enable this to require captcha validation for login Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__CAPTCHA_TYPE",
           "label": "[service] CAPTCHA_TYPE",
-          "description": "Type of captcha you want to use. Options: image, recaptcha, hcaptcha, mcaptcha, cfturnstile. Example: image. Leave blank for no override."
+          "description": "Type of captcha you want to use. Options: image, recaptcha, hcaptcha, mcaptcha, cfturnstile. Example: image. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__RECAPTCHA_URL",
           "label": "[service] RECAPTCHA_URL",
-          "description": "Change this to use recaptcha.net or other recaptcha service Example: https://www.google.com/recaptcha/. Leave blank for no override."
+          "description": "Change this to use recaptcha.net or other recaptcha service Example: https://www.google.com/recaptcha/. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__RECAPTCHA_SECRET",
           "label": "[service] RECAPTCHA_SECRET",
-          "description": "Enable recaptcha to use Google's recaptcha service Go to https://www.google.com/recaptcha/admin to sign up for a key Example: <your private value>. Leave blank for no override."
+          "description": "Enable recaptcha to use Google's recaptcha service Go to https://www.google.com/recaptcha/admin to sign up for a key Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__RECAPTCHA_SITEKEY",
           "label": "[service] RECAPTCHA_SITEKEY",
-          "description": "Set RECAPTCHA_SITEKEY in the service configuration. Example: <your private value>. Leave blank for no override."
+          "description": "Set RECAPTCHA_SITEKEY in the service configuration. Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__HCAPTCHA_SECRET",
           "label": "[service] HCAPTCHA_SECRET",
-          "description": "For hCaptcha, create an account at https://accounts.hcaptcha.com/login to get your keys Example: <your private value>. Leave blank for no override."
+          "description": "For hCaptcha, create an account at https://accounts.hcaptcha.com/login to get your keys Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__HCAPTCHA_SITEKEY",
           "label": "[service] HCAPTCHA_SITEKEY",
-          "description": "Set HCAPTCHA_SITEKEY in the service configuration. Example: <your private value>. Leave blank for no override."
+          "description": "Set HCAPTCHA_SITEKEY in the service configuration. Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__MCAPTCHA_URL",
           "label": "[service] MCAPTCHA_URL",
-          "description": "Change this to use demo.mcaptcha.org or your self-hosted mcaptcha.org instance. Example: https://demo.mcaptcha.org. Leave blank for no override."
+          "description": "Change this to use demo.mcaptcha.org or your self-hosted mcaptcha.org instance. Example: https://demo.mcaptcha.org. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__MCAPTCHA_SECRET",
           "label": "[service] MCAPTCHA_SECRET",
-          "description": "Go to your configured mCaptcha instance and register a sitekey and use your account's secret. Example: <your private value>. Leave blank for no override."
+          "description": "Go to your configured mCaptcha instance and register a sitekey and use your account's secret. Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__MCAPTCHA_SITEKEY",
           "label": "[service] MCAPTCHA_SITEKEY",
-          "description": "Set MCAPTCHA_SITEKEY in the service configuration. Example: <your private value>. Leave blank for no override."
+          "description": "Set MCAPTCHA_SITEKEY in the service configuration. Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__CF_TURNSTILE_SITEKEY",
           "label": "[service] CF_TURNSTILE_SITEKEY",
-          "description": "Go to https://dash.cloudflare.com/?to=/:account/turnstile to sign up for a key Example: <your private value>. Leave blank for no override."
+          "description": "Go to https://dash.cloudflare.com/?to=/:account/turnstile to sign up for a key Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__CF_TURNSTILE_SECRET",
           "label": "[service] CF_TURNSTILE_SECRET",
-          "description": "Set CF_TURNSTILE_SECRET in the service configuration. Example: <your private value>. Leave blank for no override."
+          "description": "Set CF_TURNSTILE_SECRET in the service configuration. Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__DEFAULT_KEEP_EMAIL_PRIVATE",
           "label": "[service] DEFAULT_KEEP_EMAIL_PRIVATE",
-          "description": "Default value for KeepEmailPrivate Each new user will get the value of this setting copied into their profile Example: false. Leave blank for no override."
+          "description": "Default value for KeepEmailPrivate Each new user will get the value of this setting copied into their profile Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__DEFAULT_ALLOW_CREATE_ORGANIZATION",
           "label": "[service] DEFAULT_ALLOW_CREATE_ORGANIZATION",
-          "description": "Default value for AllowCreateOrganization Every new user will have rights set to create organizations depending on this setting Example: true. Leave blank for no override."
+          "description": "Default value for AllowCreateOrganization Every new user will have rights set to create organizations depending on this setting Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__service__DEFAULT_USER_IS_RESTRICTED",
           "label": "[service] DEFAULT_USER_IS_RESTRICTED",
-          "description": "Default value for IsRestricted Every new user will have restricted permissions depending on this setting Example: false. Leave blank for no override."
+          "description": "Default value for IsRestricted Every new user will have restricted permissions depending on this setting Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__DEFAULT_USER_VISIBILITY",
           "label": "[service] DEFAULT_USER_VISIBILITY",
-          "description": "Either \"public\", \"limited\" or \"private\", default is \"public\" Limited is for users visible only to signed users Private is for users visible only to members of their organizations Public is for users visible for everyone Example: public. Leave blank for no override."
+          "description": "Either \"public\", \"limited\" or \"private\", default is \"public\" Limited is for users visible only to signed users Private is for users visible only to members of their organizations Public is for users visible for everyone Example: public. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__ALLOWED_USER_VISIBILITY_MODES",
           "label": "[service] ALLOWED_USER_VISIBILITY_MODES",
-          "description": "Set which visibility modes a user can have Example: public,limited,private. Leave blank for no override."
+          "description": "Set which visibility modes a user can have Example: public,limited,private. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__DEFAULT_ORG_VISIBILITY",
           "label": "[service] DEFAULT_ORG_VISIBILITY",
-          "description": "Either \"public\", \"limited\" or \"private\", default is \"public\" Limited is for organizations visible only to signed users Private is for organizations visible only to members of the organization Public is for organizations visible to everyone Example: public. Leave blank for no override."
+          "description": "Either \"public\", \"limited\" or \"private\", default is \"public\" Limited is for organizations visible only to signed users Private is for organizations visible only to members of the organization Public is for organizations visible to everyone Example: public. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__DEFAULT_ORG_MEMBER_VISIBLE",
           "label": "[service] DEFAULT_ORG_MEMBER_VISIBLE",
-          "description": "Default value for DefaultOrgMemberVisible True will make the membership of the users visible when added to the organisation Example: false. Leave blank for no override."
+          "description": "Default value for DefaultOrgMemberVisible True will make the membership of the users visible when added to the organisation Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__DEFAULT_ENABLE_DEPENDENCIES",
           "label": "[service] DEFAULT_ENABLE_DEPENDENCIES",
-          "description": "Default value for EnableDependencies Repositories will use dependencies by default depending on this setting Example: true. Leave blank for no override."
+          "description": "Default value for EnableDependencies Repositories will use dependencies by default depending on this setting Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__service__ALLOW_CROSS_REPOSITORY_DEPENDENCIES",
           "label": "[service] ALLOW_CROSS_REPOSITORY_DEPENDENCIES",
-          "description": "Dependencies can be added from any repository where the user is granted access or only from the current repository depending on this setting. Example: true. Leave blank for no override."
+          "description": "Dependencies can be added from any repository where the user is granted access or only from the current repository depending on this setting. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__service__USER_LOCATION_MAP_URL",
           "label": "[service] USER_LOCATION_MAP_URL",
-          "description": "Default map service. No external API support has been included. A service has to allow searching using URL parameters, the location will be appended to the URL as escaped query parameter. Disabled by default, some example values are: - OpenStreetMap: https://www.openstreetmap.org/search?query= - Google Maps: https://www.google.com/maps/place/ - MapQuest: https://www.mapquest.com/search/ - Bing Maps: https://www.bing.com/maps?where1= Example: https://maps.example.com/. Leave blank for no override."
+          "description": "Default map service. No external API support has been included. A service has to allow searching using URL parameters, the location will be appended to the URL as escaped query parameter. Disabled by default, some example values are: - OpenStreetMap: https://www.openstreetmap.org/search?query= - Google Maps: https://www.google.com/maps/place/ - MapQuest: https://www.mapquest.com/search/ - Bing Maps: https://www.bing.com/maps?where1= Example: https://maps.example.com/. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__ENABLE_USER_HEATMAP",
