@@ -864,7 +864,8 @@
         {
           "name": "GITEA_URL",
           "label": "Public DNS hostname (required; no scheme, path or port)",
-          "description": "If users will visit https://git.example.com, enter git.example.com. Replace it with your hostname pointing to Traefik; omit https://, paths and ports."
+          "description": "If users will visit https://git.example.com, enter git.example.com. Replace it with your hostname pointing to Traefik; omit https://, paths and ports.",
+          "default": ""
         },
         {
           "name": "NETWORK",
@@ -929,12 +930,14 @@
         {
           "name": "DATABASE_PASSWORD",
           "label": "Unique generated application database password (required)",
-          "description": "Generate a unique password for the application database login and save it in your password manager. Do not reuse the PostgreSQL administrator password."
+          "description": "Generate a unique password for the application database login and save it in your password manager. Do not reuse the PostgreSQL administrator password.",
+          "default": ""
         },
         {
           "name": "DATABASE_ADMIN_PASSWORD",
           "label": "Separate generated PostgreSQL administrator password (required)",
-          "description": "Generate a separate password for the PostgreSQL administrator. This is not the password for signing in to Gitea."
+          "description": "Generate a separate password for the PostgreSQL administrator. This is not the password for signing in to Gitea.",
+          "default": ""
         },
         {
           "name": "TZ",
@@ -945,22 +948,26 @@
         {
           "name": "APP_NAME",
           "label": "[general] APP_NAME",
-          "description": "App name that shows in every page title Example: Gitea: Git with a cup of tea. Leave blank for no override."
+          "description": "App name that shows in every page title Example: Gitea: Git with a cup of tea. Leave blank for no override.",
+          "default": "Gitea: Git with a cup of tea"
         },
         {
           "name": "OPT____RUN_USER",
           "label": "[general] RUN_USER",
-          "description": "RUN_USER will automatically detect the current user - but you can set it here change it if you run locally Example: git. Leave blank for no override."
+          "description": "RUN_USER will automatically detect the current user - but you can set it here change it if you run locally Example: git. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT____RUN_MODE",
           "label": "[general] RUN_MODE",
-          "description": "Application run mode, affects performance and debugging: \"dev\" or \"prod\", default is \"prod\" Mode \"dev\" makes Gitea easier to develop and debug, values other than \"dev\" are treated as \"prod\" which is for production use. Example: prod. Leave blank for no override."
+          "description": "Application run mode, affects performance and debugging: \"dev\" or \"prod\", default is \"prod\" Mode \"dev\" makes Gitea easier to develop and debug, values other than \"dev\" are treated as \"prod\" which is for production use. Example: prod. Leave blank for no override.",
+          "default": "prod"
         },
         {
           "name": "OPT____WORK_PATH",
           "label": "[general] WORK_PATH",
-          "description": "The working directory, see the comment of AppWorkPath above Example: /var/lib/gitea. Leave blank for no override."
+          "description": "The working directory, see the comment of AppWorkPath above Example: /var/lib/gitea. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__PROTOCOL",
@@ -4894,6 +4901,7 @@
         },
         {
           "name": "GITEA_EXTRA_OPTIONS",
+          "default": "",
           "label": "Additional named Gitea settings",
           "description": "Use section::key=value pairs separated by &. Encode literal & as %26 and % as %25. Example: git.config::fetch.prune=true. Leave blank for no override."
         }

@@ -1,1 +1,6 @@
-{}
+{
+  "general": {
+    "APP_NAME": "Gitea: Git with a cup of tea",
+    "RUN_MODE": "prod"
+  }
+}
