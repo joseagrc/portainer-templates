@@ -13,7 +13,7 @@ ENTRY = next(t for t in json.loads((ROOT / "templates.json").read_text())["templ
 
 def render(**overrides):
     env = {k: v for k, v in os.environ.items() if k in ("HOME", "PATH", "DOCKER_CONFIG")}
-    env.update(GITEA_INSTANCE_URL="https://git.example.org", GITEA_RUNNER_TOKEN_FILE="/etc/runner/token")
+    env.update(GITEA_INSTANCE_URL="https://git.example.org", GITEA_RUNNER_REGISTRATION_TOKEN="test-only-token")
     env.update(overrides)
     return subprocess.run(["docker", "compose", "--env-file", "/dev/null", "-f", str(ROOT / STACK),
                            "config", "--format", "json"], env=env, capture_output=True, text=True)
@@ -32,13 +32,18 @@ class RunnerTemplate(unittest.TestCase):
         self.assertEqual(mounts["/data"]["source"], "data")
         self.assertEqual(mounts["/var/run/docker.sock"]["source"], "/var/run/docker.sock")
         env = service["environment"]
-        secret = mounts[env["GITEA_RUNNER_REGISTRATION_TOKEN_FILE"]]
-        self.assertTrue(secret["read_only"])
-        self.assertEqual(secret["source"], "/etc/runner/token")
-        self.assertNotIn("GITEA_RUNNER_REGISTRATION_TOKEN", env)
+        self.assertEqual(set(mounts), {"/data", "/var/run/docker.sock"})
+        self.assertEqual(env["GITEA_RUNNER_REGISTRATION_TOKEN"], "test-only-token")
+        self.assertNotIn("GITEA_RUNNER_REGISTRATION_TOKEN_FILE", env)
+
+    def test_catalog_token_field(self):
+        fields = [item for item in ENTRY["env"] if "TOKEN" in item["name"]]
+        self.assertEqual([item["name"] for item in fields], ["GITEA_RUNNER_REGISTRATION_TOKEN"])
+        self.assertFalse(fields[0].get("default"))
+        self.assertIn("GITEA_INSTANCE_URL", [item["name"] for item in ENTRY["env"]])
 
     def test_required_settings(self):
-        for key in ("GITEA_INSTANCE_URL", "GITEA_RUNNER_TOKEN_FILE"):
+        for key in ("GITEA_INSTANCE_URL", "GITEA_RUNNER_REGISTRATION_TOKEN"):
             with self.subTest(key=key):
                 result = render(**{key: ""})
                 self.assertNotEqual(result.returncode, 0)

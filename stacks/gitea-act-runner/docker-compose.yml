@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
     environment:
       GITEA_INSTANCE_URL: "${GITEA_INSTANCE_URL:?Set GITEA_INSTANCE_URL to the reachable Gitea URL}"
-      GITEA_RUNNER_REGISTRATION_TOKEN_FILE: /run/secrets/gitea_runner_token
+      GITEA_RUNNER_REGISTRATION_TOKEN: "${GITEA_RUNNER_REGISTRATION_TOKEN:?Enter the registration token from Gitea Actions}"
       GITEA_RUNNER_NAME: "${RUNNER_NAME:-server1-runner}"
       GITEA_RUNNER_LABELS: "${GITEA_RUNNER_LABELS:-ubuntu-latest:docker://docker.gitea.com/runner-images:ubuntu-latest,ubuntu-24.04:docker://docker.gitea.com/runner-images:ubuntu-24.04,ubuntu-22.04:docker://docker.gitea.com/runner-images:ubuntu-22.04}"
       CONFIG_FILE: "${GITEA_RUNNER_CONFIG:-}"
@@ -13,12 +13,6 @@ services:
       - type: bind
         source: /var/run/docker.sock
         target: /var/run/docker.sock
-        bind:
-          create_host_path: false
-      - type: bind
-        source: "${GITEA_RUNNER_TOKEN_FILE:?Set GITEA_RUNNER_TOKEN_FILE to an existing absolute host file path}"
-        target: /run/secrets/gitea_runner_token
-        read_only: true
         bind:
           create_host_path: false
 
