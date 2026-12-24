@@ -1,4 +1,18 @@
 {
+  "actions": {
+    "ABANDONED_JOB_TIMEOUT": "24h",
+    "ARTIFACT_PREVIEW_MAX_SIZE": "10485760",
+    "ARTIFACT_RETENTION_DAYS": "90",
+    "DEFAULT_ACTIONS_URL": "github",
+    "ENABLED": "true",
+    "ENDLESS_TASK_TIMEOUT": "3h",
+    "LOG_COMPRESSION": "zstd",
+    "LOG_RETENTION_DAYS": "365",
+    "MAX_CONCURRENT_TASK_PICKS": "16",
+    "MAX_RERUN_ATTEMPTS": "50",
+    "RUN_RETENTION_DAYS": "400",
+    "ZOMBIE_TASK_TIMEOUT": "10m"
+  },
   "admin": {
     "DEFAULT_EMAIL_NOTIFICATIONS": "enabled",
     "DISABLE_REGULAR_ORG_CREATION": "false"
@@ -278,6 +292,9 @@
     "MIGRATE": "600",
     "MIRROR": "300"
   },
+  "global_lock": {
+    "SERVICE_TYPE": "memory"
+  },
   "indexer": {
     "ISSUE_INDEXER_TYPE": "bleve",
     "REPO_INDEXER_ENABLED": "false",
@@ -374,6 +391,9 @@
     "AVATAR_RENDERED_SIZE_FACTOR": "2",
     "GRAVATAR_SOURCE": "gravatar",
     "REPOSITORY_AVATAR_FALLBACK": "none"
+  },
+  "proxy": {
+    "PROXY_ENABLED": "false"
   },
   "qos": {
     "ENABLED": "false",

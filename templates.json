@@ -5454,197 +5454,236 @@
         {
           "name": "OPT__lfs_client__BATCH_SIZE",
           "label": "[lfs_client] BATCH_SIZE",
-          "description": "Limit the number of pointers in each batch request to this number Example: 20. Leave blank for no override."
+          "description": "Limit the number of pointers in each batch request to this number Example: 20. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__lfs_client__BATCH_OPERATION_CONCURRENCY",
           "label": "[lfs_client] BATCH_OPERATION_CONCURRENCY",
-          "description": "Limit the number of concurrent upload/download operations within a batch Example: 8. Leave blank for no override."
+          "description": "Limit the number of concurrent upload/download operations within a batch Example: 8. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_packages__STORAGE_TYPE",
           "label": "[storage.packages] STORAGE_TYPE",
-          "description": "storage type Example: local. Leave blank for no override."
+          "description": "storage type Example: local. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_minio__STORAGE_TYPE",
           "label": "[storage.minio] STORAGE_TYPE",
-          "description": "Set STORAGE_TYPE in the storage.minio configuration. Example: minio. Leave blank for no override."
+          "description": "Set STORAGE_TYPE in the storage.minio configuration. Example: minio. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_minio__MINIO_ENDPOINT",
           "label": "[storage.minio] MINIO_ENDPOINT",
-          "description": "Minio endpoint to connect only available when STORAGE_TYPE is `minio` Example: localhost:9000. Leave blank for no override."
+          "description": "Minio endpoint to connect only available when STORAGE_TYPE is `minio` Example: localhost:9000. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_minio__MINIO_ACCESS_KEY_ID",
           "label": "[storage.minio] MINIO_ACCESS_KEY_ID",
-          "description": "Minio accessKeyID to connect only available when STORAGE_TYPE is `minio`. If not provided and STORAGE_TYPE is `minio`, will search for credentials in known environment variables (MINIO_ACCESS_KEY_ID, AWS_ACCESS_KEY_ID), credentials files (~/.mc/config.json, ~/.aws/credentials), and EC2 instance metadata. Example: <your private value>. Leave blank for no override."
+          "description": "Minio accessKeyID to connect only available when STORAGE_TYPE is `minio`. If not provided and STORAGE_TYPE is `minio`, will search for credentials in known environment variables (MINIO_ACCESS_KEY_ID, AWS_ACCESS_KEY_ID), credentials files (~/.mc/config.json, ~/.aws/credentials), and EC2 instance metadata. Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_minio__MINIO_SECRET_ACCESS_KEY",
           "label": "[storage.minio] MINIO_SECRET_ACCESS_KEY",
-          "description": "Minio secretAccessKey to connect only available when STORAGE_TYPE is `minio` Example: <your private value>. Leave blank for no override."
+          "description": "Minio secretAccessKey to connect only available when STORAGE_TYPE is `minio` Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_minio__MINIO_IAM_ENDPOINT",
           "label": "[storage.minio] MINIO_IAM_ENDPOINT",
-          "description": "Preferred IAM Endpoint to override Minio's default IAM Endpoint resolution only available when STORAGE_TYPE is `minio`. If not provided and STORAGE_TYPE is `minio`, will search for and derive endpoint from known environment variables (AWS_CONTAINER_AUTHORIZATION_TOKEN, AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE, AWS_CONTAINER_CREDENTIALS_RELATIVE_URI, AWS_CONTAINER_CREDENTIALS_FULL_URI, AWS_WEB_IDENTITY_TOKEN_FILE, AWS_ROLE_ARN, AWS_ROLE_SESSION_NAME, AWS_REGION), or the DefaultIAMRoleEndpoint if not provided otherwise. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Preferred IAM Endpoint to override Minio's default IAM Endpoint resolution only available when STORAGE_TYPE is `minio`. If not provided and STORAGE_TYPE is `minio`, will search for and derive endpoint from known environment variables (AWS_CONTAINER_AUTHORIZATION_TOKEN, AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE, AWS_CONTAINER_CREDENTIALS_RELATIVE_URI, AWS_CONTAINER_CREDENTIALS_FULL_URI, AWS_WEB_IDENTITY_TOKEN_FILE, AWS_ROLE_ARN, AWS_ROLE_SESSION_NAME, AWS_REGION), or the DefaultIAMRoleEndpoint if not provided otherwise. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_minio__MINIO_BUCKET",
           "label": "[storage.minio] MINIO_BUCKET",
-          "description": "Minio bucket to store the attachments only available when STORAGE_TYPE is `minio` Example: gitea. Leave blank for no override."
+          "description": "Minio bucket to store the attachments only available when STORAGE_TYPE is `minio` Example: gitea. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_minio__MINIO_LOCATION",
           "label": "[storage.minio] MINIO_LOCATION",
-          "description": "Minio location to create bucket only available when STORAGE_TYPE is `minio` Example: us-east-1. Leave blank for no override."
+          "description": "Minio location to create bucket only available when STORAGE_TYPE is `minio` Example: us-east-1. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_minio__MINIO_USE_SSL",
           "label": "[storage.minio] MINIO_USE_SSL",
-          "description": "Minio enabled ssl only available when STORAGE_TYPE is `minio` Example: false. Leave blank for no override."
+          "description": "Minio enabled ssl only available when STORAGE_TYPE is `minio` Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_minio__MINIO_INSECURE_SKIP_VERIFY",
           "label": "[storage.minio] MINIO_INSECURE_SKIP_VERIFY",
-          "description": "Minio skip SSL verification available when STORAGE_TYPE is `minio` Example: false. Leave blank for no override."
+          "description": "Minio skip SSL verification available when STORAGE_TYPE is `minio` Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_minio__MINIO_BUCKET_LOOKUP_TYPE",
           "label": "[storage.minio] MINIO_BUCKET_LOOKUP_TYPE",
-          "description": "Minio bucket lookup method defaults to auto mode; set it to `dns` for virtual host style or `path` for path style, only available when STORAGE_TYPE is `minio` Example: auto. Leave blank for no override."
+          "description": "Minio bucket lookup method defaults to auto mode; set it to `dns` for virtual host style or `path` for path style, only available when STORAGE_TYPE is `minio` Example: auto. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_azureblob__STORAGE_TYPE",
           "label": "[storage.azureblob] STORAGE_TYPE",
-          "description": "Set STORAGE_TYPE in the storage.azureblob configuration. Example: azureblob. Leave blank for no override."
+          "description": "Set STORAGE_TYPE in the storage.azureblob configuration. Example: azureblob. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_azureblob__AZURE_BLOB_ENDPOINT",
           "label": "[storage.azureblob] AZURE_BLOB_ENDPOINT",
-          "description": "Azure Blob endpoint to connect only available when STORAGE_TYPE is `azureblob`, e.g. https://accountname.blob.core.windows.net or http://127.0.0.1:10000/devstoreaccount1 Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Azure Blob endpoint to connect only available when STORAGE_TYPE is `azureblob`, e.g. https://accountname.blob.core.windows.net or http://127.0.0.1:10000/devstoreaccount1 Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_azureblob__AZURE_BLOB_ACCOUNT_NAME",
           "label": "[storage.azureblob] AZURE_BLOB_ACCOUNT_NAME",
-          "description": "Azure Blob account name to connect only available when STORAGE_TYPE is `azureblob` Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Azure Blob account name to connect only available when STORAGE_TYPE is `azureblob` Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_azureblob__AZURE_BLOB_ACCOUNT_KEY",
           "label": "[storage.azureblob] AZURE_BLOB_ACCOUNT_KEY",
-          "description": "Azure Blob account key to connect only available when STORAGE_TYPE is `azureblob` Example: <your private value>. Leave blank for no override."
+          "description": "Azure Blob account key to connect only available when STORAGE_TYPE is `azureblob` Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_azureblob__AZURE_BLOB_CONTAINER",
           "label": "[storage.azureblob] AZURE_BLOB_CONTAINER",
-          "description": "Azure Blob container to store the attachments only available when STORAGE_TYPE is `azureblob` Example: gitea. Leave blank for no override."
+          "description": "Azure Blob container to store the attachments only available when STORAGE_TYPE is `azureblob` Example: gitea. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__proxy__PROXY_ENABLED",
           "label": "[proxy] PROXY_ENABLED",
-          "description": "Enable the proxy, all requests to external via HTTP will be affected Example: false. Leave blank for no override."
+          "description": "Enable the proxy, all requests to external via HTTP will be affected Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__proxy__PROXY_URL",
           "label": "[proxy] PROXY_URL",
-          "description": "Proxy server URL, support http://, https://, socks5://, blank will follow environment http_proxy/https_proxy/no_proxy Example: http://proxy.example.com:8080. Leave blank for no override."
+          "description": "Proxy server URL, support http://, https://, socks5://, blank will follow environment http_proxy/https_proxy/no_proxy Example: http://proxy.example.com:8080. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__proxy__PROXY_HOSTS",
           "label": "[proxy] PROXY_HOSTS",
-          "description": "Comma separated list of host names requiring proxy. Glob patterns (*) are accepted; use ** to match all hosts. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Comma separated list of host names requiring proxy. Glob patterns (*) are accepted; use ** to match all hosts. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__actions__ENABLED",
           "label": "[actions] ENABLED",
-          "description": "Enable/Disable actions capabilities Example: true. Leave blank for no override."
+          "description": "Enable/Disable actions capabilities Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__actions__DEFAULT_ACTIONS_URL",
           "label": "[actions] DEFAULT_ACTIONS_URL",
-          "description": "Default platform to get action plugins, `github` for `https://github.com`, `self` for the current Gitea instance. Example: github. Leave blank for no override."
+          "description": "Default platform to get action plugins, `github` for `https://github.com`, `self` for the current Gitea instance. Example: github. Leave blank for no override.",
+          "default": "github"
         },
         {
           "name": "OPT__actions__LOG_COMPRESSION",
           "label": "[actions] LOG_COMPRESSION",
-          "description": "Log compression type, `none` for no compression, `zstd` for zstd compression. Other compression types like `gzip` are NOT supported, since seekable stream is required for log view. It's always recommended to use compression when using local disk as log storage if CPU or memory is not a bottleneck. And for object storage services like S3, which is billed for requests, it would cause extra 2 times of get requests for each log view. But it will save storage space and network bandwidth, so it's still recommended to use compression. Example: zstd. Leave blank for no override."
+          "description": "Log compression type, `none` for no compression, `zstd` for zstd compression. Other compression types like `gzip` are NOT supported, since seekable stream is required for log view. It's always recommended to use compression when using local disk as log storage if CPU or memory is not a bottleneck. And for object storage services like S3, which is billed for requests, it would cause extra 2 times of get requests for each log view. But it will save storage space and network bandwidth, so it's still recommended to use compression. Example: zstd. Leave blank for no override.",
+          "default": "zstd"
         },
         {
           "name": "OPT__actions__LOG_RETENTION_DAYS",
           "label": "[actions] LOG_RETENTION_DAYS",
-          "description": "Days to keep logs. Old logs will be deleted after this period. 0 means keep forever. Example: 365. Leave blank for no override."
+          "description": "Days to keep logs. Old logs will be deleted after this period. 0 means keep forever. Example: 365. Leave blank for no override.",
+          "default": "365"
         },
         {
           "name": "OPT__actions__ARTIFACT_RETENTION_DAYS",
           "label": "[actions] ARTIFACT_RETENTION_DAYS",
-          "description": "Days to keep artifacts. Old artifacts will be deleted after this period. 0 means keep forever. Changes only apply to newly uploaded artifacts, existing ones keep the expiry stored when they were uploaded. Workflows can request a shorter retention period, down to 1 day. Example: 90. Leave blank for no override."
+          "description": "Days to keep artifacts. Old artifacts will be deleted after this period. 0 means keep forever. Changes only apply to newly uploaded artifacts, existing ones keep the expiry stored when they were uploaded. Workflows can request a shorter retention period, down to 1 day. Example: 90. Leave blank for no override.",
+          "default": "90"
         },
         {
           "name": "OPT__actions__ARTIFACT_PREVIEW_MAX_SIZE",
           "label": "[actions] ARTIFACT_PREVIEW_MAX_SIZE",
-          "description": "Max artifact size in bytes that can be browsed or previewed in the web UI. Set to 0 to disable artifact previews, or -1 for no limit. Example: 10485760. Leave blank for no override."
+          "description": "Max artifact size in bytes that can be browsed or previewed in the web UI. Set to 0 to disable artifact previews, or -1 for no limit. Example: 10485760. Leave blank for no override.",
+          "default": "10485760"
         },
         {
           "name": "OPT__actions__RUN_RETENTION_DAYS",
           "label": "[actions] RUN_RETENTION_DAYS",
-          "description": "Days to keep completed runs. Old runs and everything under them will be deleted after this period. 0 means keep forever. Example: 400. Leave blank for no override."
+          "description": "Days to keep completed runs. Old runs and everything under them will be deleted after this period. 0 means keep forever. Example: 400. Leave blank for no override.",
+          "default": "400"
         },
         {
           "name": "OPT__actions__ZOMBIE_TASK_TIMEOUT",
           "label": "[actions] ZOMBIE_TASK_TIMEOUT",
-          "description": "Timeout to stop the task which have running status, but haven't been updated for a long time Example: 10m. Leave blank for no override."
+          "description": "Timeout to stop the task which have running status, but haven't been updated for a long time Example: 10m. Leave blank for no override.",
+          "default": "10m"
         },
         {
           "name": "OPT__actions__ENDLESS_TASK_TIMEOUT",
           "label": "[actions] ENDLESS_TASK_TIMEOUT",
-          "description": "Timeout to stop the tasks which have running status and continuous updates, but don't end for a long time Example: 3h. Leave blank for no override."
+          "description": "Timeout to stop the tasks which have running status and continuous updates, but don't end for a long time Example: 3h. Leave blank for no override.",
+          "default": "3h"
         },
         {
           "name": "OPT__actions__ABANDONED_JOB_TIMEOUT",
           "label": "[actions] ABANDONED_JOB_TIMEOUT",
-          "description": "Timeout to cancel the jobs which haven't started and haven't been updated for a long time Example: 24h. Leave blank for no override."
+          "description": "Timeout to cancel the jobs which haven't started and haven't been updated for a long time Example: 24h. Leave blank for no override.",
+          "default": "24h"
         },
         {
           "name": "OPT__actions__SKIP_WORKFLOW_STRINGS",
           "label": "[actions] SKIP_WORKFLOW_STRINGS",
-          "description": "Strings committers can place inside a commit message or PR title to skip executing the corresponding actions workflow Example: [skip ci],[ci skip],[no ci],[skip actions],[actions skip]. Leave blank for no override."
+          "description": "Strings committers can place inside a commit message or PR title to skip executing the corresponding actions workflow Example: [skip ci],[ci skip],[no ci],[skip actions],[actions skip]. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__actions__WORKFLOW_DIRS",
           "label": "[actions] WORKFLOW_DIRS",
-          "description": "Comma-separated list of workflow directories, the first one to exist in a repo is used to find Actions workflow files Example: .gitea/workflows,.github/workflows. Leave blank for no override."
+          "description": "Comma-separated list of workflow directories, the first one to exist in a repo is used to find Actions workflow files Example: .gitea/workflows,.github/workflows. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__actions__SCOPED_WORKFLOW_DIRS",
           "label": "[actions] SCOPED_WORKFLOW_DIRS",
-          "description": "Comma-separated list of scoped workflow directories in a source repository, the first one to exist is used. Files here are picked up only when the repo is registered as a scoped-workflow source; in any other repo they neither run repo-level nor scope-level. Must not overlap with WORKFLOW_DIRS. Leave empty so no directory is scanned; no scoped workflows are found or run. Example: .gitea/scoped_workflows. Leave blank for no override."
+          "description": "Comma-separated list of scoped workflow directories in a source repository, the first one to exist is used. Files here are picked up only when the repo is registered as a scoped-workflow source; in any other repo they neither run repo-level nor scope-level. Must not overlap with WORKFLOW_DIRS. Leave empty so no directory is scanned; no scoped workflows are found or run. Example: .gitea/scoped_workflows. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__actions__MAX_RERUN_ATTEMPTS",
           "label": "[actions] MAX_RERUN_ATTEMPTS",
-          "description": "Maximum number of attempts a single workflow run can have. Default value is 50. Example: 50. Leave blank for no override."
+          "description": "Maximum number of attempts a single workflow run can have. Default value is 50. Example: 50. Leave blank for no override.",
+          "default": "50"
         },
         {
           "name": "OPT__actions__MAX_CONCURRENT_TASK_PICKS",
           "label": "[actions] MAX_CONCURRENT_TASK_PICKS",
-          "description": "Maximum number of runners that may run the task-assignment query concurrently, per Gitea instance. Caps this instance's DB load when many runners poll at once; excess runners retry on their next poll. In a multi-instance deployment the cluster-wide limit is this value times the number of instances. Default value is 16. Example: 16. Leave blank for no override."
+          "description": "Maximum number of runners that may run the task-assignment query concurrently, per Gitea instance. Caps this instance's DB load when many runners poll at once; excess runners retry on their next poll. In a multi-instance deployment the cluster-wide limit is this value times the number of instances. Default value is 16. Example: 16. Leave blank for no override.",
+          "default": "16"
         },
         {
           "name": "OPT__storage_0X2E_actions_log__STORAGE_TYPE",
           "label": "[storage.actions_log] STORAGE_TYPE",
-          "description": "storage type Example: local. Leave blank for no override."
+          "description": "storage type Example: local. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__global_lock__SERVICE_TYPE",
           "label": "[global_lock] SERVICE_TYPE",
-          "description": "Lock service type, could be memory or redis Example: memory. Leave blank for no override."
+          "description": "Lock service type, could be memory or redis Example: memory. Leave blank for no override.",
+          "default": "memory"
         },
         {
           "name": "OPT__global_lock__SERVICE_CONN_STR",
           "label": "[global_lock] SERVICE_CONN_STR",
-          "description": "Ignored for the \"memory\" type. For \"redis\", default to [redis] CONN_STR. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Ignored for the \"memory\" type. For \"redis\", default to [redis] CONN_STR. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "GITEA_EXTRA_OPTIONS",
