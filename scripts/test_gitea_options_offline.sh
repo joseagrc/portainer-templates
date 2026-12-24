@@ -32,4 +32,10 @@ before=$(sha256sum "$conf")
 export GITEA_EXTRA_OPTIONS="security::INSTALL_LOCK=false"
 if run 2>/dev/null; then exit 1; fi
 test "$before" = "$(sha256sum "$conf")"
+unset GITEA_EXTRA_OPTIONS
+export OPT__security__INSTALL_LOCK=false
+target=$(readlink "$conf")
+if run 2>/dev/null; then echo "Expected protected OPT__ input to be rejected" >&2; exit 1; fi
+test "$before" = "$(sha256sum "$conf")"
+test "$target" = "$(readlink "$conf")"
 '

@@ -9,7 +9,9 @@ declare -A overrides=() protected=()
 for n in ${!GITEA__@}; do protected["${n,,}"]=1; done
 for n in ${!OPT__@}; do
     [[ -n ${!n} ]] || continue
-    overrides["GITEA__${n#OPT__}"]=${!n}
+    key=GITEA__${n#OPT__}
+    [[ ! -v protected[${key,,}] ]] || fail "Optional setting duplicates a stack-managed key"
+    overrides["$key"]=${!n}
 done
 # Additional named settings: ampersand-separated section::key=value.
 # Values support %26 (&) and %25 (%); no eval, shell expansion or sourcing.
