@@ -29,7 +29,15 @@ EXAMPLES = {"SMTP_ADDR": "smtp.example.com", "SMTP_PORT": "465", "PROTOCOL": "sm
             "SIGNING_NAME": "Forge", "ALLOWED_TYPES": "image/png", "REQUEST_ID_HEADERS": "X-Request-ID",
             "ACME_EMAIL": "ops@example.com", "REDIRECTOR_USE_PROXY_PROTOCOL": "false",
             "LOCAL_USE_PROXY_PROTOCOL": "false", "USER_LOCATION_MAP_URL": "https://maps.example.com/",
-            "HOST": "imap.example.com", "PORT": "993", "USERNAME": "git@example.com"}
+            "PORT": "993", "USERNAME": "git@example.com"}
+
+# The upstream example repeats SSL_MODE under different database backends.
+# This stack uses PostgreSQL; HOST likewise needs a section-specific example.
+SECTION_EXAMPLES = {
+    ("database", "SSL_MODE"): "disable",
+    ("cache", "HOST"): "memcached.example.com:11211",
+    ("email.incoming", "HOST"): "imap.example.com",
+}
 
 
 def encode(value):
@@ -58,7 +66,10 @@ def inventory():
                 name = f"OPT__{encode(group)}__{encode(key)}"
                 label = f"[{group or 'general'}] {key}"
                 helptext = " ".join(comments) or f"Set {key} in the {group or 'general'} configuration."
-                sample = example or EXAMPLES.get(key)
+                if (group, key) == ("database", "SSL_MODE"):
+                    helptext = ("PostgreSQL connection security: disable, require, or verify-full. "
+                                "For verified TLS, configure the server certificate and trusted CA.")
+                sample = SECTION_EXAMPLES.get((group, key)) or example or EXAMPLES.get(key)
                 if (not example and re.search(r"PASSWD$|PASSWORD$|SECRET$|TOKEN$|SECRET_KEY$|ACCESS_KEY(_ID)?$|ACCOUNT_KEY$|HMAC_KEY$|SITEKEY$", key)):
                     sample = "<your private value>"
                 if not sample:

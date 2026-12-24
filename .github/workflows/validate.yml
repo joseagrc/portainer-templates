@@ -15,3 +15,26 @@ jobs:
       - name: Validate Traefik multi-instance conventions
         run: python scripts/validate_traefik_templates.py
 
+  gitea-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check generated Gitea catalog and Compose configuration
+        run: python scripts/generate_gitea_options.py --check
+      - name: Validate Compose templates without starting services
+        run: python scripts/validate_compose_templates.py
+      - name: Run regression suite with PostgreSQL tools
+        run: |
+          export PATH="$(pg_config --bindir):$PATH"
+          for tool in initdb pg_ctl psql; do command -v "$tool"; done
+          python -m unittest discover -s scripts -v
+      - name: Test rootless configuration without deploying the stack
+        run: |
+          docker pull docker.gitea.com/gitea:28.5.0-rootless
+          sh scripts/test_gitea_options_offline.sh

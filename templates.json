@@ -1315,7 +1315,7 @@
         {
           "name": "OPT__database__SSL_MODE",
           "label": "[database] SSL_MODE",
-          "description": "Set SSL_MODE in the database configuration. Example: false ; either \"false\" (default), \"true\", or \"skip-verify\". Leave blank for no override."
+          "description": "PostgreSQL connection security: disable, require, or verify-full. For verified TLS, configure the server certificate and trusted CA. Example: disable. Leave blank for no override."
         },
         {
           "name": "OPT__database__CHARSET_COLLATION",
@@ -3290,7 +3290,7 @@
         {
           "name": "OPT__cache__HOST",
           "label": "[cache] HOST",
-          "description": "For \"redis\" and \"memcache\", connection host address redis: default to shared [redis] CONN_STR memcache: `127.0.0.1:11211` twoqueue: `{\"size\":50000,\"recent_ratio\":0.25,\"ghost_ratio\":0.5}` or `50000` Example: imap.example.com. Leave blank for no override."
+          "description": "For \"redis\" and \"memcache\", connection host address redis: default to shared [redis] CONN_STR memcache: `127.0.0.1:11211` twoqueue: `{\"size\":50000,\"recent_ratio\":0.25,\"ghost_ratio\":0.5}` or `50000` Example: memcached.example.com:11211. Leave blank for no override."
         },
         {
           "name": "OPT__cache__ITEM_TTL",
