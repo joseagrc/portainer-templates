@@ -28,6 +28,21 @@ run
 grep -Eq "^APP_NAME *= *Gitea: Git with a cup of tea" "$conf"
 grep -Eq "^TEST_VALUE *= *preserved$" "$conf"
 ! grep -q SMTP_PORT "$conf" || exit 1
+# A missing specific quota inherits the global quota; explicit zero and -1 survive.
+export OPT__repository__MAX_CREATION_LIMIT=10
+for pair in : 3: :0 3:-1 :; do
+    export OPT__repository__USER_MAX_CREATION_LIMIT=${pair%:*}
+    export OPT__repository__ORG_MAX_CREATION_LIMIT=${pair#*:}
+    run
+    for key in MAX_CREATION_LIMIT USER_MAX_CREATION_LIMIT ORG_MAX_CREATION_LIMIT; do
+        name=OPT__repository__${key}
+        if [[ -n ${!name} ]]; then
+            grep -Eq "^$key *= *${!name}$" "$conf"
+        else
+            ! grep -Eq "^$key *=" "$conf" || exit 1
+        fi
+    done
+done
 before=$(sha256sum "$conf")
 export GITEA_EXTRA_OPTIONS="security::INSTALL_LOCK=false"
 if run 2>/dev/null; then exit 1; fi

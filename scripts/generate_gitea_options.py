@@ -103,6 +103,15 @@ def outputs():
     compose = path.read_text()
     managed = set(re.findall(r"^      GITEA__(\w+):", compose, re.M))
     fields = {k: v for k, v in inventory().items() if k[5:] not in managed}
+    # Prefills are submitted to Gitea. Never derive them from illustrative INI
+    # assignments, help text, or examples (some include endpoints and secrets).
+    profile = json.loads((OPTIONS / "form-defaults.json").read_text())
+    defaults = {f"OPT__{encode('' if section == 'general' else section)}__{encode(key)}": value
+                for section, settings in profile.items() for key, value in settings.items()}
+    if defaults.keys() - fields.keys() or not all(isinstance(v, str) for v in defaults.values()):
+        raise ValueError("Invalid or obsolete Gitea form default")
+    for key, field in fields.items():
+        field["default"] = defaults.get(key, "")
     env = [f'{key}: "${{{field["name"]}:-}}"' for key, field in fields.items()]
     compose = block(compose, "FORM", [*env, 'GITEA_EXTRA_OPTIONS: "${GITEA_EXTRA_OPTIONS:-}"'])
     script = (OPTIONS / "apply.sh").read_text().replace("$", "$$").splitlines()
@@ -114,7 +123,9 @@ def outputs():
     before = json.dumps(template, ensure_ascii=False, indent=2)
     core = [f for f in template["env"] if not f["name"].startswith("OPT__")
             and f["name"] not in {*ALIASES.values(), "GITEA_EXTRA_OPTIONS"}]
-    template["env"] = [*core, *fields.values(), dict(name="GITEA_EXTRA_OPTIONS", label="Additional named Gitea settings",
+    for field in core:
+        field.setdefault("default", "")
+    template["env"] = [*core, *fields.values(), dict(name="GITEA_EXTRA_OPTIONS", default="", label="Additional named Gitea settings",
         description="Use section::key=value pairs separated by &. Encode literal & as %26 and % as %25. Example: git.config::fetch.prune=true. Leave blank for no override.")]
     template["note"] = template["note"].replace("and public registration is disabled by default", "but public registration follows Gitea defaults; explicitly set DISABLE_REGISTRATION=true for a private forge")
     def indent(s):

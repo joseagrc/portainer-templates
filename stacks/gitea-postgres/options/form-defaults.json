@@ -1,0 +1,572 @@
+{
+  "actions": {
+    "ABANDONED_JOB_TIMEOUT": "24h",
+    "ARTIFACT_PREVIEW_MAX_SIZE": "10485760",
+    "ARTIFACT_RETENTION_DAYS": "90",
+    "DEFAULT_ACTIONS_URL": "github",
+    "ENABLED": "true",
+    "ENDLESS_TASK_TIMEOUT": "3h",
+    "LOG_COMPRESSION": "zstd",
+    "LOG_RETENTION_DAYS": "365",
+    "MAX_CONCURRENT_TASK_PICKS": "16",
+    "MAX_RERUN_ATTEMPTS": "50",
+    "RUN_RETENTION_DAYS": "400",
+    "ZOMBIE_TASK_TIMEOUT": "10m"
+  },
+  "admin": {
+    "DEFAULT_EMAIL_NOTIFICATIONS": "enabled",
+    "DISABLE_REGULAR_ORG_CREATION": "false"
+  },
+  "api": {
+    "DEFAULT_GIT_TREES_PER_PAGE": "1000",
+    "DEFAULT_MAX_BLOB_SIZE": "10485760",
+    "DEFAULT_MAX_RESPONSE_SIZE": "104857600",
+    "DEFAULT_PAGING_NUM": "30",
+    "ENABLE_SWAGGER": "true",
+    "MAX_RESPONSE_ITEMS": "50"
+  },
+  "attachment": {
+    "ENABLED": "true",
+    "MAX_FILES": "5",
+    "MAX_SIZE": "100"
+  },
+  "audit": {
+    "RECORD_OUTPUT": "disabled",
+    "RETENTION_DAYS": "30"
+  },
+  "cache": {
+    "ADAPTER": "memory",
+    "INTERVAL": "60",
+    "ITEM_TTL": "16h"
+  },
+  "cache.last_commit": {
+    "ITEM_TTL": "8760h"
+  },
+  "camo": {
+    "ALWAYS": "false",
+    "ENABLED": "false"
+  },
+  "cors": {
+    "ALLOW_CREDENTIALS": "false",
+    "ENABLED": "false",
+    "HEADERS": "Content-Type,User-Agent",
+    "MAX_AGE": "10m",
+    "METHODS": "GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS"
+  },
+  "cron.archive_cleanup": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "OLDER_THAN": "24h",
+    "RUN_AT_START": "true",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.cancel_abandoned_jobs": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "SCHEDULE": "@every 6h"
+  },
+  "cron.check_repo_stats": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "true",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.cleanup_action_runs": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.cleanup_actions": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.cleanup_hook_task_table": {
+    "CLEANUP_TYPE": "OlderThan",
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "NUMBER_TO_KEEP": "10",
+    "OLDER_THAN": "168h",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.cleanup_packages": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "OLDER_THAN": "24h",
+    "RUN_AT_START": "true",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.delete_generated_repository_avatars": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 72h"
+  },
+  "cron.delete_inactive_accounts": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@annually"
+  },
+  "cron.delete_missing_repos": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 72h"
+  },
+  "cron.delete_old_actions": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 168h"
+  },
+  "cron.delete_old_audit_events": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 24h"
+  },
+  "cron.delete_old_system_notices": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 168h"
+  },
+  "cron.delete_repo_archives": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false"
+  },
+  "cron.deleted_branches_cleanup": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "OLDER_THAN": "24h",
+    "RUN_AT_START": "true",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.gc_lfs": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "NUMBER_TO_CHECK_PER_REPO": "100",
+    "PROPORTION_TO_CHECK_PER_REPO": "0.6",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 24h"
+  },
+  "cron.git_gc_repos": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 72h"
+  },
+  "cron.rebuild_issue_indexer": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@annually"
+  },
+  "cron.reinit_missing_repos": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 72h"
+  },
+  "cron.repo_health_check": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.resync_all_hooks": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 72h"
+  },
+  "cron.resync_all_sshkeys": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 72h"
+  },
+  "cron.resync_all_sshprincipals": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 72h"
+  },
+  "cron.start_schedule_tasks": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 1m"
+  },
+  "cron.stop_endless_tasks": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "true",
+    "SCHEDULE": "@every 30m"
+  },
+  "cron.stop_zombie_tasks": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "true",
+    "SCHEDULE": "@every 5m"
+  },
+  "cron.sync_external_users": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@midnight",
+    "UPDATE_EXISTING": "true"
+  },
+  "cron.sync_repo_licenses": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@annually"
+  },
+  "cron.update_checker": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 168h"
+  },
+  "cron.update_migration_poster_id": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "true",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.update_mirrors": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "PULL_LIMIT": "50",
+    "PUSH_LIMIT": "50",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 10m"
+  },
+  "database": {
+    "AUTO_MIGRATION": "true",
+    "CONN_MAX_LIFETIME": "0s",
+    "DB_RETRIES": "10",
+    "DB_RETRY_BACKOFF": "3s",
+    "ITERATE_BUFFER_SIZE": "50",
+    "LOG_SQL": "false",
+    "MAX_IDLE_CONNS": "2",
+    "MAX_OPEN_CONNS": "0",
+    "SSL_MODE": "disable"
+  },
+  "email.incoming": {
+    "DELETE_HANDLED_MESSAGE": "true",
+    "ENABLED": "false",
+    "MAILBOX": "INBOX",
+    "MAXIMUM_MESSAGE_SIZE": "10485760",
+    "SKIP_TLS_VERIFY": "false",
+    "USE_TLS": "false"
+  },
+  "federation": {
+    "DIGEST_ALGORITHM": "SHA-256",
+    "ENABLED": "false",
+    "MAX_SIZE": "4",
+    "SHARE_USER_STATISTICS": "true"
+  },
+  "general": {
+    "APP_NAME": "Gitea: Git with a cup of tea",
+    "RUN_MODE": "prod"
+  },
+  "git": {
+    "BRANCHES_RANGE_SIZE": "20",
+    "COMMITS_RANGE_SIZE": "50",
+    "DISABLE_DIFF_HIGHLIGHT": "false",
+    "DISABLE_PARTIAL_CLONE": "false",
+    "ENABLE_AUTO_GIT_WIRE_PROTOCOL": "true",
+    "MAX_GIT_DIFF_FILES": "100",
+    "MAX_GIT_DIFF_LINES": "1000",
+    "MAX_GIT_DIFF_LINE_CHARACTERS": "5000",
+    "PULL_REQUEST_PUSH_MESSAGE": "true"
+  },
+  "git.timeout": {
+    "GC": "60",
+    "MIGRATE": "600",
+    "MIRROR": "300"
+  },
+  "global_lock": {
+    "SERVICE_TYPE": "memory"
+  },
+  "indexer": {
+    "ISSUE_INDEXER_TYPE": "bleve",
+    "REPO_INDEXER_ENABLED": "false",
+    "REPO_INDEXER_NAME": "gitea_codes",
+    "REPO_INDEXER_TYPE": "bleve",
+    "STARTUP_TIMEOUT": "30s",
+    "TYPE_BLEVE_MAX_FUZZINESS": "0"
+  },
+  "log": {
+    "BUFFER_LEN": "10000",
+    "ENABLE_SSH_LOG": "false",
+    "LEVEL": "Info",
+    "MODE": "console",
+    "STACKTRACE_LEVEL": "None"
+  },
+  "mailer": {
+    "EMBED_ATTACHMENT_IMAGES": "false",
+    "ENABLED": "false",
+    "ENABLE_HELO": "true",
+    "FORCE_TRUST_SERVER_CERT": "false",
+    "SENDMAIL_CONVERT_CRLF": "true",
+    "SENDMAIL_PATH": "sendmail",
+    "SENDMAIL_TIMEOUT": "5m",
+    "SEND_AS_PLAIN_TEXT": "false",
+    "USE_CLIENT_CERT": "false"
+  },
+  "metrics": {
+    "ENABLED": "false",
+    "ENABLED_ISSUE_BY_LABEL": "false",
+    "ENABLED_ISSUE_BY_REPOSITORY": "false"
+  },
+  "mirror": {
+    "DEFAULT_INTERVAL": "8h",
+    "DISABLE_NEW_PULL": "false",
+    "DISABLE_NEW_PUSH": "false",
+    "ENABLED": "true",
+    "MIN_INTERVAL": "10m"
+  },
+  "oauth2": {
+    "ACCESS_TOKEN_EXPIRATION_TIME": "3600",
+    "ENABLED": "true",
+    "INVALIDATE_REFRESH_TOKENS": "false",
+    "JWT_SIGNING_ALGORITHM": "RS256",
+    "JWT_SIGNING_PRIVATE_KEY_FILE": "jwt/private.pem",
+    "REFRESH_TOKEN_EXPIRATION_TIME": "730"
+  },
+  "oauth2_client": {
+    "ENABLE_AUTO_REGISTRATION": "false",
+    "UPDATE_AVATAR": "false"
+  },
+  "openid": {
+    "ENABLE_OPENID_SIGNIN": "false"
+  },
+  "other": {
+    "ENABLE_FEED": "true",
+    "ENABLE_SITEMAP": "true",
+    "SHOW_FOOTER_POWERED_BY": "true",
+    "SHOW_FOOTER_TEMPLATE_LOAD_TIME": "true",
+    "SHOW_FOOTER_VERSION": "true"
+  },
+  "packages": {
+    "DEFAULT_RPM_SIGN_ENABLED": "false",
+    "ENABLED": "true",
+    "LIMIT_SIZE_ALPINE": "-1",
+    "LIMIT_SIZE_CARGO": "-1",
+    "LIMIT_SIZE_CHEF": "-1",
+    "LIMIT_SIZE_COMPOSER": "-1",
+    "LIMIT_SIZE_CONAN": "-1",
+    "LIMIT_SIZE_CONDA": "-1",
+    "LIMIT_SIZE_CONTAINER": "-1",
+    "LIMIT_SIZE_CRAN": "-1",
+    "LIMIT_SIZE_DEBIAN": "-1",
+    "LIMIT_SIZE_GENERIC": "-1",
+    "LIMIT_SIZE_GO": "-1",
+    "LIMIT_SIZE_HELM": "-1",
+    "LIMIT_SIZE_MAVEN": "-1",
+    "LIMIT_SIZE_NPM": "-1",
+    "LIMIT_SIZE_NUGET": "-1",
+    "LIMIT_SIZE_PUB": "-1",
+    "LIMIT_SIZE_PYPI": "-1",
+    "LIMIT_SIZE_RPM": "-1",
+    "LIMIT_SIZE_RUBYGEMS": "-1",
+    "LIMIT_SIZE_SWIFT": "-1",
+    "LIMIT_SIZE_TERRAFORM_STATE": "-1",
+    "LIMIT_SIZE_VAGRANT": "-1",
+    "LIMIT_TOTAL_OWNER_COUNT": "-1",
+    "LIMIT_TOTAL_OWNER_SIZE": "-1"
+  },
+  "picture": {
+    "AVATAR_MAX_FILE_SIZE": "1048576",
+    "AVATAR_MAX_HEIGHT": "4096",
+    "AVATAR_MAX_ORIGIN_SIZE": "262144",
+    "AVATAR_MAX_WIDTH": "4096",
+    "AVATAR_RENDERED_SIZE_FACTOR": "2",
+    "GRAVATAR_SOURCE": "gravatar",
+    "REPOSITORY_AVATAR_FALLBACK": "none"
+  },
+  "proxy": {
+    "PROXY_ENABLED": "false"
+  },
+  "qos": {
+    "ENABLED": "false",
+    "MAX_WAITING": "100",
+    "TARGET_WAIT_TIME": "250ms"
+  },
+  "queue": {
+    "BATCH_LENGTH": "20",
+    "LENGTH": "100000",
+    "QUEUE_NAME": "_queue",
+    "SET_NAME": "_unique",
+    "TYPE": "level"
+  },
+  "repository": {
+    "ALLOW_FORK_WITHOUT_MAXIMUM_LIMIT": "true",
+    "DEFAULT_BRANCH": "main",
+    "DEFAULT_CLOSE_ISSUES_VIA_COMMITS_IN_ANY_BRANCH": "false",
+    "DEFAULT_OBJECT_FORMAT": "sha1",
+    "DEFAULT_PUSH_CREATE_PRIVATE": "true",
+    "DISABLE_HTTP_GIT": "false",
+    "DISABLE_MIGRATIONS": "false",
+    "DISABLE_STARS": "false",
+    "ENABLE_PUSH_CREATE_ORG": "false",
+    "ENABLE_PUSH_CREATE_USER": "false",
+    "FORCE_PRIVATE": "false",
+    "MAX_CREATION_LIMIT": "-1",
+    "PREFIX_ARCHIVE_FILES": "true",
+    "SCRIPT_TYPE": "bash"
+  },
+  "repository.pull-request": {
+    "ADD_CO_COMMITTER_TRAILERS": "true",
+    "DEFAULT_MERGE_MESSAGE_ALL_AUTHORS": "false",
+    "DEFAULT_MERGE_MESSAGE_COMMITS_LIMIT": "50",
+    "DEFAULT_MERGE_MESSAGE_MAX_APPROVERS": "10",
+    "DEFAULT_MERGE_MESSAGE_OFFICIAL_APPROVERS_ONLY": "true",
+    "DEFAULT_MERGE_STYLE": "merge",
+    "DELAY_CHECK_FOR_INACTIVE_DAYS": "7",
+    "POPULATE_SQUASH_COMMENT_WITH_COMMIT_MESSAGES": "false",
+    "RETARGET_CHILDREN_ON_MERGE": "true"
+  },
+  "repository.release": {
+    "DEFAULT_PAGING_NUM": "10",
+    "FILE_MAX_SIZE": "2048",
+    "MAX_FILES": "5"
+  },
+  "repository.upload": {
+    "ENABLED": "true",
+    "FILE_MAX_SIZE": "50",
+    "MAX_FILES": "5"
+  },
+  "security": {
+    "COOKIE_REMEMBER_NAME": "gitea_incredible",
+    "DISABLE_GIT_HOOKS": "true",
+    "DISABLE_WEBHOOKS": "false",
+    "IMPORT_LOCAL_PATHS": "false",
+    "LOGIN_REMEMBER_DAYS": "31",
+    "MIN_PASSWORD_LENGTH": "8",
+    "ONLY_ALLOW_PUSH_IF_GITEA_ENVIRONMENT_SET": "true",
+    "PASSWORD_CHECK_PWN": "false",
+    "RECORD_USER_SIGNUP_METADATA": "false",
+    "REVERSE_PROXY_AUTHENTICATION_EMAIL": "X-WEBAUTH-EMAIL",
+    "REVERSE_PROXY_AUTHENTICATION_FULL_NAME": "X-WEBAUTH-FULLNAME",
+    "REVERSE_PROXY_AUTHENTICATION_USER": "X-WEBAUTH-USER",
+    "REVERSE_PROXY_LIMIT": "1",
+    "SUCCESSFUL_TOKENS_CACHE_SIZE": "20"
+  },
+  "server": {
+    "ACME_ACCEPTTOS": "false",
+    "ACME_DIRECTORY": "https",
+    "ALLOW_GRACEFUL_RESTARTS": "true",
+    "DISABLE_SSH": "false",
+    "ENABLE_ACME": "false",
+    "ENABLE_GZIP": "false",
+    "ENABLE_PPROF": "false",
+    "GRACEFUL_HAMMER_TIME": "60s",
+    "HTTP_ADDR": "0.0.0.0",
+    "LANDING_PAGE": "home",
+    "LFS_HTTP_AUTH_EXPIRY": "24h",
+    "PORT_TO_REDIRECT": "80",
+    "PROTOCOL": "http",
+    "PROXY_PROTOCOL_ACCEPT_UNKNOWN": "false",
+    "PROXY_PROTOCOL_HEADER_TIMEOUT": "5s",
+    "PROXY_PROTOCOL_TLS_BRIDGING": "false",
+    "REDIRECT_OTHER_PORT": "false",
+    "SSH_AUTHORIZED_KEYS_BACKUP": "false",
+    "SSH_AUTHORIZED_PRINCIPALS_BACKUP": "true",
+    "SSH_CREATE_AUTHORIZED_KEYS_FILE": "true",
+    "SSH_CREATE_AUTHORIZED_PRINCIPALS_FILE": "true",
+    "SSH_EXPOSE_ANONYMOUS": "false",
+    "SSH_SERVER_USE_PROXY_PROTOCOL": "false",
+    "STATIC_CACHE_TIME": "6h",
+    "UNIX_SOCKET_PERMISSION": "666",
+    "USE_PROXY_PROTOCOL": "false"
+  },
+  "service": {
+    "ACTIVE_CODE_LIVE_MINUTES": "180",
+    "ALLOW_CROSS_REPOSITORY_DEPENDENCIES": "true",
+    "ALLOW_ONLY_EXTERNAL_REGISTRATION": "false",
+    "ALLOW_ONLY_INTERNAL_REGISTRATION": "false",
+    "AUTO_WATCH_NEW_REPOS": "true",
+    "AUTO_WATCH_ON_CHANGES": "false",
+    "DEFAULT_ALLOW_CREATE_ORGANIZATION": "true",
+    "DEFAULT_ALLOW_ONLY_CONTRIBUTORS_TO_TRACK_TIME": "true",
+    "DEFAULT_ENABLE_DEPENDENCIES": "true",
+    "DEFAULT_ENABLE_TIMETRACKING": "true",
+    "DEFAULT_KEEP_EMAIL_PRIVATE": "false",
+    "DEFAULT_ORG_MEMBER_VISIBLE": "false",
+    "DEFAULT_USER_IS_RESTRICTED": "false",
+    "DISABLE_REGISTRATION": "false",
+    "ENABLE_BASIC_AUTHENTICATION": "true",
+    "ENABLE_CAPTCHA": "false",
+    "ENABLE_PASSKEY_AUTHENTICATION": "true",
+    "ENABLE_PASSWORD_SIGNIN_FORM": "true",
+    "ENABLE_REVERSE_PROXY_AUTHENTICATION": "false",
+    "ENABLE_REVERSE_PROXY_AUTHENTICATION_API": "false",
+    "ENABLE_REVERSE_PROXY_AUTO_REGISTRATION": "false",
+    "ENABLE_REVERSE_PROXY_EMAIL": "false",
+    "ENABLE_REVERSE_PROXY_FULL_NAME": "false",
+    "ENABLE_TIMETRACKING": "true",
+    "ENABLE_USER_HEATMAP": "true",
+    "REGISTER_EMAIL_CONFIRM": "false",
+    "REGISTER_MANUAL_CONFIRM": "false",
+    "REQUIRE_CAPTCHA_FOR_LOGIN": "false",
+    "REQUIRE_SIGNIN_VIEW": "false",
+    "RESET_PASSWD_CODE_LIVE_MINUTES": "180",
+    "SHOW_MILESTONES_DASHBOARD_PAGE": "true",
+    "USER_DELETE_WITH_COMMENTS_MAX_TIME": "0"
+  },
+  "session": {
+    "COOKIE_NAME": "i_like_gitea",
+    "GC_INTERVAL_TIME": "86400",
+    "SESSION_LIFE_TIME": "86400"
+  },
+  "ui": {
+    "AMBIGUOUS_UNICODE_DETECTION": "true",
+    "CODE_COMMENT_LINES": "4",
+    "DEFAULT_SHOW_FULL_NAME": "false",
+    "EXPLORE_PAGING_NUM": "20",
+    "FEED_MAX_COMMIT_NUM": "5",
+    "FEED_PAGING_NUM": "20",
+    "GRAPH_MAX_COMMIT_NUM": "100",
+    "ISSUE_PAGING_NUM": "20",
+    "MAX_DISPLAY_FILE_SIZE": "8388608",
+    "ONLY_SHOW_RELEVANT_REPOS": "false",
+    "PREFERRED_TIMESTAMP_TENSE": "mixed",
+    "REACTION_MAX_USER_NUM": "10",
+    "SEARCH_REPO_DESCRIPTION": "true",
+    "SHOW_USER_EMAIL": "true",
+    "SITEMAP_PAGING_NUM": "20"
+  },
+  "ui.admin": {
+    "NOTICE_PAGING_NUM": "25",
+    "ORG_PAGING_NUM": "50",
+    "REPO_PAGING_NUM": "50",
+    "USER_PAGING_NUM": "50"
+  },
+  "ui.csv": {
+    "MAX_FILE_SIZE": "524288",
+    "MAX_ROWS": "2500"
+  },
+  "ui.notification": {
+    "MAX_TIMEOUT": "60s",
+    "MIN_TIMEOUT": "10s",
+    "TIMEOUT_STEP": "10s"
+  },
+  "ui.user": {
+    "ORG_PAGING_NUM": "15",
+    "REPO_PAGING_NUM": "15"
+  },
+  "webhook": {
+    "DELIVER_TIMEOUT": "5",
+    "PAGING_NUM": "10",
+    "QUEUE_LENGTH": "1000",
+    "SKIP_TLS_VERIFY": "false"
+  }
+}
