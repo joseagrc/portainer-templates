@@ -4350,202 +4350,242 @@
         {
           "name": "OPT__cron_0X2E_cleanup_packages__ENABLED",
           "label": "[cron.cleanup_packages] ENABLED",
-          "description": "Whether to enable the job Example: true. Leave blank for no override."
+          "description": "Whether to enable the job Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_packages__RUN_AT_START",
           "label": "[cron.cleanup_packages] RUN_AT_START",
-          "description": "Whether to always run at least once at start up time (if ENABLED) Example: true. Leave blank for no override."
+          "description": "Whether to always run at least once at start up time (if ENABLED) Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_packages__NOTICE_ON_SUCCESS",
           "label": "[cron.cleanup_packages] NOTICE_ON_SUCCESS",
-          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override."
+          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_packages__SCHEDULE",
           "label": "[cron.cleanup_packages] SCHEDULE",
-          "description": "Time interval for job to run Example: @midnight. Leave blank for no override."
+          "description": "Time interval for job to run Example: @midnight. Leave blank for no override.",
+          "default": "@midnight"
         },
         {
           "name": "OPT__cron_0X2E_cleanup_packages__OLDER_THAN",
           "label": "[cron.cleanup_packages] OLDER_THAN",
-          "description": "Unreferenced blobs created more than OLDER_THAN ago are subject to deletion Example: 24h. Leave blank for no override."
+          "description": "Unreferenced blobs created more than OLDER_THAN ago are subject to deletion Example: 24h. Leave blank for no override.",
+          "default": "24h"
         },
         {
           "name": "OPT__cron_0X2E_sync_repo_licenses__ENABLED",
           "label": "[cron.sync_repo_licenses] ENABLED",
-          "description": "Whether to enable the job Example: false. Leave blank for no override."
+          "description": "Whether to enable the job Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_sync_repo_licenses__RUN_AT_START",
           "label": "[cron.sync_repo_licenses] RUN_AT_START",
-          "description": "Whether to always run at least once at start up time (if ENABLED) Example: false. Leave blank for no override."
+          "description": "Whether to always run at least once at start up time (if ENABLED) Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_sync_repo_licenses__NOTICE_ON_SUCCESS",
           "label": "[cron.sync_repo_licenses] NOTICE_ON_SUCCESS",
-          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override."
+          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_sync_repo_licenses__SCHEDULE",
           "label": "[cron.sync_repo_licenses] SCHEDULE",
-          "description": "Time interval for job to run Example: @annually. Leave blank for no override."
+          "description": "Time interval for job to run Example: @annually. Leave blank for no override.",
+          "default": "@annually"
         },
         {
           "name": "OPT__cron_0X2E_delete_inactive_accounts__ENABLED",
           "label": "[cron.delete_inactive_accounts] ENABLED",
-          "description": "Set ENABLED in the cron.delete_inactive_accounts configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLED in the cron.delete_inactive_accounts configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_inactive_accounts__RUN_AT_START",
           "label": "[cron.delete_inactive_accounts] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.delete_inactive_accounts configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.delete_inactive_accounts configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_inactive_accounts__NOTICE_ON_SUCCESS",
           "label": "[cron.delete_inactive_accounts] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.delete_inactive_accounts configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.delete_inactive_accounts configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_inactive_accounts__SCHEDULE",
           "label": "[cron.delete_inactive_accounts] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.delete_inactive_accounts configuration. Example: @annually. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.delete_inactive_accounts configuration. Example: @annually. Leave blank for no override.",
+          "default": "@annually"
         },
         {
           "name": "OPT__cron_0X2E_delete_inactive_accounts__OLDER_THAN",
           "label": "[cron.delete_inactive_accounts] OLDER_THAN",
-          "description": "Set OLDER_THAN in the cron.delete_inactive_accounts configuration. Example: 168h. Leave blank for no override."
+          "description": "Set OLDER_THAN in the cron.delete_inactive_accounts configuration. Example: 168h. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron_0X2E_delete_repo_archives__ENABLED",
           "label": "[cron.delete_repo_archives] ENABLED",
-          "description": "Set ENABLED in the cron.delete_repo_archives configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLED in the cron.delete_repo_archives configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_repo_archives__RUN_AT_START",
           "label": "[cron.delete_repo_archives] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.delete_repo_archives configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.delete_repo_archives configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_repo_archives__NOTICE_ON_SUCCESS",
           "label": "[cron.delete_repo_archives] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.delete_repo_archives configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.delete_repo_archives configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_repo_archives__SCHEDULE",
           "label": "[cron.delete_repo_archives] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.delete_repo_archives configuration. Example: @annually;. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.delete_repo_archives configuration. Example: @annually;. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron_0X2E_git_gc_repos__ENABLED",
           "label": "[cron.git_gc_repos] ENABLED",
-          "description": "Set ENABLED in the cron.git_gc_repos configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLED in the cron.git_gc_repos configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_git_gc_repos__RUN_AT_START",
           "label": "[cron.git_gc_repos] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.git_gc_repos configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.git_gc_repos configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_git_gc_repos__NOTICE_ON_SUCCESS",
           "label": "[cron.git_gc_repos] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.git_gc_repos configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.git_gc_repos configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_git_gc_repos__SCHEDULE",
           "label": "[cron.git_gc_repos] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.git_gc_repos configuration. Example: @every 72h. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.git_gc_repos configuration. Example: @every 72h. Leave blank for no override.",
+          "default": "@every 72h"
         },
         {
           "name": "OPT__cron_0X2E_git_gc_repos__TIMEOUT",
           "label": "[cron.git_gc_repos] TIMEOUT",
-          "description": "Set TIMEOUT in the cron.git_gc_repos configuration. Example: 60s. Leave blank for no override."
+          "description": "Set TIMEOUT in the cron.git_gc_repos configuration. Example: 60s. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron_0X2E_git_gc_repos__ARGS",
           "label": "[cron.git_gc_repos] ARGS",
-          "description": "Arguments for command 'git gc' The default value is same with [git] -> GC_ARGS Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Arguments for command 'git gc' The default value is same with [git] -> GC_ARGS Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron_0X2E_resync_all_sshkeys__ENABLED",
           "label": "[cron.resync_all_sshkeys] ENABLED",
-          "description": "Set ENABLED in the cron.resync_all_sshkeys configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLED in the cron.resync_all_sshkeys configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_resync_all_sshkeys__RUN_AT_START",
           "label": "[cron.resync_all_sshkeys] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.resync_all_sshkeys configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.resync_all_sshkeys configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_resync_all_sshkeys__NOTICE_ON_SUCCESS",
           "label": "[cron.resync_all_sshkeys] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.resync_all_sshkeys configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.resync_all_sshkeys configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_resync_all_sshkeys__SCHEDULE",
           "label": "[cron.resync_all_sshkeys] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.resync_all_sshkeys configuration. Example: @every 72h. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.resync_all_sshkeys configuration. Example: @every 72h. Leave blank for no override.",
+          "default": "@every 72h"
         },
         {
           "name": "OPT__cron_0X2E_resync_all_sshprincipals__ENABLED",
           "label": "[cron.resync_all_sshprincipals] ENABLED",
-          "description": "Set ENABLED in the cron.resync_all_sshprincipals configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLED in the cron.resync_all_sshprincipals configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_resync_all_sshprincipals__RUN_AT_START",
           "label": "[cron.resync_all_sshprincipals] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.resync_all_sshprincipals configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.resync_all_sshprincipals configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_resync_all_sshprincipals__NOTICE_ON_SUCCESS",
           "label": "[cron.resync_all_sshprincipals] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.resync_all_sshprincipals configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.resync_all_sshprincipals configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_resync_all_sshprincipals__SCHEDULE",
           "label": "[cron.resync_all_sshprincipals] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.resync_all_sshprincipals configuration. Example: @every 72h. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.resync_all_sshprincipals configuration. Example: @every 72h. Leave blank for no override.",
+          "default": "@every 72h"
         },
         {
           "name": "OPT__cron_0X2E_resync_all_hooks__ENABLED",
           "label": "[cron.resync_all_hooks] ENABLED",
-          "description": "Set ENABLED in the cron.resync_all_hooks configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLED in the cron.resync_all_hooks configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_resync_all_hooks__RUN_AT_START",
           "label": "[cron.resync_all_hooks] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.resync_all_hooks configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.resync_all_hooks configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_resync_all_hooks__NOTICE_ON_SUCCESS",
           "label": "[cron.resync_all_hooks] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.resync_all_hooks configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.resync_all_hooks configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_resync_all_hooks__SCHEDULE",
           "label": "[cron.resync_all_hooks] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.resync_all_hooks configuration. Example: @every 72h. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.resync_all_hooks configuration. Example: @every 72h. Leave blank for no override.",
+          "default": "@every 72h"
         },
         {
           "name": "OPT__cron_0X2E_reinit_missing_repos__ENABLED",
           "label": "[cron.reinit_missing_repos] ENABLED",
-          "description": "Set ENABLED in the cron.reinit_missing_repos configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLED in the cron.reinit_missing_repos configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_reinit_missing_repos__RUN_AT_START",
           "label": "[cron.reinit_missing_repos] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.reinit_missing_repos configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.reinit_missing_repos configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_reinit_missing_repos__NOTICE_ON_SUCCESS",
           "label": "[cron.reinit_missing_repos] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.reinit_missing_repos configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.reinit_missing_repos configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_reinit_missing_repos__SCHEDULE",
           "label": "[cron.reinit_missing_repos] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.reinit_missing_repos configuration. Example: @every 72h. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.reinit_missing_repos configuration. Example: @every 72h. Leave blank for no override.",
+          "default": "@every 72h"
         },
         {
           "name": "OPT__cron_0X2E_delete_missing_repos__ENABLED",

@@ -64,6 +64,24 @@
     "RUN_AT_START": "false",
     "SCHEDULE": "@midnight"
   },
+  "cron.cleanup_packages": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "OLDER_THAN": "24h",
+    "RUN_AT_START": "true",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.delete_inactive_accounts": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@annually"
+  },
+  "cron.delete_repo_archives": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false"
+  },
   "cron.deleted_branches_cleanup": {
     "ENABLED": "true",
     "NOTICE_ON_SUCCESS": "false",
@@ -71,11 +89,41 @@
     "RUN_AT_START": "true",
     "SCHEDULE": "@midnight"
   },
+  "cron.git_gc_repos": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 72h"
+  },
+  "cron.reinit_missing_repos": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 72h"
+  },
   "cron.repo_health_check": {
     "ENABLED": "true",
     "NOTICE_ON_SUCCESS": "false",
     "RUN_AT_START": "false",
     "SCHEDULE": "@midnight"
+  },
+  "cron.resync_all_hooks": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 72h"
+  },
+  "cron.resync_all_sshkeys": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 72h"
+  },
+  "cron.resync_all_sshprincipals": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 72h"
   },
   "cron.sync_external_users": {
     "ENABLED": "true",
@@ -83,6 +131,12 @@
     "RUN_AT_START": "false",
     "SCHEDULE": "@midnight",
     "UPDATE_EXISTING": "true"
+  },
+  "cron.sync_repo_licenses": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@annually"
   },
   "cron.update_migration_poster_id": {
     "ENABLED": "true",
