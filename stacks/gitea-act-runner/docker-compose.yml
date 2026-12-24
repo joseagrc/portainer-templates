@@ -1,47 +1,31 @@
 services:
   runner:
-    image: ${GITEA_ACT_RUNNER_IMAGE}:${GITEA_ACT_RUNNER_TAG}
+    image: "${GITEA_ACT_RUNNER_IMAGE:-docker.io/gitea/runner}:${GITEA_ACT_RUNNER_TAG:-6.2.1}"
     restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "pgrep -x act_runner >/dev/null || pgrep -x gitea-runner >/dev/null"]
-      interval: 30s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
-    working_dir: /data
-    dns:
-      - 1.1.1.1
-      - 8.8.8.8
-    entrypoint:
-      - /bin/sh
-      - -ec
-    command:
-      - |
-        cd /data
-        act_runner generate-config > /data/config.yaml
-        sed -i 's|network: ""|network: "${NETWORK}"|' /data/config.yaml
-        sed -i 's|^  options:.*|  options: --dns=1.1.1.1 --dns=8.8.8.8|' /data/config.yaml
-        if [ ! -f .runner ]; then
-          act_runner register --no-interactive \
-            --instance "$${GITEA_INSTANCE_URL}" \
-            --token "$${GITEA_RUNNER_REGISTRATION_TOKEN}" \
-            --name "$${GITEA_RUNNER_NAME}" \
-            --labels "$${GITEA_RUNNER_LABELS}"
-        fi
-        exec act_runner daemon --config /data/config.yaml
     environment:
-      GITEA_INSTANCE_URL: "${GITEA_INSTANCE_URL}"
-      GITEA_RUNNER_REGISTRATION_TOKEN: "${GITEA_RUNNER_REGISTRATION_TOKEN}"
+      GITEA_INSTANCE_URL: "${GITEA_INSTANCE_URL:?Set GITEA_INSTANCE_URL to the reachable Gitea URL}"
+      GITEA_RUNNER_REGISTRATION_TOKEN_FILE: /run/secrets/gitea_runner_token
       GITEA_RUNNER_NAME: "${RUNNER_NAME:-server1-runner}"
-      GITEA_RUNNER_LABELS: "ubuntu-latest:docker://gitea/runner-images:ubuntu-latest,ubuntu-24.04:docker://gitea/runner-images:ubuntu-24.04,ubuntu-22.04:docker://gitea/runner-images:ubuntu-22.04"
+      GITEA_RUNNER_LABELS: "${GITEA_RUNNER_LABELS:-ubuntu-latest:docker://docker.gitea.com/runner-images:ubuntu-latest,ubuntu-24.04:docker://docker.gitea.com/runner-images:ubuntu-24.04,ubuntu-22.04:docker://docker.gitea.com/runner-images:ubuntu-22.04}"
+      CONFIG_FILE: "${GITEA_RUNNER_CONFIG:-}"
     volumes:
       - data:/data
-      - /var/run/docker.sock:/var/run/docker.sock
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${GITEA_RUNNER_TOKEN_FILE:?Set GITEA_RUNNER_TOKEN_FILE to an existing absolute host file path}"
+        target: /run/secrets/gitea_runner_token
+        read_only: true
+        bind:
+          create_host_path: false
 
 volumes:
   data:
 
 networks:
   default:
-    name: "${NETWORK}"
+    name: "${NETWORK:-proxy}"
     external: true

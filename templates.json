@@ -5884,9 +5884,9 @@
     {
       "id": 5,
       "type": 3,
-      "title": "Gitea act runner",
-      "description": "Gitea runner setup",
-      "note": "Deploys a Gitea act runner.",
+      "title": "Gitea Actions Runner",
+      "description": "Runs trusted Gitea Actions workflows using the Docker daemon on a dedicated Linux host.",
+      "note": "Requires Gitea Actions, an existing Docker network, and a registration token file on the runner host. The Docker socket grants host-level control. Do not install on a shared production host or run untrusted workflows.",
       "categories": [
         "CI/CD"
       ],
@@ -5898,31 +5898,49 @@
       },
       "env": [
         {
-          "default": "gitea/act_runner",
-          "label": "Gitea act runner image",
-          "name": "GITEA_ACT_RUNNER_IMAGE"
+          "name": "GITEA_ACT_RUNNER_IMAGE",
+          "label": "Runner image",
+          "description": "External Docker daemon edition; do not use a DinD image. Example: docker.io/gitea/runner.",
+          "default": "docker.io/gitea/runner"
         },
         {
-          "default": "0.2.13-dind-rootless",
-          "label": "Gitea act runner tag",
-          "name": "GITEA_ACT_RUNNER_TAG"
+          "name": "GITEA_ACT_RUNNER_TAG",
+          "label": "Runner version",
+          "description": "Pin a tested release without a DinD suffix. Example: 6.2.1.",
+          "default": "6.2.1"
         },
         {
-          "label": "Gitea instance url",
-          "name": "GITEA_INSTANCE_URL"
+          "name": "GITEA_INSTANCE_URL",
+          "label": "Gitea URL",
+          "description": "Required. Use the full Gitea URL reachable from the runner and job containers. Example: https://git.example.org."
         },
         {
-          "label": "Gitea instance registration token",
-          "name": "GITEA_RUNNER_REGISTRATION_TOKEN"
+          "name": "GITEA_RUNNER_TOKEN_FILE",
+          "label": "Token file on host",
+          "description": "Required. Absolute path on the Docker endpoint, not the token itself. Example: /etc/gitea-runner/registration-token."
         },
         {
-          "label": "Runner Name",
-          "name": "RUNNER_NAME"
+          "name": "RUNNER_NAME",
+          "label": "Runner name",
+          "description": "Display name used during registration. Example: ci-linux-01.",
+          "default": "server1-runner"
         },
         {
-          "default": "proxy",
-          "label": "Network name",
-          "name": "NETWORK"
+          "name": "NETWORK",
+          "label": "Runner network",
+          "description": "Existing network for the runner service, not workflow jobs. Example: proxy.",
+          "default": "proxy"
+        },
+        {
+          "name": "GITEA_RUNNER_LABELS",
+          "label": "Workflow labels",
+          "description": "Comma-separated runs-on labels mapped to job images. Example: ubuntu-latest:docker://docker.gitea.com/runner-images:ubuntu-latest.",
+          "default": "ubuntu-latest:docker://docker.gitea.com/runner-images:ubuntu-latest,ubuntu-24.04:docker://docker.gitea.com/runner-images:ubuntu-24.04,ubuntu-22.04:docker://docker.gitea.com/runner-images:ubuntu-22.04"
+        },
+        {
+          "name": "GITEA_RUNNER_CONFIG",
+          "label": "Runner config file",
+          "description": "Optional container path to a prepared runner config. Example: /data/custom.yaml. Leave blank for upstream defaults."
         }
       ]
     },
