@@ -2502,192 +2502,230 @@
         {
           "name": "OPT__repository__ROOT",
           "label": "[repository] ROOT",
-          "description": "Root path for storing all repository data. By default, it is set to \"{APP_DATA_PATH}/gitea-repositories\". A relative path is interpreted as \"{AppWorkPath}/{ROOT}\" (use AppWorkPath as base path). Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Root path for storing all repository data. By default, it is set to \"{APP_DATA_PATH}/gitea-repositories\". A relative path is interpreted as \"{AppWorkPath}/{ROOT}\" (use AppWorkPath as base path). Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__SCRIPT_TYPE",
           "label": "[repository] SCRIPT_TYPE",
-          "description": "The script type this server supports. Usually this is `bash`, but some users report that only `sh` is available. Example: bash. Leave blank for no override."
+          "description": "The script type this server supports. Usually this is `bash`, but some users report that only `sh` is available. Example: bash. Leave blank for no override.",
+          "default": "bash"
         },
         {
           "name": "OPT__repository__DETECTED_CHARSETS_ORDER",
           "label": "[repository] DETECTED_CHARSETS_ORDER",
-          "description": "DETECTED_CHARSETS_ORDER tie-break order for detected charsets. If the charsets have equal confidence, tie-breaking will be done by order in this list with charsets earlier in the list chosen in preference to those later. Adding \"defaults\" will place the unused charsets at that position. Example: UTF-8, UTF-16BE, UTF-16LE, UTF-32BE, UTF-32LE, ISO-8859, windows-1252, ISO-8859, windows-1250, ISO-8859, ISO-8859, ISO-8859, windows-1253, ISO-8859, windows-1255, ISO-8859, windows-1251, windows-1256, KOI8-R, ISO-8859, windows-1254, Shift_JIS, GB18030, EUC-JP, EUC-KR, Big5, ISO-2022, ISO-2022, ISO-2022. Leave blank for no override."
+          "description": "DETECTED_CHARSETS_ORDER tie-break order for detected charsets. If the charsets have equal confidence, tie-breaking will be done by order in this list with charsets earlier in the list chosen in preference to those later. Adding \"defaults\" will place the unused charsets at that position. Example: UTF-8, UTF-16BE, UTF-16LE, UTF-32BE, UTF-32LE, ISO-8859, windows-1252, ISO-8859, windows-1250, ISO-8859, ISO-8859, ISO-8859, windows-1253, ISO-8859, windows-1255, ISO-8859, windows-1251, windows-1256, KOI8-R, ISO-8859, windows-1254, Shift_JIS, GB18030, EUC-JP, EUC-KR, Big5, ISO-2022, ISO-2022, ISO-2022. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__ANSI_CHARSET",
           "label": "[repository] ANSI_CHARSET",
-          "description": "Default ANSI charset to override non-UTF-8 charsets to Example: windows-1252. Leave blank for no override."
+          "description": "Default ANSI charset to override non-UTF-8 charsets to Example: windows-1252. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__FORCE_PRIVATE",
           "label": "[repository] FORCE_PRIVATE",
-          "description": "Force every new repository to be private Example: false. Leave blank for no override."
+          "description": "Force every new repository to be private Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__repository__DEFAULT_PRIVATE",
           "label": "[repository] DEFAULT_PRIVATE",
-          "description": "Default privacy setting when creating a new repository, allowed values: last, private, public. Default is last which means the last setting used. Example: last. Leave blank for no override."
+          "description": "Default privacy setting when creating a new repository, allowed values: last, private, public. Default is last which means the last setting used. Example: last. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__DEFAULT_PUSH_CREATE_PRIVATE",
           "label": "[repository] DEFAULT_PUSH_CREATE_PRIVATE",
-          "description": "Default private when using push-to-create Example: true. Leave blank for no override."
+          "description": "Default private when using push-to-create Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__repository__MAX_CREATION_LIMIT",
           "label": "[repository] MAX_CREATION_LIMIT",
-          "description": "Global limit of repositories per user or org, applied at creation time. -1 means no limit To configure independent limits for users and orgs, use USER_MAX_CREATION_LIMIT and ORG_MAX_CREATION_LIMIT Example: -1. Leave blank for no override."
+          "description": "Global limit of repositories per user or org, applied at creation time. -1 means no limit To configure independent limits for users and orgs, use USER_MAX_CREATION_LIMIT and ORG_MAX_CREATION_LIMIT Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__repository__USER_MAX_CREATION_LIMIT",
           "label": "[repository] USER_MAX_CREATION_LIMIT",
-          "description": "Global limit of repositories per user, applied at creation time. -1 means no limit Takes precedence over MAX_CREATION_LIMIT when set Example: -1. Leave blank for no override."
+          "description": "Global limit of repositories per user, applied at creation time. -1 means no limit Takes precedence over MAX_CREATION_LIMIT when set Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__repository__ORG_MAX_CREATION_LIMIT",
           "label": "[repository] ORG_MAX_CREATION_LIMIT",
-          "description": "Global limit of repositories per organization, applied at creation time. -1 means no limit Takes precedence over MAX_CREATION_LIMIT when set Example: -1. Leave blank for no override."
+          "description": "Global limit of repositories per organization, applied at creation time. -1 means no limit Takes precedence over MAX_CREATION_LIMIT when set Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__repository__PREFERRED_LICENSES",
           "label": "[repository] PREFERRED_LICENSES",
-          "description": "Preferred Licenses to place at the top of the List The name here must match the filename in options/license or custom/options/license Example: Apache License 2.0,MIT License. Leave blank for no override."
+          "description": "Preferred Licenses to place at the top of the List The name here must match the filename in options/license or custom/options/license Example: Apache License 2.0,MIT License. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__DISABLE_HTTP_GIT",
           "label": "[repository] DISABLE_HTTP_GIT",
-          "description": "Disable the ability to interact with repositories using the HTTP protocol Example: false. Leave blank for no override."
+          "description": "Disable the ability to interact with repositories using the HTTP protocol Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__repository__ACCESS_CONTROL_ALLOW_ORIGIN",
           "label": "[repository] ACCESS_CONTROL_ALLOW_ORIGIN",
-          "description": "Value for Access-Control-Allow-Origin header, default is not to present WARNING: This may be harmful to your website if you do not give it a right value. Example: https://git.example.com. Leave blank for no override."
+          "description": "Value for Access-Control-Allow-Origin header, default is not to present WARNING: This may be harmful to your website if you do not give it a right value. Example: https://git.example.com. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__USE_COMPAT_SSH_URI",
           "label": "[repository] USE_COMPAT_SSH_URI",
-          "description": "Force ssh:// clone url instead of scp-style uri when default SSH port is used Example: false. Leave blank for no override."
+          "description": "Force ssh:// clone url instead of scp-style uri when default SSH port is used Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__GO_GET_CLONE_URL_PROTOCOL",
           "label": "[repository] GO_GET_CLONE_URL_PROTOCOL",
-          "description": "Scheme of the returned URL for the \"go get\" response. Default is \"https\" if DISABLE_HTTP_GIT=false or SSH is disabled, otherwise \"ssh\". Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Scheme of the returned URL for the \"go get\" response. Default is \"https\" if DISABLE_HTTP_GIT=false or SSH is disabled, otherwise \"ssh\". Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__DEFAULT_CLOSE_ISSUES_VIA_COMMITS_IN_ANY_BRANCH",
           "label": "[repository] DEFAULT_CLOSE_ISSUES_VIA_COMMITS_IN_ANY_BRANCH",
-          "description": "Close issues as long as a commit on any branch marks it as fixed Example: false. Leave blank for no override."
+          "description": "Close issues as long as a commit on any branch marks it as fixed Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__repository__ENABLE_PUSH_CREATE_USER",
           "label": "[repository] ENABLE_PUSH_CREATE_USER",
-          "description": "Allow users to push local repositories to Gitea and have them automatically created for a user or an org Example: false. Leave blank for no override."
+          "description": "Allow users to push local repositories to Gitea and have them automatically created for a user or an org Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__repository__ENABLE_PUSH_CREATE_ORG",
           "label": "[repository] ENABLE_PUSH_CREATE_ORG",
-          "description": "Set ENABLE_PUSH_CREATE_ORG in the repository configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLE_PUSH_CREATE_ORG in the repository configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__repository__DISABLED_REPO_UNITS",
           "label": "[repository] DISABLED_REPO_UNITS",
-          "description": "Comma separated list of globally disabled repo units. Allowed values: repo.issues, repo.ext_issues, repo.pulls, repo.wiki, repo.ext_wiki, repo.projects, repo.packages, repo.actions. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Comma separated list of globally disabled repo units. Allowed values: repo.issues, repo.ext_issues, repo.pulls, repo.wiki, repo.ext_wiki, repo.projects, repo.packages, repo.actions. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__DEFAULT_REPO_UNITS",
           "label": "[repository] DEFAULT_REPO_UNITS",
-          "description": "Comma separated list of default new repo units. Allowed values: repo.code, repo.releases, repo.issues, repo.pulls, repo.wiki, repo.projects, repo.packages, repo.actions. Note: Code and Releases can currently not be deactivated. If you specify default repo units you should still list them for future compatibility. External wiki and issue tracker can't be enabled by default as it requires additional settings. Disabled repo units will not be added to new repositories regardless if it is in the default list. Example: repo.code,repo.releases,repo.issues,repo.pulls,repo.wiki,repo.projects,repo.packages,repo.actions. Leave blank for no override."
+          "description": "Comma separated list of default new repo units. Allowed values: repo.code, repo.releases, repo.issues, repo.pulls, repo.wiki, repo.projects, repo.packages, repo.actions. Note: Code and Releases can currently not be deactivated. If you specify default repo units you should still list them for future compatibility. External wiki and issue tracker can't be enabled by default as it requires additional settings. Disabled repo units will not be added to new repositories regardless if it is in the default list. Example: repo.code,repo.releases,repo.issues,repo.pulls,repo.wiki,repo.projects,repo.packages,repo.actions. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__DEFAULT_FORK_REPO_UNITS",
           "label": "[repository] DEFAULT_FORK_REPO_UNITS",
-          "description": "Comma separated list of default forked repo units. The set of allowed values and rules are the same as DEFAULT_REPO_UNITS. Example: repo.code,repo.pulls. Leave blank for no override."
+          "description": "Comma separated list of default forked repo units. The set of allowed values and rules are the same as DEFAULT_REPO_UNITS. Example: repo.code,repo.pulls. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__DEFAULT_MIRROR_REPO_UNITS",
           "label": "[repository] DEFAULT_MIRROR_REPO_UNITS",
-          "description": "Comma separated list of default mirror repo units. The set of allowed values and rules are the same as DEFAULT_REPO_UNITS. Example: repo.code,repo.releases,repo.issues,repo.wiki,repo.projects,repo.packages. Leave blank for no override."
+          "description": "Comma separated list of default mirror repo units. The set of allowed values and rules are the same as DEFAULT_REPO_UNITS. Example: repo.code,repo.releases,repo.issues,repo.wiki,repo.projects,repo.packages. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__DEFAULT_TEMPLATE_REPO_UNITS",
           "label": "[repository] DEFAULT_TEMPLATE_REPO_UNITS",
-          "description": "Comma separated list of default template repo units. The set of allowed values and rules are the same as DEFAULT_REPO_UNITS. Example: repo.code,repo.releases,repo.issues,repo.pulls,repo.wiki,repo.projects,repo.packages. Leave blank for no override."
+          "description": "Comma separated list of default template repo units. The set of allowed values and rules are the same as DEFAULT_REPO_UNITS. Example: repo.code,repo.releases,repo.issues,repo.pulls,repo.wiki,repo.projects,repo.packages. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__PREFIX_ARCHIVE_FILES",
           "label": "[repository] PREFIX_ARCHIVE_FILES",
-          "description": "Prefix archive files by placing them in a directory named after the repository Example: true. Leave blank for no override."
+          "description": "Prefix archive files by placing them in a directory named after the repository Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__repository__DISABLE_MIGRATIONS",
           "label": "[repository] DISABLE_MIGRATIONS",
-          "description": "Disable migrating feature. Example: false. Leave blank for no override."
+          "description": "Disable migrating feature. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__repository__DISABLE_STARS",
           "label": "[repository] DISABLE_STARS",
-          "description": "Disable stars feature. Example: false. Leave blank for no override."
+          "description": "Disable stars feature. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__repository__DEFAULT_BRANCH",
           "label": "[repository] DEFAULT_BRANCH",
-          "description": "The default branch name of new repositories Example: main. Leave blank for no override."
+          "description": "The default branch name of new repositories Example: main. Leave blank for no override.",
+          "default": "main"
         },
         {
           "name": "OPT__repository__DEFAULT_OBJECT_FORMAT",
           "label": "[repository] DEFAULT_OBJECT_FORMAT",
-          "description": "The default Git object format of new repositories. Available values: sha1, sha256. Example: sha1. Leave blank for no override."
+          "description": "The default Git object format of new repositories. Available values: sha1, sha256. Example: sha1. Leave blank for no override.",
+          "default": "sha1"
         },
         {
           "name": "OPT__repository__ALLOW_ADOPTION_OF_UNADOPTED_REPOSITORIES",
           "label": "[repository] ALLOW_ADOPTION_OF_UNADOPTED_REPOSITORIES",
-          "description": "Allow adoption of unadopted repositories Example: false. Leave blank for no override."
+          "description": "Allow adoption of unadopted repositories Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__ALLOW_DELETION_OF_UNADOPTED_REPOSITORIES",
           "label": "[repository] ALLOW_DELETION_OF_UNADOPTED_REPOSITORIES",
-          "description": "Allow deletion of unadopted repositories Example: false. Leave blank for no override."
+          "description": "Allow deletion of unadopted repositories Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__DISABLE_DOWNLOAD_SOURCE_ARCHIVES",
           "label": "[repository] DISABLE_DOWNLOAD_SOURCE_ARCHIVES",
-          "description": "Don't allow download source archive files from UI Example: false. Leave blank for no override."
+          "description": "Don't allow download source archive files from UI Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository__ALLOW_FORK_WITHOUT_MAXIMUM_LIMIT",
           "label": "[repository] ALLOW_FORK_WITHOUT_MAXIMUM_LIMIT",
-          "description": "Allow to fork repositories without maximum number limit Example: true. Leave blank for no override."
+          "description": "Allow to fork repositories without maximum number limit Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__repository__ALLOW_FORK_INTO_SAME_OWNER",
           "label": "[repository] ALLOW_FORK_INTO_SAME_OWNER",
-          "description": "Allow to fork repositories into the same owner (user or organization) Example: false. Leave blank for no override."
+          "description": "Allow to fork repositories into the same owner (user or organization) Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_editor__LINE_WRAP_EXTENSIONS",
           "label": "[repository.editor] LINE_WRAP_EXTENSIONS",
-          "description": "List of file extensions for which lines should be wrapped in the Monaco editor Separate extensions with a comma. To line wrap files without an extension, just put a comma Example: .txt,.md,.markdown,.mdown,.mkd,.livemd,. Leave blank for no override."
+          "description": "List of file extensions for which lines should be wrapped in the Monaco editor Separate extensions with a comma. To line wrap files without an extension, just put a comma Example: .txt,.md,.markdown,.mdown,.mkd,.livemd,. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_upload__ENABLED",
           "label": "[repository.upload] ENABLED",
-          "description": "Whether repository file uploads are enabled. Defaults to `true` Example: true. Leave blank for no override."
+          "description": "Whether repository file uploads are enabled. Defaults to `true` Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__repository_0X2E_upload__ALLOWED_TYPES",
           "label": "[repository.upload] ALLOWED_TYPES",
-          "description": "Comma-separated list of allowed file extensions (`.zip`), mime types (`text/plain`) or wildcard type (`image/*`, `audio/*`, `video/*`). Empty value or `*/*` allows all types. Example: image/png. Leave blank for no override."
+          "description": "Comma-separated list of allowed file extensions (`.zip`), mime types (`text/plain`) or wildcard type (`image/*`, `audio/*`, `video/*`). Empty value or `*/*` allows all types. Example: image/png. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_upload__FILE_MAX_SIZE",
           "label": "[repository.upload] FILE_MAX_SIZE",
-          "description": "Max size of each file in megabytes. Defaults to 50MB Example: 50. Leave blank for no override."
+          "description": "Max size of each file in megabytes. Defaults to 50MB Example: 50. Leave blank for no override.",
+          "default": "50"
         },
         {
           "name": "OPT__repository_0X2E_upload__MAX_FILES",
           "label": "[repository.upload] MAX_FILES",
-          "description": "Max number of files per upload. Defaults to 5 Example: 5. Leave blank for no override."
+          "description": "Max number of files per upload. Defaults to 5 Example: 5. Leave blank for no override.",
+          "default": "5"
         },
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__WORK_IN_PROGRESS_PREFIXES",

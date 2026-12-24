@@ -58,6 +58,29 @@
     "MAX_WAITING": "100",
     "TARGET_WAIT_TIME": "250ms"
   },
+  "repository": {
+    "ALLOW_FORK_WITHOUT_MAXIMUM_LIMIT": "true",
+    "DEFAULT_BRANCH": "main",
+    "DEFAULT_CLOSE_ISSUES_VIA_COMMITS_IN_ANY_BRANCH": "false",
+    "DEFAULT_OBJECT_FORMAT": "sha1",
+    "DEFAULT_PUSH_CREATE_PRIVATE": "true",
+    "DISABLE_HTTP_GIT": "false",
+    "DISABLE_MIGRATIONS": "false",
+    "DISABLE_STARS": "false",
+    "ENABLE_PUSH_CREATE_ORG": "false",
+    "ENABLE_PUSH_CREATE_USER": "false",
+    "FORCE_PRIVATE": "false",
+    "MAX_CREATION_LIMIT": "-1",
+    "ORG_MAX_CREATION_LIMIT": "-1",
+    "PREFIX_ARCHIVE_FILES": "true",
+    "SCRIPT_TYPE": "bash",
+    "USER_MAX_CREATION_LIMIT": "-1"
+  },
+  "repository.upload": {
+    "ENABLED": "true",
+    "FILE_MAX_SIZE": "50",
+    "MAX_FILES": "5"
+  },
   "security": {
     "COOKIE_REMEMBER_NAME": "gitea_incredible",
     "DISABLE_GIT_HOOKS": "true",
