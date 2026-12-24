@@ -5070,117 +5070,140 @@
         {
           "name": "OPT__markup_0X2E_asciidoc__ENABLED",
           "label": "[markup.asciidoc] ENABLED",
-          "description": "Set ENABLED in the markup.asciidoc configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLED in the markup.asciidoc configuration. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markup_0X2E_asciidoc__FILE_EXTENSIONS",
           "label": "[markup.asciidoc] FILE_EXTENSIONS",
-          "description": "List of file extensions that should be rendered by an external command Example: .adoc,.asciidoc. Leave blank for no override."
+          "description": "List of file extensions that should be rendered by an external command Example: .adoc,.asciidoc. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markup_0X2E_asciidoc__RENDER_COMMAND",
           "label": "[markup.asciidoc] RENDER_COMMAND",
-          "description": "External command to render all matching extensions Example: \"asciidoc --out-file=- -\". Leave blank for no override."
+          "description": "External command to render all matching extensions Example: \"asciidoc --out-file=- -\". Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markup_0X2E_asciidoc__IS_INPUT_FILE",
           "label": "[markup.asciidoc] IS_INPUT_FILE",
-          "description": "Whether Gitea should write the content into a local temp file for the render command's input. * false: the content will be passed via STDIN to the command. * true: write the content into a local temp file, and pass the temp filename as argument to the command. Example: false. Leave blank for no override."
+          "description": "Whether Gitea should write the content into a local temp file for the render command's input. * false: the content will be passed via STDIN to the command. * true: write the content into a local temp file, and pass the temp filename as argument to the command. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markup_0X2E_asciidoc__RENDER_CONTENT_MODE",
           "label": "[markup.asciidoc] RENDER_CONTENT_MODE",
-          "description": "How the content will be rendered. * sanitized: Sanitize the content and render it inside current page, default to only allow a few HTML tags and attributes. Customized sanitizer rules can be defined in [markup.sanitizer.*] . * no-sanitizer: Disable the sanitizer and render the content inside current page. It's **insecure** and may lead to XSS attack if the content contains malicious code. * iframe: Render the content in a separate standalone page and embed it into current page by iframe. The iframe is in sandbox mode with same-origin disabled, and the JS code are safely isolated from parent page. Example: sanitized. Leave blank for no override."
+          "description": "How the content will be rendered. * sanitized: Sanitize the content and render it inside current page, default to only allow a few HTML tags and attributes. Customized sanitizer rules can be defined in [markup.sanitizer.*] . * no-sanitizer: Disable the sanitizer and render the content inside current page. It's **insecure** and may lead to XSS attack if the content contains malicious code. * iframe: Render the content in a separate standalone page and embed it into current page by iframe. The iframe is in sandbox mode with same-origin disabled, and the JS code are safely isolated from parent page. Example: sanitized. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markup_0X2E_asciidoc__RENDER_CONTENT_SANDBOX",
           "label": "[markup.asciidoc] RENDER_CONTENT_SANDBOX",
-          "description": "The sandbox applied to the Content-Security-Policy for the rendered content when RENDER_CONTENT_MODE is `iframe`. It defaults to a safe set of \"allow-*\" restrictions (space separated). You can also set it by your requirements or use \"disabled\" to disable the sandbox completely. When set it, make sure there is no security risk: * PDF-only content: generally safe to use \"disabled\", and it needs to be \"disabled\" because PDF only renders with no sandbox. * HTML content with JS: do not set \"allow-same-origin\" unless the \"RENDER_COMMAND\" can guarantee there is no XSS. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "The sandbox applied to the Content-Security-Policy for the rendered content when RENDER_CONTENT_MODE is `iframe`. It defaults to a safe set of \"allow-*\" restrictions (space separated). You can also set it by your requirements or use \"disabled\" to disable the sandbox completely. When set it, make sure there is no security risk: * PDF-only content: generally safe to use \"disabled\", and it needs to be \"disabled\" because PDF only renders with no sandbox. * HTML content with JS: do not set \"allow-same-origin\" unless the \"RENDER_COMMAND\" can guarantee there is no XSS. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markup_0X2E_asciidoc__NEED_POST_PROCESS",
           "label": "[markup.asciidoc] NEED_POST_PROCESS",
-          "description": "Whether post-process the rendered HTML content, including: resolve relative links and image sources, recognizing issue/commit references, escaping invisible characters, mentioning users, rendering permlink code blocks, replacing emoji shorthands, etc. By default, this is true when RENDER_CONTENT_MODE is `sanitized`, otherwise false. Example: false. Leave blank for no override."
+          "description": "Whether post-process the rendered HTML content, including: resolve relative links and image sources, recognizing issue/commit references, escaping invisible characters, mentioning users, rendering permlink code blocks, replacing emoji shorthands, etc. By default, this is true when RENDER_CONTENT_MODE is `sanitized`, otherwise false. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__metrics__ENABLED",
           "label": "[metrics] ENABLED",
-          "description": "Enables metrics endpoint. True or false; default is false. Example: false. Leave blank for no override."
+          "description": "Enables metrics endpoint. True or false; default is false. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__metrics__TOKEN",
           "label": "[metrics] TOKEN",
-          "description": "If you want to add authorization, specify a token here Example: <your private value>. Leave blank for no override."
+          "description": "If you want to add authorization, specify a token here Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__metrics__ENABLED_ISSUE_BY_LABEL",
           "label": "[metrics] ENABLED_ISSUE_BY_LABEL",
-          "description": "Enable issue by label metrics; default is false Example: false. Leave blank for no override."
+          "description": "Enable issue by label metrics; default is false Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__metrics__ENABLED_ISSUE_BY_REPOSITORY",
           "label": "[metrics] ENABLED_ISSUE_BY_REPOSITORY",
-          "description": "Enable issue by repository metrics; default is false Example: false. Leave blank for no override."
+          "description": "Enable issue by repository metrics; default is false Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__migrations__MAX_ATTEMPTS",
           "label": "[migrations] MAX_ATTEMPTS",
-          "description": "Max attempts per http/https request on migrations. Example: 3. Leave blank for no override."
+          "description": "Max attempts per http/https request on migrations. Example: 3. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__migrations__RETRY_BACKOFF",
           "label": "[migrations] RETRY_BACKOFF",
-          "description": "Backoff time per http/https request retry (seconds) Example: 3. Leave blank for no override."
+          "description": "Backoff time per http/https request retry (seconds) Example: 3. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__migrations__EGRESS_MODE",
           "label": "[migrations] EGRESS_MODE",
-          "description": "Mode toggles between strictness of scanning outgoing requests, same format as [security] EGRESS_MODE Example: lax. Leave blank for no override."
+          "description": "Mode toggles between strictness of scanning outgoing requests, same format as [security] EGRESS_MODE Example: lax. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__migrations__ALLOWED_HOST_LIST",
           "label": "[migrations] ALLOWED_HOST_LIST",
-          "description": "Hosts migrations and mirrors may call, same format as [security] ALLOWED_HOST_LIST. Private and loopback addresses need a builtin or CIDR entry. Example: git.example.com. Leave blank for no override."
+          "description": "Hosts migrations and mirrors may call, same format as [security] ALLOWED_HOST_LIST. Private and loopback addresses need a builtin or CIDR entry. Example: git.example.com. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__migrations__BLOCKED_HOST_LIST",
           "label": "[migrations] BLOCKED_HOST_LIST",
-          "description": "Hosts migrations and mirrors may never call, portless entries defaults to all ports blocked Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Hosts migrations and mirrors may never call, portless entries defaults to all ports blocked Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__federation__ENABLED",
           "label": "[federation] ENABLED",
-          "description": "Enable/Disable federation capabilities Example: false. Leave blank for no override."
+          "description": "Enable/Disable federation capabilities Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__federation__SHARE_USER_STATISTICS",
           "label": "[federation] SHARE_USER_STATISTICS",
-          "description": "Enable/Disable user statistics for nodeinfo if federation is enabled Example: true. Leave blank for no override."
+          "description": "Enable/Disable user statistics for nodeinfo if federation is enabled Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__federation__MAX_SIZE",
           "label": "[federation] MAX_SIZE",
-          "description": "Maximum federation request and response size (MB) Example: 4. Leave blank for no override."
+          "description": "Maximum federation request and response size (MB) Example: 4. Leave blank for no override.",
+          "default": "4"
         },
         {
           "name": "OPT__federation__ALGORITHMS",
           "label": "[federation] ALGORITHMS",
-          "description": "HTTP signature algorithms Example: rsa-sha256, rsa-sha512, ed25519. Leave blank for no override."
+          "description": "HTTP signature algorithms Example: rsa-sha256, rsa-sha512, ed25519. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__federation__DIGEST_ALGORITHM",
           "label": "[federation] DIGEST_ALGORITHM",
-          "description": "HTTP signature digest algorithm Example: SHA-256. Leave blank for no override."
+          "description": "HTTP signature digest algorithm Example: SHA-256. Leave blank for no override.",
+          "default": "SHA-256"
         },
         {
           "name": "OPT__federation__GET_HEADERS",
           "label": "[federation] GET_HEADERS",
-          "description": "GET headers for federation requests Example: (request-target), Date. Leave blank for no override."
+          "description": "GET headers for federation requests Example: (request-target), Date. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__federation__POST_HEADERS",
           "label": "[federation] POST_HEADERS",
-          "description": "POST headers for federation requests Example: (request-target), Date, Digest. Leave blank for no override."
+          "description": "POST headers for federation requests Example: (request-target), Date, Digest. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__packages__ENABLED",

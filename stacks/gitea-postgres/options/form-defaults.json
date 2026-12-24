@@ -252,6 +252,12 @@
     "SKIP_TLS_VERIFY": "false",
     "USE_TLS": "false"
   },
+  "federation": {
+    "DIGEST_ALGORITHM": "SHA-256",
+    "ENABLED": "false",
+    "MAX_SIZE": "4",
+    "SHARE_USER_STATISTICS": "true"
+  },
   "general": {
     "APP_NAME": "Gitea: Git with a cup of tea",
     "RUN_MODE": "prod"
@@ -297,6 +303,11 @@
     "SENDMAIL_TIMEOUT": "5m",
     "SEND_AS_PLAIN_TEXT": "false",
     "USE_CLIENT_CERT": "false"
+  },
+  "metrics": {
+    "ENABLED": "false",
+    "ENABLED_ISSUE_BY_LABEL": "false",
+    "ENABLED_ISSUE_BY_REPOSITORY": "false"
   },
   "mirror": {
     "DEFAULT_INTERVAL": "8h",
