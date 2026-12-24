@@ -2388,97 +2388,116 @@
         {
           "name": "OPT__service__ENABLE_USER_HEATMAP",
           "label": "[service] ENABLE_USER_HEATMAP",
-          "description": "Enable heatmap on users profiles. Example: true. Leave blank for no override."
+          "description": "Enable heatmap on users profiles. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__service__ENABLE_TIMETRACKING",
           "label": "[service] ENABLE_TIMETRACKING",
-          "description": "Enable Timetracking Example: true. Leave blank for no override."
+          "description": "Enable Timetracking Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__service__DEFAULT_ENABLE_TIMETRACKING",
           "label": "[service] DEFAULT_ENABLE_TIMETRACKING",
-          "description": "Default value for EnableTimetracking Repositories will use timetracking by default depending on this setting Example: true. Leave blank for no override."
+          "description": "Default value for EnableTimetracking Repositories will use timetracking by default depending on this setting Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__service__DEFAULT_ALLOW_ONLY_CONTRIBUTORS_TO_TRACK_TIME",
           "label": "[service] DEFAULT_ALLOW_ONLY_CONTRIBUTORS_TO_TRACK_TIME",
-          "description": "Default value for AllowOnlyContributorsToTrackTime Only users with write permissions can track time if this is true Example: true. Leave blank for no override."
+          "description": "Default value for AllowOnlyContributorsToTrackTime Only users with write permissions can track time if this is true Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__service__NO_REPLY_ADDRESS",
           "label": "[service] NO_REPLY_ADDRESS",
-          "description": "Value for the domain part of the user's email address in the git log if user has set KeepEmailPrivate to true. The user's email will be replaced with a concatenation of the user name in lower case, \"@\" and NO_REPLY_ADDRESS. Default value is \"noreply.\" + DOMAIN, where DOMAIN resolves to the value from server.DOMAIN Note: do not use the <DOMAIN> notation below Example: ; noreply.<DOMAIN>. Leave blank for no override."
+          "description": "Value for the domain part of the user's email address in the git log if user has set KeepEmailPrivate to true. The user's email will be replaced with a concatenation of the user name in lower case, \"@\" and NO_REPLY_ADDRESS. Default value is \"noreply.\" + DOMAIN, where DOMAIN resolves to the value from server.DOMAIN Note: do not use the <DOMAIN> notation below Example: ; noreply.<DOMAIN>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__SHOW_REGISTRATION_BUTTON",
           "label": "[service] SHOW_REGISTRATION_BUTTON",
-          "description": "Show Registration button Example: true. Leave blank for no override."
+          "description": "Show Registration button Example: true. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__SHOW_MILESTONES_DASHBOARD_PAGE",
           "label": "[service] SHOW_MILESTONES_DASHBOARD_PAGE",
-          "description": "Show milestones dashboard page - a view of all the user's milestones Example: true. Leave blank for no override."
+          "description": "Show milestones dashboard page - a view of all the user's milestones Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__service__AUTO_WATCH_NEW_REPOS",
           "label": "[service] AUTO_WATCH_NEW_REPOS",
-          "description": "Default value for AutoWatchNewRepos When adding a repo to a team or creating a new repo all team members will watch the repo automatically if enabled Example: true. Leave blank for no override."
+          "description": "Default value for AutoWatchNewRepos When adding a repo to a team or creating a new repo all team members will watch the repo automatically if enabled Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__service__AUTO_WATCH_ON_CHANGES",
           "label": "[service] AUTO_WATCH_ON_CHANGES",
-          "description": "Default value for AutoWatchOnChanges Make the user watch a repository When they commit for the first time Example: false. Leave blank for no override."
+          "description": "Default value for AutoWatchOnChanges Make the user watch a repository When they commit for the first time Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__service__USER_DELETE_WITH_COMMENTS_MAX_TIME",
           "label": "[service] USER_DELETE_WITH_COMMENTS_MAX_TIME",
-          "description": "Minimum amount of time a user must exist before comments are kept when the user is deleted. Example: 0. Leave blank for no override."
+          "description": "Minimum amount of time a user must exist before comments are kept when the user is deleted. Example: 0. Leave blank for no override.",
+          "default": "0"
         },
         {
           "name": "OPT__service__VALID_SITE_URL_SCHEMES",
           "label": "[service] VALID_SITE_URL_SCHEMES",
-          "description": "Valid site url schemes for user profiles Example: http,https. Leave blank for no override."
+          "description": "Valid site url schemes for user profiles Example: http,https. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service_0X2E_explore__REQUIRE_SIGNIN_VIEW",
           "label": "[service.explore] REQUIRE_SIGNIN_VIEW",
-          "description": "Only allow signed in users to view the explore pages. Example: false. Leave blank for no override."
+          "description": "Only allow signed in users to view the explore pages. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service_0X2E_explore__DISABLE_USERS_PAGE",
           "label": "[service.explore] DISABLE_USERS_PAGE",
-          "description": "Disable the users explore page. Example: false. Leave blank for no override."
+          "description": "Disable the users explore page. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service_0X2E_explore__DISABLE_ORGANIZATIONS_PAGE",
           "label": "[service.explore] DISABLE_ORGANIZATIONS_PAGE",
-          "description": "Disable the organizations explore page. Example: false. Leave blank for no override."
+          "description": "Disable the organizations explore page. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service_0X2E_explore__DISABLE_CODE_PAGE",
           "label": "[service.explore] DISABLE_CODE_PAGE",
-          "description": "Disable the code explore page. Example: false. Leave blank for no override."
+          "description": "Disable the code explore page. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__qos__ENABLED",
           "label": "[qos] ENABLED",
-          "description": "Enable request quality of service and overload protection. Example: false. Leave blank for no override."
+          "description": "Enable request quality of service and overload protection. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__qos__MAX_INFLIGHT",
           "label": "[qos] MAX_INFLIGHT",
-          "description": "The maximum number of concurrent requests that the server will process before enqueueing new requests. Default is \"CpuNum * 4\". Example: 32. Leave blank for no override."
+          "description": "The maximum number of concurrent requests that the server will process before enqueueing new requests. Default is \"CpuNum * 4\". Example: 32. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__qos__MAX_WAITING",
           "label": "[qos] MAX_WAITING",
-          "description": "The maximum number of requests that can be enqueued before new requests will be dropped. Example: 100. Leave blank for no override."
+          "description": "The maximum number of requests that can be enqueued before new requests will be dropped. Example: 100. Leave blank for no override.",
+          "default": "100"
         },
         {
           "name": "OPT__qos__TARGET_WAIT_TIME",
           "label": "[qos] TARGET_WAIT_TIME",
-          "description": "Target maximum wait time a request may be enqueued for. Requests that are enqueued for less than this amount of time will not be dropped. When wait times exceed this amount, a portion of requests will be dropped until wait times have decreased below this amount. Example: 250ms. Leave blank for no override."
+          "description": "Target maximum wait time a request may be enqueued for. Requests that are enqueued for less than this amount of time will not be dropped. When wait times exceed this amount, a portion of requests will be dropped until wait times have decreased below this amount. Example: 250ms. Leave blank for no override.",
+          "default": "250ms"
         },
         {
           "name": "OPT__repository__ROOT",
