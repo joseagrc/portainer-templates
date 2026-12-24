@@ -2118,17 +2118,20 @@
         {
           "name": "OPT__git_0X2E_config__diff_0X2E_algorithm",
           "label": "[git.config] diff.algorithm",
-          "description": "Set diff.algorithm in the git.config configuration. Example: histogram. Leave blank for no override."
+          "description": "Set diff.algorithm in the git.config configuration. Example: histogram. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__git_0X2E_config__core_0X2E_logAllRefUpdates",
           "label": "[git.config] core.logAllRefUpdates",
-          "description": "Set core.logAllRefUpdates in the git.config configuration. Example: true. Leave blank for no override."
+          "description": "Set core.logAllRefUpdates in the git.config configuration. Example: true. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__git_0X2E_config__maintenance_0X2E_strategy",
           "label": "[git.config] maintenance.strategy",
-          "description": "Set maintenance.strategy in the git.config configuration. Example: gc. Leave blank for no override."
+          "description": "Set maintenance.strategy in the git.config configuration. Example: gc. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__service__ACTIVE_CODE_LIVE_MINUTES",
