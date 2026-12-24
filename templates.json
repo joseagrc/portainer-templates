@@ -4590,202 +4590,242 @@
         {
           "name": "OPT__cron_0X2E_delete_missing_repos__ENABLED",
           "label": "[cron.delete_missing_repos] ENABLED",
-          "description": "Set ENABLED in the cron.delete_missing_repos configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLED in the cron.delete_missing_repos configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_missing_repos__RUN_AT_START",
           "label": "[cron.delete_missing_repos] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.delete_missing_repos configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.delete_missing_repos configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_missing_repos__NOTICE_ON_SUCCESS",
           "label": "[cron.delete_missing_repos] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.delete_missing_repos configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.delete_missing_repos configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_missing_repos__SCHEDULE",
           "label": "[cron.delete_missing_repos] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.delete_missing_repos configuration. Example: @every 72h. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.delete_missing_repos configuration. Example: @every 72h. Leave blank for no override.",
+          "default": "@every 72h"
         },
         {
           "name": "OPT__cron_0X2E_delete_generated_repository_avatars__ENABLED",
           "label": "[cron.delete_generated_repository_avatars] ENABLED",
-          "description": "Set ENABLED in the cron.delete_generated_repository_avatars configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLED in the cron.delete_generated_repository_avatars configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_generated_repository_avatars__RUN_AT_START",
           "label": "[cron.delete_generated_repository_avatars] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.delete_generated_repository_avatars configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.delete_generated_repository_avatars configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_generated_repository_avatars__NOTICE_ON_SUCCESS",
           "label": "[cron.delete_generated_repository_avatars] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.delete_generated_repository_avatars configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.delete_generated_repository_avatars configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_generated_repository_avatars__SCHEDULE",
           "label": "[cron.delete_generated_repository_avatars] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.delete_generated_repository_avatars configuration. Example: @every 72h. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.delete_generated_repository_avatars configuration. Example: @every 72h. Leave blank for no override.",
+          "default": "@every 72h"
         },
         {
           "name": "OPT__cron_0X2E_delete_old_actions__ENABLED",
           "label": "[cron.delete_old_actions] ENABLED",
-          "description": "Set ENABLED in the cron.delete_old_actions configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLED in the cron.delete_old_actions configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_old_actions__RUN_AT_START",
           "label": "[cron.delete_old_actions] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.delete_old_actions configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.delete_old_actions configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_old_actions__NOTICE_ON_SUCCESS",
           "label": "[cron.delete_old_actions] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.delete_old_actions configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.delete_old_actions configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_old_actions__SCHEDULE",
           "label": "[cron.delete_old_actions] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.delete_old_actions configuration. Example: @every 168h. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.delete_old_actions configuration. Example: @every 168h. Leave blank for no override.",
+          "default": "@every 168h"
         },
         {
           "name": "OPT__cron_0X2E_delete_old_actions__OLDER_THAN",
           "label": "[cron.delete_old_actions] OLDER_THAN",
-          "description": "Set OLDER_THAN in the cron.delete_old_actions configuration. Example: 8760h. Leave blank for no override."
+          "description": "Set OLDER_THAN in the cron.delete_old_actions configuration. Example: 8760h. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron_0X2E_delete_old_audit_events__ENABLED",
           "label": "[cron.delete_old_audit_events] ENABLED",
-          "description": "Set ENABLED in the cron.delete_old_audit_events configuration. Example: true. Leave blank for no override."
+          "description": "Set ENABLED in the cron.delete_old_audit_events configuration. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_delete_old_audit_events__RUN_AT_START",
           "label": "[cron.delete_old_audit_events] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.delete_old_audit_events configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.delete_old_audit_events configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_old_audit_events__NOTICE_ON_SUCCESS",
           "label": "[cron.delete_old_audit_events] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.delete_old_audit_events configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.delete_old_audit_events configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_old_audit_events__SCHEDULE",
           "label": "[cron.delete_old_audit_events] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.delete_old_audit_events configuration. Example: @every 24h. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.delete_old_audit_events configuration. Example: @every 24h. Leave blank for no override.",
+          "default": "@every 24h"
         },
         {
           "name": "OPT__cron_0X2E_delete_old_audit_events__OLDER_THAN",
           "label": "[cron.delete_old_audit_events] OLDER_THAN",
-          "description": "Defaults to [audit].RETENTION_DAYS Example: 720h. Leave blank for no override."
+          "description": "Defaults to [audit].RETENTION_DAYS Example: 720h. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron_0X2E_update_checker__ENABLED",
           "label": "[cron.update_checker] ENABLED",
-          "description": "Set ENABLED in the cron.update_checker configuration. Example: true. Leave blank for no override."
+          "description": "Set ENABLED in the cron.update_checker configuration. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_update_checker__RUN_AT_START",
           "label": "[cron.update_checker] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.update_checker configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.update_checker configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_update_checker__NOTICE_ON_SUCCESS",
           "label": "[cron.update_checker] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.update_checker configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.update_checker configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_update_checker__SCHEDULE",
           "label": "[cron.update_checker] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.update_checker configuration. Example: @every 168h. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.update_checker configuration. Example: @every 168h. Leave blank for no override.",
+          "default": "@every 168h"
         },
         {
           "name": "OPT__cron_0X2E_update_checker__HTTP_ENDPOINT",
           "label": "[cron.update_checker] HTTP_ENDPOINT",
-          "description": "Set HTTP_ENDPOINT in the cron.update_checker configuration. Example: https://dl.gitea.com/gitea/version.json. Leave blank for no override."
+          "description": "Set HTTP_ENDPOINT in the cron.update_checker configuration. Example: https://dl.gitea.com/gitea/version.json. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron_0X2E_delete_old_system_notices__ENABLED",
           "label": "[cron.delete_old_system_notices] ENABLED",
-          "description": "Set ENABLED in the cron.delete_old_system_notices configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLED in the cron.delete_old_system_notices configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_old_system_notices__RUN_AT_START",
           "label": "[cron.delete_old_system_notices] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.delete_old_system_notices configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.delete_old_system_notices configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_old_system_notices__NOTICE_ON_SUCCESS",
           "label": "[cron.delete_old_system_notices] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.delete_old_system_notices configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.delete_old_system_notices configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_delete_old_system_notices__SCHEDULE",
           "label": "[cron.delete_old_system_notices] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.delete_old_system_notices configuration. Example: @every 168h. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.delete_old_system_notices configuration. Example: @every 168h. Leave blank for no override.",
+          "default": "@every 168h"
         },
         {
           "name": "OPT__cron_0X2E_delete_old_system_notices__OLDER_THAN",
           "label": "[cron.delete_old_system_notices] OLDER_THAN",
-          "description": "Set OLDER_THAN in the cron.delete_old_system_notices configuration. Example: 8760h. Leave blank for no override."
+          "description": "Set OLDER_THAN in the cron.delete_old_system_notices configuration. Example: 8760h. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron_0X2E_gc_lfs__ENABLED",
           "label": "[cron.gc_lfs] ENABLED",
-          "description": "Set ENABLED in the cron.gc_lfs configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLED in the cron.gc_lfs configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_gc_lfs__RUN_AT_START",
           "label": "[cron.gc_lfs] RUN_AT_START",
-          "description": "Garbage collect LFS pointers in repositories (default false) Example: false. Leave blank for no override."
+          "description": "Garbage collect LFS pointers in repositories (default false) Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_gc_lfs__NOTICE_ON_SUCCESS",
           "label": "[cron.gc_lfs] NOTICE_ON_SUCCESS",
-          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override."
+          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_gc_lfs__SCHEDULE",
           "label": "[cron.gc_lfs] SCHEDULE",
-          "description": "Interval as a duration between each gc run (default every 24h) Example: @every 24h. Leave blank for no override."
+          "description": "Interval as a duration between each gc run (default every 24h) Example: @every 24h. Leave blank for no override.",
+          "default": "@every 24h"
         },
         {
           "name": "OPT__cron_0X2E_gc_lfs__OLDER_THAN",
           "label": "[cron.gc_lfs] OLDER_THAN",
-          "description": "Only attempt to garbage collect LFSMetaObjects older than this (default 7 days) Example: 168h. Leave blank for no override."
+          "description": "Only attempt to garbage collect LFSMetaObjects older than this (default 7 days) Example: 168h. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron_0X2E_gc_lfs__LAST_UPDATED_MORE_THAN_AGO",
           "label": "[cron.gc_lfs] LAST_UPDATED_MORE_THAN_AGO",
-          "description": "Only attempt to garbage collect LFSMetaObjects that have not been attempted to be garbage collected for this long (default 3 days) Example: 72h. Leave blank for no override."
+          "description": "Only attempt to garbage collect LFSMetaObjects that have not been attempted to be garbage collected for this long (default 3 days) Example: 72h. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron_0X2E_gc_lfs__NUMBER_TO_CHECK_PER_REPO",
           "label": "[cron.gc_lfs] NUMBER_TO_CHECK_PER_REPO",
-          "description": "Set NUMBER_TO_CHECK_PER_REPO in the cron.gc_lfs configuration. Example: 100. Leave blank for no override."
+          "description": "Set NUMBER_TO_CHECK_PER_REPO in the cron.gc_lfs configuration. Example: 100. Leave blank for no override.",
+          "default": "100"
         },
         {
           "name": "OPT__cron_0X2E_gc_lfs__PROPORTION_TO_CHECK_PER_REPO",
           "label": "[cron.gc_lfs] PROPORTION_TO_CHECK_PER_REPO",
-          "description": "Set PROPORTION_TO_CHECK_PER_REPO in the cron.gc_lfs configuration. Example: 0.6. Leave blank for no override."
+          "description": "Set PROPORTION_TO_CHECK_PER_REPO in the cron.gc_lfs configuration. Example: 0.6. Leave blank for no override.",
+          "default": "0.6"
         },
         {
           "name": "OPT__cron_0X2E_rebuild_issue_indexer__ENABLED",
           "label": "[cron.rebuild_issue_indexer] ENABLED",
-          "description": "Set ENABLED in the cron.rebuild_issue_indexer configuration. Example: false. Leave blank for no override."
+          "description": "Set ENABLED in the cron.rebuild_issue_indexer configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_rebuild_issue_indexer__RUN_AT_START",
           "label": "[cron.rebuild_issue_indexer] RUN_AT_START",
-          "description": "Set RUN_AT_START in the cron.rebuild_issue_indexer configuration. Example: false. Leave blank for no override."
+          "description": "Set RUN_AT_START in the cron.rebuild_issue_indexer configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_rebuild_issue_indexer__NOTICE_ON_SUCCESS",
           "label": "[cron.rebuild_issue_indexer] NOTICE_ON_SUCCESS",
-          "description": "Set NOTICE_ON_SUCCESS in the cron.rebuild_issue_indexer configuration. Example: false. Leave blank for no override."
+          "description": "Set NOTICE_ON_SUCCESS in the cron.rebuild_issue_indexer configuration. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_rebuild_issue_indexer__SCHEDULE",
           "label": "[cron.rebuild_issue_indexer] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.rebuild_issue_indexer configuration. Example: @annually. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.rebuild_issue_indexer configuration. Example: @annually. Leave blank for no override.",
+          "default": "@annually"
         },
         {
           "name": "OPT__cron_0X2E_stop_zombie_tasks__ENABLED",

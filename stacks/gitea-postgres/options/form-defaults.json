@@ -71,11 +71,41 @@
     "RUN_AT_START": "true",
     "SCHEDULE": "@midnight"
   },
+  "cron.delete_generated_repository_avatars": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 72h"
+  },
   "cron.delete_inactive_accounts": {
     "ENABLED": "false",
     "NOTICE_ON_SUCCESS": "false",
     "RUN_AT_START": "false",
     "SCHEDULE": "@annually"
+  },
+  "cron.delete_missing_repos": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 72h"
+  },
+  "cron.delete_old_actions": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 168h"
+  },
+  "cron.delete_old_audit_events": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 24h"
+  },
+  "cron.delete_old_system_notices": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 168h"
   },
   "cron.delete_repo_archives": {
     "ENABLED": "false",
@@ -89,11 +119,25 @@
     "RUN_AT_START": "true",
     "SCHEDULE": "@midnight"
   },
+  "cron.gc_lfs": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "NUMBER_TO_CHECK_PER_REPO": "100",
+    "PROPORTION_TO_CHECK_PER_REPO": "0.6",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 24h"
+  },
   "cron.git_gc_repos": {
     "ENABLED": "false",
     "NOTICE_ON_SUCCESS": "false",
     "RUN_AT_START": "false",
     "SCHEDULE": "@every 72h"
+  },
+  "cron.rebuild_issue_indexer": {
+    "ENABLED": "false",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@annually"
   },
   "cron.reinit_missing_repos": {
     "ENABLED": "false",
@@ -137,6 +181,12 @@
     "NOTICE_ON_SUCCESS": "false",
     "RUN_AT_START": "false",
     "SCHEDULE": "@annually"
+  },
+  "cron.update_checker": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 168h"
   },
   "cron.update_migration_poster_id": {
     "ENABLED": "true",
