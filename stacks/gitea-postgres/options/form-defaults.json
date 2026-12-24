@@ -1,4 +1,8 @@
 {
+  "admin": {
+    "DEFAULT_EMAIL_NOTIFICATIONS": "enabled",
+    "DISABLE_REGULAR_ORG_CREATION": "false"
+  },
   "audit": {
     "RECORD_OUTPUT": "disabled",
     "RETENTION_DAYS": "30"
@@ -45,6 +49,14 @@
     "MIGRATE": "600",
     "MIRROR": "300"
   },
+  "indexer": {
+    "ISSUE_INDEXER_TYPE": "bleve",
+    "REPO_INDEXER_ENABLED": "false",
+    "REPO_INDEXER_NAME": "gitea_codes",
+    "REPO_INDEXER_TYPE": "bleve",
+    "STARTUP_TIMEOUT": "30s",
+    "TYPE_BLEVE_MAX_FUZZINESS": "0"
+  },
   "log": {
     "BUFFER_LEN": "10000",
     "ENABLE_SSH_LOG": "false",
@@ -60,10 +72,20 @@
     "JWT_SIGNING_PRIVATE_KEY_FILE": "jwt/private.pem",
     "REFRESH_TOKEN_EXPIRATION_TIME": "730"
   },
+  "openid": {
+    "ENABLE_OPENID_SIGNIN": "false"
+  },
   "qos": {
     "ENABLED": "false",
     "MAX_WAITING": "100",
     "TARGET_WAIT_TIME": "250ms"
+  },
+  "queue": {
+    "BATCH_LENGTH": "20",
+    "LENGTH": "100000",
+    "QUEUE_NAME": "_queue",
+    "SET_NAME": "_unique",
+    "TYPE": "level"
   },
   "repository": {
     "ALLOW_FORK_WITHOUT_MAXIMUM_LIMIT": "true",

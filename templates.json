@@ -3210,207 +3210,248 @@
         {
           "name": "OPT__markdown__RENDER_OPTIONS_COMMENT",
           "label": "[markdown] RENDER_OPTIONS_COMMENT",
-          "description": "Customize render options for different contexts. Set to \"none\" to disable the defaults, or use comma separated list: * short-issue-pattern: recognized \"#123\" issue reference and render it as a link to the issue * new-line-hard-break: render soft line breaks as hard line breaks, which means a single newline character between paragraphs will cause a line break and adding trailing whitespace to paragraphs is not necessary to force a line break. Example: short-issue-pattern, new-line-hard-break. Leave blank for no override."
+          "description": "Customize render options for different contexts. Set to \"none\" to disable the defaults, or use comma separated list: * short-issue-pattern: recognized \"#123\" issue reference and render it as a link to the issue * new-line-hard-break: render soft line breaks as hard line breaks, which means a single newline character between paragraphs will cause a line break and adding trailing whitespace to paragraphs is not necessary to force a line break. Example: short-issue-pattern, new-line-hard-break. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markdown__RENDER_OPTIONS_WIKI",
           "label": "[markdown] RENDER_OPTIONS_WIKI",
-          "description": "Set RENDER_OPTIONS_WIKI in the markdown configuration. Example: short-issue-pattern. Leave blank for no override."
+          "description": "Set RENDER_OPTIONS_WIKI in the markdown configuration. Example: short-issue-pattern. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markdown__RENDER_OPTIONS_REPO_FILE",
           "label": "[markdown] RENDER_OPTIONS_REPO_FILE",
-          "description": "Set RENDER_OPTIONS_REPO_FILE in the markdown configuration. Example: short-issue-pattern. Leave blank for no override."
+          "description": "Set RENDER_OPTIONS_REPO_FILE in the markdown configuration. Example: short-issue-pattern. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markdown__CUSTOM_URL_SCHEMES",
           "label": "[markdown] CUSTOM_URL_SCHEMES",
-          "description": "Comma separated list of custom URL-Schemes that are allowed as links when rendering Markdown for example git,magnet,ftp (more at https://en.wikipedia.org/wiki/List_of_URI_schemes) URLs starting with http and https are always displayed, whatever is put in this entry. If this entry is empty, all URL schemes are allowed. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Comma separated list of custom URL-Schemes that are allowed as links when rendering Markdown for example git,magnet,ftp (more at https://en.wikipedia.org/wiki/List_of_URI_schemes) URLs starting with http and https are always displayed, whatever is put in this entry. If this entry is empty, all URL schemes are allowed. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markdown__FILE_EXTENSIONS",
           "label": "[markdown] FILE_EXTENSIONS",
-          "description": "List of file extensions that should be rendered/edited as Markdown Separate the extensions with a comma. To render files without any extension as markdown, just put a comma Example: .md,.markdown,.mdown,.mkd,.livemd. Leave blank for no override."
+          "description": "List of file extensions that should be rendered/edited as Markdown Separate the extensions with a comma. To render files without any extension as markdown, just put a comma Example: .md,.markdown,.mdown,.mkd,.livemd. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markdown__ENABLE_MATH",
           "label": "[markdown] ENABLE_MATH",
-          "description": "Enables math inline and block detection Example: true. Leave blank for no override."
+          "description": "Enables math inline and block detection Example: true. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__markdown__MATH_CODE_BLOCK_DETECTION",
           "label": "[markdown] MATH_CODE_BLOCK_DETECTION",
-          "description": "Enable delimiters for math code block detection. Set to \"none\" to disable all, or use comma separated list: inline-dollar, inline-parentheses, block-dollar, block-square-brackets Defaults to \"inline-dollar,block-dollar\" to follow GitHub's behavior. Example: inline-dollar,block-dollar. Leave blank for no override."
+          "description": "Enable delimiters for math code block detection. Set to \"none\" to disable all, or use comma separated list: inline-dollar, inline-parentheses, block-dollar, block-square-brackets Defaults to \"inline-dollar,block-dollar\" to follow GitHub's behavior. Example: inline-dollar,block-dollar. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ssh_0X2E_minimum_key_sizes__ED25519",
           "label": "[ssh.minimum_key_sizes] ED25519",
-          "description": "Define allowed algorithms and their minimum key length (use -1 to disable a type) Example: 256. Leave blank for no override."
+          "description": "Define allowed algorithms and their minimum key length (use -1 to disable a type) Example: 256. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ssh_0X2E_minimum_key_sizes__ECDSA",
           "label": "[ssh.minimum_key_sizes] ECDSA",
-          "description": "Set ECDSA in the ssh.minimum_key_sizes configuration. Example: 256. Leave blank for no override."
+          "description": "Set ECDSA in the ssh.minimum_key_sizes configuration. Example: 256. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ssh_0X2E_minimum_key_sizes__RSA",
           "label": "[ssh.minimum_key_sizes] RSA",
-          "description": "Set RSA in the ssh.minimum_key_sizes configuration. Example: 3071 ; we allow 3071 here because an otherwise valid 3072 bit RSA key can be reported as having 3071 bit length. Leave blank for no override."
+          "description": "Set RSA in the ssh.minimum_key_sizes configuration. Example: 3071 ; we allow 3071 here because an otherwise valid 3072 bit RSA key can be reported as having 3071 bit length. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ssh_0X2E_minimum_key_sizes__DSA",
           "label": "[ssh.minimum_key_sizes] DSA",
-          "description": "Set DSA in the ssh.minimum_key_sizes configuration. Example: -1 ; set to 1024 to switch on. Leave blank for no override."
+          "description": "Set DSA in the ssh.minimum_key_sizes configuration. Example: -1 ; set to 1024 to switch on. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__indexer__ISSUE_INDEXER_TYPE",
           "label": "[indexer] ISSUE_INDEXER_TYPE",
-          "description": "Issue indexer type, currently support: bleve, db, elasticsearch (also compatible with OpenSearch) or meilisearch default is bleve Example: bleve. Leave blank for no override."
+          "description": "Issue indexer type, currently support: bleve, db, elasticsearch (also compatible with OpenSearch) or meilisearch default is bleve Example: bleve. Leave blank for no override.",
+          "default": "bleve"
         },
         {
           "name": "OPT__indexer__ISSUE_INDEXER_PATH",
           "label": "[indexer] ISSUE_INDEXER_PATH",
-          "description": "Issue indexer storage path, available when ISSUE_INDEXER_TYPE is bleve Example: indexers/issues.bleve ; Relative paths will be made absolute against _`AppWorkPath`_.. Leave blank for no override."
+          "description": "Issue indexer storage path, available when ISSUE_INDEXER_TYPE is bleve Example: indexers/issues.bleve ; Relative paths will be made absolute against _`AppWorkPath`_.. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__indexer__ISSUE_INDEXER_CONN_STR",
           "label": "[indexer] ISSUE_INDEXER_CONN_STR",
-          "description": "Issue indexer connection string, available when ISSUE_INDEXER_TYPE is elasticsearch (e.g. http://elastic:password@localhost:9200) or meilisearch (e.g. http://:apikey@localhost:7700) Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Issue indexer connection string, available when ISSUE_INDEXER_TYPE is elasticsearch (e.g. http://elastic:password@localhost:9200) or meilisearch (e.g. http://:apikey@localhost:7700) Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__indexer__ISSUE_INDEXER_NAME",
           "label": "[indexer] ISSUE_INDEXER_NAME",
-          "description": "Issue indexer name, available when ISSUE_INDEXER_TYPE is elasticsearch or meilisearch. Example: gitea_issues. Leave blank for no override."
+          "description": "Issue indexer name, available when ISSUE_INDEXER_TYPE is elasticsearch or meilisearch. Example: gitea_issues. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__indexer__STARTUP_TIMEOUT",
           "label": "[indexer] STARTUP_TIMEOUT",
-          "description": "Timeout the indexer if it takes longer than this to start. Set to -1 to disable timeout. Example: 30s. Leave blank for no override."
+          "description": "Timeout the indexer if it takes longer than this to start. Set to -1 to disable timeout. Example: 30s. Leave blank for no override.",
+          "default": "30s"
         },
         {
           "name": "OPT__indexer__REPO_INDEXER_ENABLED",
           "label": "[indexer] REPO_INDEXER_ENABLED",
-          "description": "repo indexer by default disabled, since it uses a lot of disk space Example: false. Leave blank for no override."
+          "description": "repo indexer by default disabled, since it uses a lot of disk space Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__indexer__REPO_INDEXER_REPO_TYPES",
           "label": "[indexer] REPO_INDEXER_REPO_TYPES",
-          "description": "repo indexer units, the items to index, could be `sources`, `forks`, `mirrors`, `templates` or any combination of them separated by a comma. If empty then it defaults to `sources` only, as if you'd like to disable fully please see REPO_INDEXER_ENABLED. Example: sources,forks,mirrors,templates. Leave blank for no override."
+          "description": "repo indexer units, the items to index, could be `sources`, `forks`, `mirrors`, `templates` or any combination of them separated by a comma. If empty then it defaults to `sources` only, as if you'd like to disable fully please see REPO_INDEXER_ENABLED. Example: sources,forks,mirrors,templates. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__indexer__REPO_INDEXER_TYPE",
           "label": "[indexer] REPO_INDEXER_TYPE",
-          "description": "Code search engine type, could be `bleve` or `elasticsearch` (also compatible with OpenSearch). Example: bleve. Leave blank for no override."
+          "description": "Code search engine type, could be `bleve` or `elasticsearch` (also compatible with OpenSearch). Example: bleve. Leave blank for no override.",
+          "default": "bleve"
         },
         {
           "name": "OPT__indexer__REPO_INDEXER_PATH",
           "label": "[indexer] REPO_INDEXER_PATH",
-          "description": "Index file used for code search. available when `REPO_INDEXER_TYPE` is bleve Example: indexers/repos.bleve. Leave blank for no override."
+          "description": "Index file used for code search. available when `REPO_INDEXER_TYPE` is bleve Example: indexers/repos.bleve. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__indexer__REPO_INDEXER_CONN_STR",
           "label": "[indexer] REPO_INDEXER_CONN_STR",
-          "description": "Code indexer connection string, available when `REPO_INDEXER_TYPE` is elasticsearch. i.e. http://elastic:changeme@localhost:9200 Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Code indexer connection string, available when `REPO_INDEXER_TYPE` is elasticsearch. i.e. http://elastic:changeme@localhost:9200 Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__indexer__REPO_INDEXER_NAME",
           "label": "[indexer] REPO_INDEXER_NAME",
-          "description": "Code indexer name, available when `REPO_INDEXER_TYPE` is elasticsearch Example: gitea_codes. Leave blank for no override."
+          "description": "Code indexer name, available when `REPO_INDEXER_TYPE` is elasticsearch Example: gitea_codes. Leave blank for no override.",
+          "default": "gitea_codes"
         },
         {
           "name": "OPT__indexer__REPO_INDEXER_INCLUDE",
           "label": "[indexer] REPO_INDEXER_INCLUDE",
-          "description": "A comma separated list of glob patterns (see https://github.com/gobwas/glob) to include in the index; default is empty Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "A comma separated list of glob patterns (see https://github.com/gobwas/glob) to include in the index; default is empty Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__indexer__REPO_INDEXER_EXCLUDE",
           "label": "[indexer] REPO_INDEXER_EXCLUDE",
-          "description": "A comma separated list of glob patterns to exclude from the index; ; default is empty Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "A comma separated list of glob patterns to exclude from the index; ; default is empty Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__indexer__MAX_FILE_SIZE",
           "label": "[indexer] MAX_FILE_SIZE",
-          "description": "Set MAX_FILE_SIZE in the indexer configuration. Example: 1048576. Leave blank for no override."
+          "description": "Set MAX_FILE_SIZE in the indexer configuration. Example: 1048576. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__indexer__TYPE_BLEVE_MAX_FUZZINESS",
           "label": "[indexer] TYPE_BLEVE_MAX_FUZZINESS",
-          "description": "Bleve engine has performance problems with fuzzy search, so we limit the fuzziness to 0 by default to disable it. If you'd like to enable it, you can set it to a value between 0 and 2. Example: 0. Leave blank for no override."
+          "description": "Bleve engine has performance problems with fuzzy search, so we limit the fuzziness to 0 by default to disable it. If you'd like to enable it, you can set it to a value between 0 and 2. Example: 0. Leave blank for no override.",
+          "default": "0"
         },
         {
           "name": "OPT__redis__CONN_STR",
           "label": "[redis] CONN_STR",
-          "description": "Shared redis connection, used as the default for every redis-backed subsystem (cache, session, queue, global lock, etc.) whose own connection string is left empty. A per-subsystem connection value always takes precedence over this shared default. When left empty, each subsystem keeps its previous behavior (no shared default). e.g. `redis://127.0.0.1:6379/0` (or `redis+cluster://127.0.0.1:6379/0` for a Redis cluster) Example: redis://redis.example.com:6379/0. Leave blank for no override."
+          "description": "Shared redis connection, used as the default for every redis-backed subsystem (cache, session, queue, global lock, etc.) whose own connection string is left empty. A per-subsystem connection value always takes precedence over this shared default. When left empty, each subsystem keeps its previous behavior (no shared default). e.g. `redis://127.0.0.1:6379/0` (or `redis+cluster://127.0.0.1:6379/0` for a Redis cluster) Example: redis://redis.example.com:6379/0. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__queue__TYPE",
           "label": "[queue] TYPE",
-          "description": "General queue queue type, currently support: persistable-channel, channel, level, redis, dummy default to persistable-channel Example: persistable-channel. Leave blank for no override."
+          "description": "General queue queue type, currently support: persistable-channel, channel, level, redis, dummy default to persistable-channel Example: persistable-channel. Leave blank for no override.",
+          "default": "level"
         },
         {
           "name": "OPT__queue__DATADIR",
           "label": "[queue] DATADIR",
-          "description": "data-dir for storing persistable queues and level queues, individual queues will default to `queues/common` meaning the queue is shared. Relative paths will be made absolute against \"APP_DATA_PATH\" Example: queues/. Leave blank for no override."
+          "description": "data-dir for storing persistable queues and level queues, individual queues will default to `queues/common` meaning the queue is shared. Relative paths will be made absolute against \"APP_DATA_PATH\" Example: queues/. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__queue__LENGTH",
           "label": "[queue] LENGTH",
-          "description": "Default queue length before a channel queue will block Example: 100000. Leave blank for no override."
+          "description": "Default queue length before a channel queue will block Example: 100000. Leave blank for no override.",
+          "default": "100000"
         },
         {
           "name": "OPT__queue__BATCH_LENGTH",
           "label": "[queue] BATCH_LENGTH",
-          "description": "Batch size to send for batched queues Example: 20. Leave blank for no override."
+          "description": "Batch size to send for batched queues Example: 20. Leave blank for no override.",
+          "default": "20"
         },
         {
           "name": "OPT__queue__CONN_STR",
           "label": "[queue] CONN_STR",
-          "description": "When `TYPE` is `persistable-channel`, this provides a directory for the underlying leveldb or additional options of the form `leveldb://path/to/db?option=value&....`, and will override `DATADIR`. When `TYPE` is `redis` and this is left empty, it falls back to the shared [redis] CONN_STR. Example: redis://redis.example.com:6379/0. Leave blank for no override."
+          "description": "When `TYPE` is `persistable-channel`, this provides a directory for the underlying leveldb or additional options of the form `leveldb://path/to/db?option=value&....`, and will override `DATADIR`. When `TYPE` is `redis` and this is left empty, it falls back to the shared [redis] CONN_STR. Example: redis://redis.example.com:6379/0. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__queue__QUEUE_NAME",
           "label": "[queue] QUEUE_NAME",
-          "description": "Provides the suffix of the default redis/disk queue name - specific queues can be overridden within in their [queue.name] sections. Example: \"_queue\". Leave blank for no override."
+          "description": "Provides the suffix of the default redis/disk queue name - specific queues can be overridden within in their [queue.name] sections. Example: \"_queue\". Leave blank for no override.",
+          "default": "_queue"
         },
         {
           "name": "OPT__queue__SET_NAME",
           "label": "[queue] SET_NAME",
-          "description": "Provides the suffix of the default redis/disk unique queue set name - specific queues can be overridden within in their [queue.name] sections. Example: \"_unique\". Leave blank for no override."
+          "description": "Provides the suffix of the default redis/disk unique queue set name - specific queues can be overridden within in their [queue.name] sections. Example: \"_unique\". Leave blank for no override.",
+          "default": "_unique"
         },
         {
           "name": "OPT__queue__MAX_WORKERS",
           "label": "[queue] MAX_WORKERS",
-          "description": "Maximum number of worker go-routines for the queue. Default value is \"CpuNum/2\" clipped to between 1 and 10. Example: ; (dynamic). Leave blank for no override."
+          "description": "Maximum number of worker go-routines for the queue. Default value is \"CpuNum/2\" clipped to between 1 and 10. Example: ; (dynamic). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__admin__DISABLE_REGULAR_ORG_CREATION",
           "label": "[admin] DISABLE_REGULAR_ORG_CREATION",
-          "description": "Disallow regular (non-admin) users from creating organizations. Example: false. Leave blank for no override."
+          "description": "Disallow regular (non-admin) users from creating organizations. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__admin__DEFAULT_EMAIL_NOTIFICATIONS",
           "label": "[admin] DEFAULT_EMAIL_NOTIFICATIONS",
-          "description": "Default configuration for email notifications for users (user configurable). Options: enabled, onmention, disabled Example: enabled. Leave blank for no override."
+          "description": "Default configuration for email notifications for users (user configurable). Options: enabled, onmention, disabled Example: enabled. Leave blank for no override.",
+          "default": "enabled"
         },
         {
           "name": "OPT__admin__USER_DISABLED_FEATURES",
           "label": "[admin] USER_DISABLED_FEATURES",
-          "description": "Disabled features for users could be \"deletion\", \"manage_ssh_keys\", \"manage_gpg_keys\", \"manage_mfa\", \"manage_credentials\" more features can be disabled in future - deletion: a user cannot delete their own account - manage_ssh_keys: a user cannot configure ssh keys - manage_gpg_keys: a user cannot configure gpg keys - manage_mfa: a user cannot configure mfa devices - manage_credentials: a user cannot configure emails, passwords, or openid Example: deletion. Leave blank for no override."
+          "description": "Disabled features for users could be \"deletion\", \"manage_ssh_keys\", \"manage_gpg_keys\", \"manage_mfa\", \"manage_credentials\" more features can be disabled in future - deletion: a user cannot delete their own account - manage_ssh_keys: a user cannot configure ssh keys - manage_gpg_keys: a user cannot configure gpg keys - manage_mfa: a user cannot configure mfa devices - manage_credentials: a user cannot configure emails, passwords, or openid Example: deletion. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__openid__ENABLE_OPENID_SIGNIN",
           "label": "[openid] ENABLE_OPENID_SIGNIN",
-          "description": "Whether to allow sign-in via OpenID Example: false. Leave blank for no override."
+          "description": "Whether to allow sign-in via OpenID Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__openid__WHITELISTED_URIS",
           "label": "[openid] WHITELISTED_URIS",
-          "description": "Allowed URI patterns (POSIX regexp). Space separated. Only these would be allowed if non-blank. Example value: trusted.domain.org trusted.domain.net Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Allowed URI patterns (POSIX regexp). Space separated. Only these would be allowed if non-blank. Example value: trusted.domain.org trusted.domain.net Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__openid__BLACKLISTED_URIS",
           "label": "[openid] BLACKLISTED_URIS",
-          "description": "Forbidden URI patterns (POSIX regexp). Space separated. Only used if WHITELISTED_URIS is blank. Example value: loadaverage.org/badguy stackexchange.com/.*spammer Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Forbidden URI patterns (POSIX regexp). Space separated. Only used if WHITELISTED_URIS is blank. Example value: loadaverage.org/badguy stackexchange.com/.*spammer Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__oauth2_client__REGISTER_EMAIL_CONFIRM",
