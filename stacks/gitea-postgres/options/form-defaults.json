@@ -4,8 +4,17 @@
     "RUN_MODE": "prod"
   },
   "server": {
+    "ACME_ACCEPTTOS": "false",
+    "ACME_DIRECTORY": "https",
+    "ALLOW_GRACEFUL_RESTARTS": "true",
     "DISABLE_SSH": "false",
+    "ENABLE_ACME": "false",
+    "ENABLE_GZIP": "false",
+    "ENABLE_PPROF": "false",
+    "GRACEFUL_HAMMER_TIME": "60s",
     "HTTP_ADDR": "0.0.0.0",
+    "LANDING_PAGE": "home",
+    "LFS_HTTP_AUTH_EXPIRY": "24h",
     "PORT_TO_REDIRECT": "80",
     "PROTOCOL": "http",
     "PROXY_PROTOCOL_ACCEPT_UNKNOWN": "false",
@@ -18,6 +27,7 @@
     "SSH_CREATE_AUTHORIZED_PRINCIPALS_FILE": "true",
     "SSH_EXPOSE_ANONYMOUS": "false",
     "SSH_SERVER_USE_PROXY_PROTOCOL": "false",
+    "STATIC_CACHE_TIME": "6h",
     "UNIX_SOCKET_PERMISSION": "666",
     "USE_PROXY_PROTOCOL": "false"
   }

@@ -1224,142 +1224,170 @@
         {
           "name": "OPT__server__ENABLE_ACME",
           "label": "[server] ENABLE_ACME",
-          "description": "TLS Settings: Either ACME or manual (Other common TLS configuration are found before) Example: false. Leave blank for no override."
+          "description": "TLS Settings: Either ACME or manual (Other common TLS configuration are found before) Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__server__ACME_URL",
           "label": "[server] ACME_URL",
-          "description": "ACME directory URL (e.g. LetsEncrypt's staging/testing URL: https://acme-staging-v02.api.letsencrypt.org/directory) Leave empty to default to LetsEncrypt's (production) URL Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "ACME directory URL (e.g. LetsEncrypt's staging/testing URL: https://acme-staging-v02.api.letsencrypt.org/directory) Leave empty to default to LetsEncrypt's (production) URL Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__ACME_ACCEPTTOS",
           "label": "[server] ACME_ACCEPTTOS",
-          "description": "Explicitly accept the ACME's TOS. The specific TOS cannot be retrieved at the moment. Example: false. Leave blank for no override."
+          "description": "Explicitly accept the ACME's TOS. The specific TOS cannot be retrieved at the moment. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__server__ACME_CA_ROOT",
           "label": "[server] ACME_CA_ROOT",
-          "description": "If the ACME CA is not in your system's CA trust chain, it can be manually added here Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "If the ACME CA is not in your system's CA trust chain, it can be manually added here Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__ACME_EMAIL",
           "label": "[server] ACME_EMAIL",
-          "description": "Email used for the ACME registration service Can be left blank to initialize at first run and use the cached value Example: ops@example.com. Leave blank for no override."
+          "description": "Email used for the ACME registration service Can be left blank to initialize at first run and use the cached value Example: ops@example.com. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__ACME_PROFILE",
           "label": "[server] ACME_PROFILE",
-          "description": "ACME profile to request from the CA (e.g. \"shortlived\" for raw-IP certificates) Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "ACME profile to request from the CA (e.g. \"shortlived\" for raw-IP certificates) Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__ACME_DIRECTORY",
           "label": "[server] ACME_DIRECTORY",
-          "description": "ACME live directory (not to be confused with ACME directory URL: ACME_URL) (Refer to caddy's ACME manager https://github.com/caddyserver/certmagic) Example: https. Leave blank for no override."
+          "description": "ACME live directory (not to be confused with ACME directory URL: ACME_URL) (Refer to caddy's ACME manager https://github.com/caddyserver/certmagic) Example: https. Leave blank for no override.",
+          "default": "https"
         },
         {
           "name": "OPT__server__CERT_FILE",
           "label": "[server] CERT_FILE",
-          "description": "Or from a .pfx file exported from the Windows certificate store (do not forget to export the private key): $ openssl pkcs12 -in cert.pfx -out cert.pem -nokeys $ openssl pkcs12 -in cert.pfx -out key.pem -nocerts -nodes Paths are relative to CUSTOM_PATH Example: https/cert.pem. Leave blank for no override."
+          "description": "Or from a .pfx file exported from the Windows certificate store (do not forget to export the private key): $ openssl pkcs12 -in cert.pfx -out cert.pem -nokeys $ openssl pkcs12 -in cert.pfx -out key.pem -nocerts -nodes Paths are relative to CUSTOM_PATH Example: https/cert.pem. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__KEY_FILE",
           "label": "[server] KEY_FILE",
-          "description": "Set KEY_FILE in the server configuration. Example: https/key.pem. Leave blank for no override."
+          "description": "Set KEY_FILE in the server configuration. Example: https/key.pem. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__STATIC_ROOT_PATH",
           "label": "[server] STATIC_ROOT_PATH",
-          "description": "Root directory containing templates and static files. default is the path where Gitea is executed Example: ; Will default to the built-in value _`StaticRootPath`_. Leave blank for no override."
+          "description": "Root directory containing templates and static files. default is the path where Gitea is executed Example: ; Will default to the built-in value _`StaticRootPath`_. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__APP_DATA_PATH",
           "label": "[server] APP_DATA_PATH",
-          "description": "Default path for App data Example: data ; relative paths will be made absolute with _`AppWorkPath`_. Leave blank for no override."
+          "description": "Default path for App data Example: data ; relative paths will be made absolute with _`AppWorkPath`_. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__APP_TEMP_PATH",
           "label": "[server] APP_TEMP_PATH",
-          "description": "Base path for App's temp files, leave empty to use the managed tmp directory in APP_DATA_PATH Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Base path for App's temp files, leave empty to use the managed tmp directory in APP_DATA_PATH Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__ENABLE_GZIP",
           "label": "[server] ENABLE_GZIP",
-          "description": "Enable gzip compression for runtime-generated content, static resources excluded Example: false. Leave blank for no override."
+          "description": "Enable gzip compression for runtime-generated content, static resources excluded Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__server__ENABLE_PPROF",
           "label": "[server] ENABLE_PPROF",
-          "description": "Application profiling (memory and cpu) For \"web\" command it listens on localhost:6060 For \"serve\" command it dumps to disk at PPROF_DATA_PATH as (cpuprofile|memprofile)_<username>_<temporary id> Example: false. Leave blank for no override."
+          "description": "Application profiling (memory and cpu) For \"web\" command it listens on localhost:6060 For \"serve\" command it dumps to disk at PPROF_DATA_PATH as (cpuprofile|memprofile)_<username>_<temporary id> Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__server__PPROF_DATA_PATH",
           "label": "[server] PPROF_DATA_PATH",
-          "description": "PPROF_DATA_PATH, use an absolute path when you start gitea as service Example: data/tmp/pprof ; Path is relative to _`AppWorkPath`_. Leave blank for no override."
+          "description": "PPROF_DATA_PATH, use an absolute path when you start gitea as service Example: data/tmp/pprof ; Path is relative to _`AppWorkPath`_. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__LANDING_PAGE",
           "label": "[server] LANDING_PAGE",
-          "description": "Landing page, can be \"home\", \"explore\", \"organizations\", \"login\", or any URL such as \"/org/repo\" or even \"https://anotherwebsite.com\" The \"login\" choice is not a security measure but just a UI flow change, use REQUIRE_SIGNIN_VIEW to force users to log in. Example: home. Leave blank for no override."
+          "description": "Landing page, can be \"home\", \"explore\", \"organizations\", \"login\", or any URL such as \"/org/repo\" or even \"https://anotherwebsite.com\" The \"login\" choice is not a security measure but just a UI flow change, use REQUIRE_SIGNIN_VIEW to force users to log in. Example: home. Leave blank for no override.",
+          "default": "home"
         },
         {
           "name": "OPT__server__LFS_START_SERVER",
           "label": "[server] LFS_START_SERVER",
-          "description": "Enables git-lfs support. true or false, default is false. Example: false. Leave blank for no override."
+          "description": "Enables git-lfs support. true or false, default is false. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__LFS_ALLOW_PURE_SSH",
           "label": "[server] LFS_ALLOW_PURE_SSH",
-          "description": "Enables git-lfs SSH protocol support. true or false, default is false. Example: false. Leave blank for no override."
+          "description": "Enables git-lfs SSH protocol support. true or false, default is false. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__LFS_JWT_SECRET",
           "label": "[server] LFS_JWT_SECRET",
-          "description": "LFS authentication secret, change this yourself Example: <your private value>. Leave blank for no override."
+          "description": "LFS authentication secret, change this yourself Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__LFS_JWT_SECRET_URI",
           "label": "[server] LFS_JWT_SECRET_URI",
-          "description": "Alternative location to specify LFS authentication secret. You cannot specify both this and LFS_JWT_SECRET, and must pick one Example: file:/etc/gitea/lfs_jwt_secret. Leave blank for no override."
+          "description": "Alternative location to specify LFS authentication secret. You cannot specify both this and LFS_JWT_SECRET, and must pick one Example: file:/etc/gitea/lfs_jwt_secret. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__LFS_HTTP_AUTH_EXPIRY",
           "label": "[server] LFS_HTTP_AUTH_EXPIRY",
-          "description": "LFS authentication validity period (in time.Duration), pushes taking longer than this may fail. Example: 24h. Leave blank for no override."
+          "description": "LFS authentication validity period (in time.Duration), pushes taking longer than this may fail. Example: 24h. Leave blank for no override.",
+          "default": "24h"
         },
         {
           "name": "OPT__server__LFS_MAX_FILE_SIZE",
           "label": "[server] LFS_MAX_FILE_SIZE",
-          "description": "Maximum allowed LFS file size in bytes (Set to 0 for no limit). Example: 0. Leave blank for no override."
+          "description": "Maximum allowed LFS file size in bytes (Set to 0 for no limit). Example: 0. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__LFS_LOCKS_PAGING_NUM",
           "label": "[server] LFS_LOCKS_PAGING_NUM",
-          "description": "Maximum number of locks returned per page Example: 50. Leave blank for no override."
+          "description": "Maximum number of locks returned per page Example: 50. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__LFS_MAX_BATCH_SIZE",
           "label": "[server] LFS_MAX_BATCH_SIZE",
-          "description": "When clients make lfs batch requests, reject them if there are more pointers than this number zero means 'unlimited' Example: 0. Leave blank for no override."
+          "description": "When clients make lfs batch requests, reject them if there are more pointers than this number zero means 'unlimited' Example: 0. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__ALLOW_GRACEFUL_RESTARTS",
           "label": "[server] ALLOW_GRACEFUL_RESTARTS",
-          "description": "Allow graceful restarts using SIGHUP to fork Example: true. Leave blank for no override."
+          "description": "Allow graceful restarts using SIGHUP to fork Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__server__GRACEFUL_HAMMER_TIME",
           "label": "[server] GRACEFUL_HAMMER_TIME",
-          "description": "After a restart the parent will finish ongoing requests before shutting down. Force shutdown if this process takes longer than this delay. set to a negative value to disable Example: 60s. Leave blank for no override."
+          "description": "After a restart the parent will finish ongoing requests before shutting down. Force shutdown if this process takes longer than this delay. set to a negative value to disable Example: 60s. Leave blank for no override.",
+          "default": "60s"
         },
         {
           "name": "OPT__server__STARTUP_TIMEOUT",
           "label": "[server] STARTUP_TIMEOUT",
-          "description": "Allows the setting of a startup timeout and waithint for Windows as SVC service 0 disables this. Example: 0. Leave blank for no override."
+          "description": "Allows the setting of a startup timeout and waithint for Windows as SVC service 0 disables this. Example: 0. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__STATIC_CACHE_TIME",
           "label": "[server] STATIC_CACHE_TIME",
-          "description": "Static resources, includes resources on custom/, public/ and all uploaded avatars web browser cache time. Note that this cache is disabled when RUN_MODE is \"dev\". Default is 6h Example: 6h. Leave blank for no override."
+          "description": "Static resources, includes resources on custom/, public/ and all uploaded avatars web browser cache time. Note that this cache is disabled when RUN_MODE is \"dev\". Default is 6h Example: 6h. Leave blank for no override.",
+          "default": "6h"
         },
         {
           "name": "OPT__database__SSL_MODE",
