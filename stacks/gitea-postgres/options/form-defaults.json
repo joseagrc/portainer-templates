@@ -420,10 +420,8 @@
     "ENABLE_PUSH_CREATE_USER": "false",
     "FORCE_PRIVATE": "false",
     "MAX_CREATION_LIMIT": "-1",
-    "ORG_MAX_CREATION_LIMIT": "-1",
     "PREFIX_ARCHIVE_FILES": "true",
-    "SCRIPT_TYPE": "bash",
-    "USER_MAX_CREATION_LIMIT": "-1"
+    "SCRIPT_TYPE": "bash"
   },
   "repository.pull-request": {
     "ADD_CO_COMMITTER_TRAILERS": "true",

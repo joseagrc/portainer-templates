@@ -38,6 +38,23 @@ class AdvancedOptions(unittest.TestCase):
         self.assertEqual(env["OPT__database__MAX_OPEN_CONNS"], "0")
         self.assertEqual(env["OPT__cache__HOST"], "")
 
+    def test_repository_creation_quota_inheritance_and_overrides(self):
+        entry = next(t for t in json.loads((ROOT / "templates.json").read_text())["templates"]
+                     if t.get("repository", {}).get("stackfile") == STACK)
+        prefix = "OPT__repository__"
+        names = [prefix + key for key in ("MAX_CREATION_LIMIT", "USER_MAX_CREATION_LIMIT",
+                                          "ORG_MAX_CREATION_LIMIT")]
+        defaults = {f["name"]: f["default"] for f in entry["env"] if f["name"] in names}
+        self.assertEqual([defaults[n] for n in names], ["-1", "", ""])
+        for user, org in (("", ""), ("3", ""), ("", "0"), ("3", "-1")):
+            with self.subTest(user=user, org=org):
+                submitted = defaults | {names[0]: "10"}
+                submitted.update({n: v for n, v in zip(names[1:], (user, org)) if v})
+                result = render(**submitted)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                env = json.loads(result.stdout)["services"]["gitea"]["environment"]
+                self.assertEqual([env[n] for n in names], ["10", user, org])
+
     def option_help(self, section, key):
         entry = next(t for t in json.loads((ROOT / "templates.json").read_text())["templates"]
                      if t.get("repository", {}).get("stackfile") == STACK)

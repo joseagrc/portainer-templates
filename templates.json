@@ -2551,13 +2551,13 @@
           "name": "OPT__repository__USER_MAX_CREATION_LIMIT",
           "label": "[repository] USER_MAX_CREATION_LIMIT",
           "description": "Global limit of repositories per user, applied at creation time. -1 means no limit Takes precedence over MAX_CREATION_LIMIT when set Example: -1. Leave blank for no override.",
-          "default": "-1"
+          "default": ""
         },
         {
           "name": "OPT__repository__ORG_MAX_CREATION_LIMIT",
           "label": "[repository] ORG_MAX_CREATION_LIMIT",
           "description": "Global limit of repositories per organization, applied at creation time. -1 means no limit Takes precedence over MAX_CREATION_LIMIT when set Example: -1. Leave blank for no override.",
-          "default": "-1"
+          "default": ""
         },
         {
           "name": "OPT__repository__PREFERRED_LICENSES",
