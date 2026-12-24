@@ -5208,207 +5208,248 @@
         {
           "name": "OPT__packages__ENABLED",
           "label": "[packages] ENABLED",
-          "description": "Enable/Disable package registry capabilities Example: true. Leave blank for no override."
+          "description": "Enable/Disable package registry capabilities Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__packages__STORAGE_TYPE",
           "label": "[packages] STORAGE_TYPE",
-          "description": "Set STORAGE_TYPE in the packages configuration. Example: local. Leave blank for no override."
+          "description": "Set STORAGE_TYPE in the packages configuration. Example: local. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__packages__MINIO_BASE_PATH",
           "label": "[packages] MINIO_BASE_PATH",
-          "description": "override the minio base path if storage type is minio Example: packages/. Leave blank for no override."
+          "description": "override the minio base path if storage type is minio Example: packages/. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__packages__AZURE_BLOB_BASE_PATH",
           "label": "[packages] AZURE_BLOB_BASE_PATH",
-          "description": "override the azure blob base path if storage type is azureblob Example: packages/. Leave blank for no override."
+          "description": "override the azure blob base path if storage type is azureblob Example: packages/. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__packages__SERVE_DIRECT",
           "label": "[packages] SERVE_DIRECT",
-          "description": "Allows the storage driver to redirect to authenticated URLs to serve files directly Currently, only `minio` and `azureblob` is supported. Example: false. Leave blank for no override."
+          "description": "Allows the storage driver to redirect to authenticated URLs to serve files directly Currently, only `minio` and `azureblob` is supported. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__packages__LIMIT_TOTAL_OWNER_COUNT",
           "label": "[packages] LIMIT_TOTAL_OWNER_COUNT",
-          "description": "Maximum count of package versions a single owner can have (`-1` means no limits) Example: -1. Leave blank for no override."
+          "description": "Maximum count of package versions a single owner can have (`-1` means no limits) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_TOTAL_OWNER_SIZE",
           "label": "[packages] LIMIT_TOTAL_OWNER_SIZE",
-          "description": "Maximum size of packages a single owner can use (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of packages a single owner can use (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_ALPINE",
           "label": "[packages] LIMIT_SIZE_ALPINE",
-          "description": "Maximum size of an Alpine upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of an Alpine upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_CARGO",
           "label": "[packages] LIMIT_SIZE_CARGO",
-          "description": "Maximum size of a Cargo upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a Cargo upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_CHEF",
           "label": "[packages] LIMIT_SIZE_CHEF",
-          "description": "Maximum size of a Chef upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a Chef upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_COMPOSER",
           "label": "[packages] LIMIT_SIZE_COMPOSER",
-          "description": "Maximum size of a Composer upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a Composer upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_CONAN",
           "label": "[packages] LIMIT_SIZE_CONAN",
-          "description": "Maximum size of a Conan upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a Conan upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_CONDA",
           "label": "[packages] LIMIT_SIZE_CONDA",
-          "description": "Maximum size of a Conda upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a Conda upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_CONTAINER",
           "label": "[packages] LIMIT_SIZE_CONTAINER",
-          "description": "Maximum size of a Container upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a Container upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_CRAN",
           "label": "[packages] LIMIT_SIZE_CRAN",
-          "description": "Maximum size of a CRAN upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a CRAN upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_DEBIAN",
           "label": "[packages] LIMIT_SIZE_DEBIAN",
-          "description": "Maximum size of a Debian upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a Debian upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_GENERIC",
           "label": "[packages] LIMIT_SIZE_GENERIC",
-          "description": "Maximum size of a Generic upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a Generic upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_GO",
           "label": "[packages] LIMIT_SIZE_GO",
-          "description": "Maximum size of a Go upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a Go upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_HELM",
           "label": "[packages] LIMIT_SIZE_HELM",
-          "description": "Maximum size of a Helm upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a Helm upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_MAVEN",
           "label": "[packages] LIMIT_SIZE_MAVEN",
-          "description": "Maximum size of a Maven upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a Maven upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_NPM",
           "label": "[packages] LIMIT_SIZE_NPM",
-          "description": "Maximum size of a npm upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a npm upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_NUGET",
           "label": "[packages] LIMIT_SIZE_NUGET",
-          "description": "Maximum size of a NuGet upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a NuGet upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_PUB",
           "label": "[packages] LIMIT_SIZE_PUB",
-          "description": "Maximum size of a Pub upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a Pub upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_PYPI",
           "label": "[packages] LIMIT_SIZE_PYPI",
-          "description": "Maximum size of a PyPI upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a PyPI upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_RPM",
           "label": "[packages] LIMIT_SIZE_RPM",
-          "description": "Maximum size of a RPM upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a RPM upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_RUBYGEMS",
           "label": "[packages] LIMIT_SIZE_RUBYGEMS",
-          "description": "Maximum size of a RubyGems upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a RubyGems upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_SWIFT",
           "label": "[packages] LIMIT_SIZE_SWIFT",
-          "description": "Maximum size of a Swift upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a Swift upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_VAGRANT",
           "label": "[packages] LIMIT_SIZE_VAGRANT",
-          "description": "Maximum size of a Vagrant upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a Vagrant upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__LIMIT_SIZE_TERRAFORM_STATE",
           "label": "[packages] LIMIT_SIZE_TERRAFORM_STATE",
-          "description": "Maximum size of a Terraform state upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override."
+          "description": "Maximum size of a Terraform state upload (`-1` means no limits, format `1000`, `1 MB`, `1 GiB`) Example: -1. Leave blank for no override.",
+          "default": "-1"
         },
         {
           "name": "OPT__packages__DEFAULT_RPM_SIGN_ENABLED",
           "label": "[packages] DEFAULT_RPM_SIGN_ENABLED",
-          "description": "Enable RPM re-signing by default. (It will overwrite the old signature ,using v4 format, not compatible with CentOS 6 or older) Example: false. Leave blank for no override."
+          "description": "Enable RPM re-signing by default. (It will overwrite the old signature ,using v4 format, not compatible with CentOS 6 or older) Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__storage__STORAGE_TYPE",
           "label": "[storage] STORAGE_TYPE",
-          "description": "storage type Example: local. Leave blank for no override."
+          "description": "storage type Example: local. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repo_0X2D_archive__STORAGE_TYPE",
           "label": "[repo-archive] STORAGE_TYPE",
-          "description": "Set STORAGE_TYPE in the repo-archive configuration. Example: local. Leave blank for no override."
+          "description": "Set STORAGE_TYPE in the repo-archive configuration. Example: local. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repo_0X2D_archive__PATH",
           "label": "[repo-archive] PATH",
-          "description": "Where your lfs files reside, default is data/lfs. Example: data/repo-archive. Leave blank for no override."
+          "description": "Where your lfs files reside, default is data/lfs. Example: data/repo-archive. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repo_0X2D_archive__MINIO_BASE_PATH",
           "label": "[repo-archive] MINIO_BASE_PATH",
-          "description": "override the minio base path if storage type is minio Example: repo-archive/. Leave blank for no override."
+          "description": "override the minio base path if storage type is minio Example: repo-archive/. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repo_0X2D_archive__AZURE_BLOB_BASE_PATH",
           "label": "[repo-archive] AZURE_BLOB_BASE_PATH",
-          "description": "override the azure blob base path if storage type is azureblob Example: repo-archive/. Leave blank for no override."
+          "description": "override the azure blob base path if storage type is azureblob Example: repo-archive/. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__storage_0X2E_repo_0X2D_archive__STORAGE_TYPE",
           "label": "[storage.repo-archive] STORAGE_TYPE",
-          "description": "storage type Example: local. Leave blank for no override."
+          "description": "storage type Example: local. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__lfs__STORAGE_TYPE",
           "label": "[lfs] STORAGE_TYPE",
-          "description": "Set STORAGE_TYPE in the lfs configuration. Example: local. Leave blank for no override."
+          "description": "Set STORAGE_TYPE in the lfs configuration. Example: local. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__lfs__PATH",
           "label": "[lfs] PATH",
-          "description": "Where your lfs files reside, default is data/lfs. Example: data/lfs. Leave blank for no override."
+          "description": "Where your lfs files reside, default is data/lfs. Example: data/lfs. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__lfs__SERVE_DIRECT",
           "label": "[lfs] SERVE_DIRECT",
-          "description": "Allows the storage driver to redirect to authenticated URLs to serve files directly Currently, only `minio` and `azureblob` is supported. Example: false. Leave blank for no override."
+          "description": "Allows the storage driver to redirect to authenticated URLs to serve files directly Currently, only `minio` and `azureblob` is supported. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__lfs__MINIO_BASE_PATH",
           "label": "[lfs] MINIO_BASE_PATH",
-          "description": "override the minio base path if storage type is minio Example: lfs/. Leave blank for no override."
+          "description": "override the minio base path if storage type is minio Example: lfs/. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__lfs__AZURE_BLOB_BASE_PATH",
           "label": "[lfs] AZURE_BLOB_BASE_PATH",
-          "description": "override the azure blob base path if storage type is azureblob Example: lfs/. Leave blank for no override."
+          "description": "override the azure blob base path if storage type is azureblob Example: lfs/. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__lfs_client__BATCH_SIZE",
