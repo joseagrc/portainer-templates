@@ -1836,12 +1836,14 @@
         {
           "name": "OPT__log_0X2E_file__MODE",
           "label": "[log.file] MODE",
-          "description": "Set MODE in the log.file configuration. Example: console/file/conn/.... Leave blank for no override."
+          "description": "Set MODE in the log.file configuration. Example: console/file/conn/.... Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_conn__MODE",
           "label": "[log.conn] MODE",
-          "description": "Set MODE in the log.conn configuration. Example: console/file/conn/.... Leave blank for no override."
+          "description": "Set MODE in the log.conn configuration. Example: console/file/conn/.... Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_console__LEVEL",
@@ -1852,12 +1854,14 @@
         {
           "name": "OPT__log_0X2E_file__LEVEL",
           "label": "[log.file] LEVEL",
-          "description": "Set LEVEL in the log.file configuration. Example: info. Leave blank for no override."
+          "description": "Set LEVEL in the log.file configuration. Example: info. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_conn__LEVEL",
           "label": "[log.conn] LEVEL",
-          "description": "Set LEVEL in the log.conn configuration. Example: info. Leave blank for no override."
+          "description": "Set LEVEL in the log.conn configuration. Example: info. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_console__FLAGS",
@@ -1868,12 +1872,14 @@
         {
           "name": "OPT__log_0X2E_file__FLAGS",
           "label": "[log.file] FLAGS",
-          "description": "Set FLAGS in the log.file configuration. Example: stdflags. Leave blank for no override."
+          "description": "Set FLAGS in the log.file configuration. Example: stdflags. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_conn__FLAGS",
           "label": "[log.conn] FLAGS",
-          "description": "Set FLAGS in the log.conn configuration. Example: stdflags. Leave blank for no override."
+          "description": "Set FLAGS in the log.conn configuration. Example: stdflags. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_console__EXPRESSION",
@@ -1884,12 +1890,14 @@
         {
           "name": "OPT__log_0X2E_file__EXPRESSION",
           "label": "[log.file] EXPRESSION",
-          "description": "Set EXPRESSION in the log.file configuration. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Set EXPRESSION in the log.file configuration. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_conn__EXPRESSION",
           "label": "[log.conn] EXPRESSION",
-          "description": "Set EXPRESSION in the log.conn configuration. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Set EXPRESSION in the log.conn configuration. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_console__PREFIX",
@@ -1900,12 +1908,14 @@
         {
           "name": "OPT__log_0X2E_file__PREFIX",
           "label": "[log.file] PREFIX",
-          "description": "Set PREFIX in the log.file configuration. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Set PREFIX in the log.file configuration. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_conn__PREFIX",
           "label": "[log.conn] PREFIX",
-          "description": "Set PREFIX in the log.conn configuration. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Set PREFIX in the log.conn configuration. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_console__COLORIZE",
@@ -1916,12 +1926,14 @@
         {
           "name": "OPT__log_0X2E_file__COLORIZE",
           "label": "[log.file] COLORIZE",
-          "description": "Set COLORIZE in the log.file configuration. Example: false. Leave blank for no override."
+          "description": "Set COLORIZE in the log.file configuration. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_conn__COLORIZE",
           "label": "[log.conn] COLORIZE",
-          "description": "Set COLORIZE in the log.conn configuration. Example: false. Leave blank for no override."
+          "description": "Set COLORIZE in the log.conn configuration. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_console__STDERR",
@@ -1932,147 +1944,176 @@
         {
           "name": "OPT__log_0X2E_file__FILE_NAME",
           "label": "[log.file] FILE_NAME",
-          "description": "Set the file_name for the logger. If this is a relative path this will be relative to ROOT_PATH Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Set the file_name for the logger. If this is a relative path this will be relative to ROOT_PATH Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_file__LOG_ROTATE",
           "label": "[log.file] LOG_ROTATE",
-          "description": "This enables automated log rotate(switch of following options), default is true Example: true. Leave blank for no override."
+          "description": "This enables automated log rotate(switch of following options), default is true Example: true. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_file__MAX_SIZE_SHIFT",
           "label": "[log.file] MAX_SIZE_SHIFT",
-          "description": "Max size shift of a single file, default is 28 means 1 << 28, 256MB Example: 28. Leave blank for no override."
+          "description": "Max size shift of a single file, default is 28 means 1 << 28, 256MB Example: 28. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_file__DAILY_ROTATE",
           "label": "[log.file] DAILY_ROTATE",
-          "description": "Segment log daily, default is true Example: true. Leave blank for no override."
+          "description": "Segment log daily, default is true Example: true. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_file__MAX_DAYS",
           "label": "[log.file] MAX_DAYS",
-          "description": "delete the log file after n days, default is 7 Example: 7. Leave blank for no override."
+          "description": "delete the log file after n days, default is 7 Example: 7. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_file__COMPRESS",
           "label": "[log.file] COMPRESS",
-          "description": "compress logs with gzip Example: true. Leave blank for no override."
+          "description": "compress logs with gzip Example: true. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_file__COMPRESSION_LEVEL",
           "label": "[log.file] COMPRESSION_LEVEL",
-          "description": "compression level see godoc for compress/gzip Example: -1. Leave blank for no override."
+          "description": "compression level see godoc for compress/gzip Example: -1. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_conn__RECONNECT_ON_MSG",
           "label": "[log.conn] RECONNECT_ON_MSG",
-          "description": "Reconnect host for every single message, default is false Example: false. Leave blank for no override."
+          "description": "Reconnect host for every single message, default is false Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_conn__RECONNECT",
           "label": "[log.conn] RECONNECT",
-          "description": "Try to reconnect when connection is lost, default is false Example: false. Leave blank for no override."
+          "description": "Try to reconnect when connection is lost, default is false Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_conn__PROTOCOL",
           "label": "[log.conn] PROTOCOL",
-          "description": "Either \"tcp\", \"unix\" or \"udp\", default is \"tcp\" Example: tcp. Leave blank for no override."
+          "description": "Either \"tcp\", \"unix\" or \"udp\", default is \"tcp\" Example: tcp. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__log_0X2E_conn__ADDR",
           "label": "[log.conn] ADDR",
-          "description": "Host address Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Host address Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__git__PATH",
           "label": "[git] PATH",
-          "description": "The path of git executable. If empty, Gitea searches through the PATH environment. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "The path of git executable. If empty, Gitea searches through the PATH environment. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__git__HOME_PATH",
           "label": "[git] HOME_PATH",
-          "description": "The HOME directory for Git, defaults to \"{APP_DATA_PATH}/home\" Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "The HOME directory for Git, defaults to \"{APP_DATA_PATH}/home\" Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__git__DISABLE_DIFF_HIGHLIGHT",
           "label": "[git] DISABLE_DIFF_HIGHLIGHT",
-          "description": "Disables highlight of added and removed changes Example: false. Leave blank for no override."
+          "description": "Disables highlight of added and removed changes Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__git__MAX_GIT_DIFF_LINES",
           "label": "[git] MAX_GIT_DIFF_LINES",
-          "description": "Max number of lines allowed in a single file in diff view Example: 1000. Leave blank for no override."
+          "description": "Max number of lines allowed in a single file in diff view Example: 1000. Leave blank for no override.",
+          "default": "1000"
         },
         {
           "name": "OPT__git__MAX_GIT_DIFF_LINE_CHARACTERS",
           "label": "[git] MAX_GIT_DIFF_LINE_CHARACTERS",
-          "description": "Max number of allowed characters in a line in diff view Example: 5000. Leave blank for no override."
+          "description": "Max number of allowed characters in a line in diff view Example: 5000. Leave blank for no override.",
+          "default": "5000"
         },
         {
           "name": "OPT__git__MAX_GIT_DIFF_FILES",
           "label": "[git] MAX_GIT_DIFF_FILES",
-          "description": "Max number of files shown in diff view Example: 100. Leave blank for no override."
+          "description": "Max number of files shown in diff view Example: 100. Leave blank for no override.",
+          "default": "100"
         },
         {
           "name": "OPT__git__COMMITS_RANGE_SIZE",
           "label": "[git] COMMITS_RANGE_SIZE",
-          "description": "Default number of commits per page and maximum value of ?limit= on the commits page Example: 50. Leave blank for no override."
+          "description": "Default number of commits per page and maximum value of ?limit= on the commits page Example: 50. Leave blank for no override.",
+          "default": "50"
         },
         {
           "name": "OPT__git__BRANCHES_RANGE_SIZE",
           "label": "[git] BRANCHES_RANGE_SIZE",
-          "description": "Set the default branches range size Example: 20. Leave blank for no override."
+          "description": "Set the default branches range size Example: 20. Leave blank for no override.",
+          "default": "20"
         },
         {
           "name": "OPT__git__GC_ARGS",
           "label": "[git] GC_ARGS",
-          "description": "Arguments for command 'git gc', e.g. \"--aggressive --auto\" see more on http://git-scm.com/docs/git-gc/ Example: --auto. Leave blank for no override."
+          "description": "Arguments for command 'git gc', e.g. \"--aggressive --auto\" see more on http://git-scm.com/docs/git-gc/ Example: --auto. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__git__ENABLE_AUTO_GIT_WIRE_PROTOCOL",
           "label": "[git] ENABLE_AUTO_GIT_WIRE_PROTOCOL",
-          "description": "If use git wire protocol version 2 when git version >= 2.18, default is true, set to false when you always want git wire protocol version 1 To enable this for Git over SSH when using a OpenSSH server, add `AcceptEnv GIT_PROTOCOL` to your sshd_config file. Example: true. Leave blank for no override."
+          "description": "If use git wire protocol version 2 when git version >= 2.18, default is true, set to false when you always want git wire protocol version 1 To enable this for Git over SSH when using a OpenSSH server, add `AcceptEnv GIT_PROTOCOL` to your sshd_config file. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__git__PULL_REQUEST_PUSH_MESSAGE",
           "label": "[git] PULL_REQUEST_PUSH_MESSAGE",
-          "description": "Respond to pushes to a non-default branch with a URL for creating a Pull Request (if the repository has them enabled) Example: true. Leave blank for no override."
+          "description": "Respond to pushes to a non-default branch with a URL for creating a Pull Request (if the repository has them enabled) Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__git__LARGE_OBJECT_THRESHOLD",
           "label": "[git] LARGE_OBJECT_THRESHOLD",
-          "description": "(Go-Git only) Don't cache objects greater than this in memory. (Set to 0 to disable.) Example: 1048576. Leave blank for no override."
+          "description": "(Go-Git only) Don't cache objects greater than this in memory. (Set to 0 to disable.) Example: 1048576. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__git__DISABLE_CORE_PROTECT_NTFS",
           "label": "[git] DISABLE_CORE_PROTECT_NTFS",
-          "description": "Set to true to forcibly set core.protectNTFS=false Example: false. Leave blank for no override."
+          "description": "Set to true to forcibly set core.protectNTFS=false Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__git__DISABLE_PARTIAL_CLONE",
           "label": "[git] DISABLE_PARTIAL_CLONE",
-          "description": "Disable the usage of using partial clones for git. Example: false. Leave blank for no override."
+          "description": "Disable the usage of using partial clones for git. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__git__DIFF_RENAME_SIMILARITY_THRESHOLD",
           "label": "[git] DIFF_RENAME_SIMILARITY_THRESHOLD",
-          "description": "Set the similarity threshold passed to git commands via `--find-renames=<threshold>`. Default is 50%, the same as git. Must be a integer percentage between 0% and 100%. Example: 50%. Leave blank for no override."
+          "description": "Set the similarity threshold passed to git commands via `--find-renames=<threshold>`. Default is 50%, the same as git. Must be a integer percentage between 0% and 100%. Example: 50%. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__git_0X2E_timeout__MIGRATE",
           "label": "[git.timeout] MIGRATE",
-          "description": "Set MIGRATE in the git.timeout configuration. Example: 600. Leave blank for no override."
+          "description": "Set MIGRATE in the git.timeout configuration. Example: 600. Leave blank for no override.",
+          "default": "600"
         },
         {
           "name": "OPT__git_0X2E_timeout__MIRROR",
           "label": "[git.timeout] MIRROR",
-          "description": "Set MIRROR in the git.timeout configuration. Example: 300. Leave blank for no override."
+          "description": "Set MIRROR in the git.timeout configuration. Example: 300. Leave blank for no override.",
+          "default": "300"
         },
         {
           "name": "OPT__git_0X2E_timeout__GC",
           "label": "[git.timeout] GC",
-          "description": "Set GC in the git.timeout configuration. Example: 60. Leave blank for no override."
+          "description": "Set GC in the git.timeout configuration. Example: 60. Leave blank for no override.",
+          "default": "60"
         },
         {
           "name": "OPT__git_0X2E_config__diff_0X2E_algorithm",
