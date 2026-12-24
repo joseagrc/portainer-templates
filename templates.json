@@ -972,212 +972,254 @@
         {
           "name": "OPT__server__PROTOCOL",
           "label": "[server] PROTOCOL",
-          "description": "The protocol the server listens on. One of \"http\", \"https\", \"http+unix\", \"fcgi\" or \"fcgi+unix\". Example: http. Leave blank for no override."
+          "description": "The protocol the server listens on. One of \"http\", \"https\", \"http+unix\", \"fcgi\" or \"fcgi+unix\". Example: http. Leave blank for no override.",
+          "default": "http"
         },
         {
           "name": "OPT__server__PUBLIC_URL_DETECTION",
           "label": "[server] PUBLIC_URL_DETECTION",
-          "description": "Controls how to detect the public URL. Most instances should use the \"auto\" behavior, especially when the Gitea instance needs to be accessed in a container network. * legacy: (default <= 1.25) detect the public URL from \"Host\" header if \"X-Forwarded-Proto\" header exists, otherwise use \"ROOT_URL\". * auto: (default >= 1.26) always use \"Host\" header, and also use \"X-Forwarded-Proto\" header if it exists. If no \"Host\" header, use \"ROOT_URL\". * never: always use \"ROOT_URL\", never detect from request headers. Example: auto. Leave blank for no override."
+          "description": "Controls how to detect the public URL. Most instances should use the \"auto\" behavior, especially when the Gitea instance needs to be accessed in a container network. * legacy: (default <= 1.25) detect the public URL from \"Host\" header if \"X-Forwarded-Proto\" header exists, otherwise use \"ROOT_URL\". * auto: (default >= 1.26) always use \"Host\" header, and also use \"X-Forwarded-Proto\" header if it exists. If no \"Host\" header, use \"ROOT_URL\". * never: always use \"ROOT_URL\", never detect from request headers. Example: auto. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__USE_SUB_URL_PATH",
           "label": "[server] USE_SUB_URL_PATH",
-          "description": "For development purpose only. It makes Gitea handle sub-path (\"/sub-path/owner/repo/...\") directly when debugging without a reverse proxy. DO NOT USE IT IN PRODUCTION!!! Example: false. Leave blank for no override."
+          "description": "For development purpose only. It makes Gitea handle sub-path (\"/sub-path/owner/repo/...\") directly when debugging without a reverse proxy. DO NOT USE IT IN PRODUCTION!!! Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__STATIC_URL_PREFIX",
           "label": "[server] STATIC_URL_PREFIX",
-          "description": "when STATIC_URL_PREFIX is empty it will follow ROOT_URL Example: https://static.example.com. Leave blank for no override."
+          "description": "when STATIC_URL_PREFIX is empty it will follow ROOT_URL Example: https://static.example.com. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__HTTP_ADDR",
           "label": "[server] HTTP_ADDR",
-          "description": "The address to listen on. Either a IPv4/IPv6 address or the path to a unix socket. If PROTOCOL is set to \"http+unix\" or \"fcgi+unix\", this should be the name of the Unix socket file to use. Relative paths will be made absolute against the _`AppWorkPath`_. Example: 0.0.0.0. Leave blank for no override."
+          "description": "The address to listen on. Either a IPv4/IPv6 address or the path to a unix socket. If PROTOCOL is set to \"http+unix\" or \"fcgi+unix\", this should be the name of the Unix socket file to use. Relative paths will be made absolute against the _`AppWorkPath`_. Example: 0.0.0.0. Leave blank for no override.",
+          "default": "0.0.0.0"
         },
         {
           "name": "OPT__server__USE_PROXY_PROTOCOL",
           "label": "[server] USE_PROXY_PROTOCOL",
-          "description": "Expect PROXY protocol headers on connections Example: false. Leave blank for no override."
+          "description": "Expect PROXY protocol headers on connections Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__server__PROXY_PROTOCOL_TLS_BRIDGING",
           "label": "[server] PROXY_PROTOCOL_TLS_BRIDGING",
-          "description": "Use PROXY protocol in TLS Bridging mode Example: false. Leave blank for no override."
+          "description": "Use PROXY protocol in TLS Bridging mode Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__server__PROXY_PROTOCOL_HEADER_TIMEOUT",
           "label": "[server] PROXY_PROTOCOL_HEADER_TIMEOUT",
-          "description": "Timeout to wait for PROXY protocol header (set to 0 to have no timeout) Example: 5s. Leave blank for no override."
+          "description": "Timeout to wait for PROXY protocol header (set to 0 to have no timeout) Example: 5s. Leave blank for no override.",
+          "default": "5s"
         },
         {
           "name": "OPT__server__PROXY_PROTOCOL_ACCEPT_UNKNOWN",
           "label": "[server] PROXY_PROTOCOL_ACCEPT_UNKNOWN",
-          "description": "Accept PROXY protocol headers with UNKNOWN type Example: false. Leave blank for no override."
+          "description": "Accept PROXY protocol headers with UNKNOWN type Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__server__REDIRECT_OTHER_PORT",
           "label": "[server] REDIRECT_OTHER_PORT",
-          "description": "If REDIRECT_OTHER_PORT is true, and PROTOCOL is set to https an http server will be started on PORT_TO_REDIRECT and it will redirect plain, non-secure http requests to the main ROOT_URL.  Defaults are false for REDIRECT_OTHER_PORT and 80 for PORT_TO_REDIRECT. Example: false. Leave blank for no override."
+          "description": "If REDIRECT_OTHER_PORT is true, and PROTOCOL is set to https an http server will be started on PORT_TO_REDIRECT and it will redirect plain, non-secure http requests to the main ROOT_URL.  Defaults are false for REDIRECT_OTHER_PORT and 80 for PORT_TO_REDIRECT. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__server__PORT_TO_REDIRECT",
           "label": "[server] PORT_TO_REDIRECT",
-          "description": "Set PORT_TO_REDIRECT in the server configuration. Example: 80. Leave blank for no override."
+          "description": "Set PORT_TO_REDIRECT in the server configuration. Example: 80. Leave blank for no override.",
+          "default": "80"
         },
         {
           "name": "OPT__server__REDIRECTOR_USE_PROXY_PROTOCOL",
           "label": "[server] REDIRECTOR_USE_PROXY_PROTOCOL",
-          "description": "expect PROXY protocol header on connections to https redirector, defaults to USE_PROXY_PROTOCOL Example: false. Leave blank for no override."
+          "description": "expect PROXY protocol header on connections to https redirector, defaults to USE_PROXY_PROTOCOL Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSL_MIN_VERSION",
           "label": "[server] SSL_MIN_VERSION",
-          "description": "Minimum supported TLS version, one of TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3. Unset uses Go's default. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Minimum supported TLS version, one of TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3. Unset uses Go's default. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSL_MAX_VERSION",
           "label": "[server] SSL_MAX_VERSION",
-          "description": "Maximum supported TLS version, one of TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3. Unset uses Go's default. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Maximum supported TLS version, one of TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3. Unset uses Go's default. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSL_CURVE_PREFERENCES",
           "label": "[server] SSL_CURVE_PREFERENCES",
-          "description": "Comma-separated list of SSL curve preferences. Unset uses Go's default. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Comma-separated list of SSL curve preferences. Unset uses Go's default. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSL_CIPHER_SUITES",
           "label": "[server] SSL_CIPHER_SUITES",
-          "description": "Comma-separated list of SSL cipher suites. Unset uses Go's default. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Comma-separated list of SSL cipher suites. Unset uses Go's default. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__PER_WRITE_TIMEOUT",
           "label": "[server] PER_WRITE_TIMEOUT",
-          "description": "Timeout for any write to the connection. (Set to -1 to disable all timeouts.) Example: 30s. Leave blank for no override."
+          "description": "Timeout for any write to the connection. (Set to -1 to disable all timeouts.) Example: 30s. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__PER_WRITE_PER_KB_TIMEOUT",
           "label": "[server] PER_WRITE_PER_KB_TIMEOUT",
-          "description": "Timeout per Kb written to connections. Example: 30s. Leave blank for no override."
+          "description": "Timeout per Kb written to connections. Example: 30s. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__UNIX_SOCKET_PERMISSION",
           "label": "[server] UNIX_SOCKET_PERMISSION",
-          "description": "Permission for unix socket Example: 666. Leave blank for no override."
+          "description": "Permission for unix socket Example: 666. Leave blank for no override.",
+          "default": "666"
         },
         {
           "name": "OPT__server__LOCAL_ROOT_URL",
           "label": "[server] LOCAL_ROOT_URL",
-          "description": "Local (DMZ) URL for Gitea workers (such as SSH update) accessing web service. In most cases you do not need to change the default value. Alter it only if your SSH server node is not the same as HTTP node. For different protocol, the default values are different. If `PROTOCOL` is `http+unix`, the default value is `http://unix/`. If `PROTOCOL` is `fcgi` or `fcgi+unix`, the default value is `{PROTOCOL}://{HTTP_ADDR}:{HTTP_PORT}/`. If listen on `0.0.0.0`, the default value is `{PROTOCOL}://localhost:{HTTP_PORT}/`. Otherwise the default value is `{PROTOCOL}://{HTTP_ADDR}:{HTTP_PORT}/`. Most users don't need (and shouldn't) set this value. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Local (DMZ) URL for Gitea workers (such as SSH update) accessing web service. In most cases you do not need to change the default value. Alter it only if your SSH server node is not the same as HTTP node. For different protocol, the default values are different. If `PROTOCOL` is `http+unix`, the default value is `http://unix/`. If `PROTOCOL` is `fcgi` or `fcgi+unix`, the default value is `{PROTOCOL}://{HTTP_ADDR}:{HTTP_PORT}/`. If listen on `0.0.0.0`, the default value is `{PROTOCOL}://localhost:{HTTP_PORT}/`. Otherwise the default value is `{PROTOCOL}://{HTTP_ADDR}:{HTTP_PORT}/`. Most users don't need (and shouldn't) set this value. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__LOCAL_USE_PROXY_PROTOCOL",
           "label": "[server] LOCAL_USE_PROXY_PROTOCOL",
-          "description": "When making local connections pass the PROXY protocol header, defaults to USE_PROXY_PROTOCOL Example: false. Leave blank for no override."
+          "description": "When making local connections pass the PROXY protocol header, defaults to USE_PROXY_PROTOCOL Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__DISABLE_SSH",
           "label": "[server] DISABLE_SSH",
-          "description": "Disable SSH feature when not available Example: false. Leave blank for no override."
+          "description": "Disable SSH feature when not available Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__server__SSH_SERVER_USE_PROXY_PROTOCOL",
           "label": "[server] SSH_SERVER_USE_PROXY_PROTOCOL",
-          "description": "Expect PROXY protocol header on connections to the built-in SSH server Example: false. Leave blank for no override."
+          "description": "Expect PROXY protocol header on connections to the built-in SSH server Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__server__BUILTIN_SSH_SERVER_USER",
           "label": "[server] BUILTIN_SSH_SERVER_USER",
-          "description": "Username to use for the builtin SSH server. If blank, then it is the value of RUN_USER. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Username to use for the builtin SSH server. If blank, then it is the value of RUN_USER. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSH_LISTEN_HOST",
           "label": "[server] SSH_LISTEN_HOST",
-          "description": "The network interface that the builtin SSH server should listen on Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "The network interface that the builtin SSH server should listen on Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSH_USER",
           "label": "[server] SSH_USER",
-          "description": "SSH username displayed in clone URLs. It defaults to BUILTIN_SSH_SERVER_USER or RUN_USER. If it is set to \"(DOER_USERNAME)\", it will use current signed-in user's username. This option is only for some advanced users who have configured their SSH reverse-proxy and need to use different usernames for git SSH clone. Most users should just leave it blank. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "SSH username displayed in clone URLs. It defaults to BUILTIN_SSH_SERVER_USER or RUN_USER. If it is set to \"(DOER_USERNAME)\", it will use current signed-in user's username. This option is only for some advanced users who have configured their SSH reverse-proxy and need to use different usernames for git SSH clone. Most users should just leave it blank. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSH_ROOT_PATH",
           "label": "[server] SSH_ROOT_PATH",
-          "description": "Root path of SSH user directory for the system's standalone SSH server if Gitea is not using its builtin SSH server. Default is the '.ssh' directory in the run user's home directory. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Root path of SSH user directory for the system's standalone SSH server if Gitea is not using its builtin SSH server. Default is the '.ssh' directory in the run user's home directory. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSH_CREATE_AUTHORIZED_KEYS_FILE",
           "label": "[server] SSH_CREATE_AUTHORIZED_KEYS_FILE",
-          "description": "Gitea will create an authorized_keys file by default when it is not using the builtin SSH server If you intend to use the AuthorizedKeysCommand functionality then you should turn this off. Example: true. Leave blank for no override."
+          "description": "Gitea will create an authorized_keys file by default when it is not using the builtin SSH server If you intend to use the AuthorizedKeysCommand functionality then you should turn this off. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__server__SSH_CREATE_AUTHORIZED_PRINCIPALS_FILE",
           "label": "[server] SSH_CREATE_AUTHORIZED_PRINCIPALS_FILE",
-          "description": "Gitea will create an authorized_principals file by default when it is not using the builtin SSH server If you intend to use the AuthorizedPrincipalsCommand functionality then you should turn this off. Example: true. Leave blank for no override."
+          "description": "Gitea will create an authorized_principals file by default when it is not using the builtin SSH server If you intend to use the AuthorizedPrincipalsCommand functionality then you should turn this off. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__server__SSH_SERVER_CIPHERS",
           "label": "[server] SSH_SERVER_CIPHERS",
-          "description": "For the builtin SSH server, choose the supported ciphers/key-exchange-algorithms/MACs for SSH connections. The supported names are listed in https://github.com/golang/crypto/blob/master/ssh/common.go. Leave them empty to use the Golang crypto's recommended default values. For system SSH (non-builtin SSH server), this setting has no effect. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "For the builtin SSH server, choose the supported ciphers/key-exchange-algorithms/MACs for SSH connections. The supported names are listed in https://github.com/golang/crypto/blob/master/ssh/common.go. Leave them empty to use the Golang crypto's recommended default values. For system SSH (non-builtin SSH server), this setting has no effect. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSH_SERVER_KEY_EXCHANGES",
           "label": "[server] SSH_SERVER_KEY_EXCHANGES",
-          "description": "Set SSH_SERVER_KEY_EXCHANGES in the server configuration. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Set SSH_SERVER_KEY_EXCHANGES in the server configuration. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSH_SERVER_MACS",
           "label": "[server] SSH_SERVER_MACS",
-          "description": "Set SSH_SERVER_MACS in the server configuration. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Set SSH_SERVER_MACS in the server configuration. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSH_SERVER_HOST_KEYS",
           "label": "[server] SSH_SERVER_HOST_KEYS",
-          "description": "For the built-in SSH server, choose the keypair to offer as the host key The private key should be at SSH_SERVER_HOST_KEY and the public SSH_SERVER_HOST_KEY.pub relative paths are made absolute relative to the APP_DATA_PATH Example: ssh/gitea.rsa, ssh/gogs.rsa. Leave blank for no override."
+          "description": "For the built-in SSH server, choose the keypair to offer as the host key The private key should be at SSH_SERVER_HOST_KEY and the public SSH_SERVER_HOST_KEY.pub relative paths are made absolute relative to the APP_DATA_PATH Example: ssh/gitea.rsa, ssh/gogs.rsa. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSH_AUTHORIZED_KEYS_BACKUP",
           "label": "[server] SSH_AUTHORIZED_KEYS_BACKUP",
-          "description": "Enable SSH Authorized Key Backup when rewriting all keys, default is false Example: false. Leave blank for no override."
+          "description": "Enable SSH Authorized Key Backup when rewriting all keys, default is false Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__server__SSH_AUTHORIZED_PRINCIPALS_ALLOW",
           "label": "[server] SSH_AUTHORIZED_PRINCIPALS_ALLOW",
-          "description": "Determines which principals to allow - empty: if SSH_TRUSTED_USER_CA_KEYS is empty this will default to off, otherwise will default to email, username. - off: Do not allow authorized principals - email: the principal must match the user's email - username: the principal must match the user's username - anything: there will be no checking on the content of the principal Example: email, username. Leave blank for no override."
+          "description": "Determines which principals to allow - empty: if SSH_TRUSTED_USER_CA_KEYS is empty this will default to off, otherwise will default to email, username. - off: Do not allow authorized principals - email: the principal must match the user's email - username: the principal must match the user's username - anything: there will be no checking on the content of the principal Example: email, username. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSH_AUTHORIZED_PRINCIPALS_BACKUP",
           "label": "[server] SSH_AUTHORIZED_PRINCIPALS_BACKUP",
-          "description": "Enable SSH Authorized Principals Backup when rewriting all keys, default is true Example: true. Leave blank for no override."
+          "description": "Enable SSH Authorized Principals Backup when rewriting all keys, default is true Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__server__SSH_TRUSTED_USER_CA_KEYS",
           "label": "[server] SSH_TRUSTED_USER_CA_KEYS",
-          "description": "Specifies the public keys of certificate authorities that are trusted to sign user certificates for authentication. Multiple keys should be comma separated. E.g.\"ssh-<algorithm> <key>\". or \"ssh-<algorithm> <key1>, ssh-<algorithm> <key2>\". For more information see \"TrustedUserCAKeys\" in the sshd config manpages. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Specifies the public keys of certificate authorities that are trusted to sign user certificates for authentication. Multiple keys should be comma separated. E.g.\"ssh-<algorithm> <key>\". or \"ssh-<algorithm> <key1>, ssh-<algorithm> <key2>\". For more information see \"TrustedUserCAKeys\" in the sshd config manpages. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSH_TRUSTED_USER_CA_KEYS_FILENAME",
           "label": "[server] SSH_TRUSTED_USER_CA_KEYS_FILENAME",
-          "description": "Absolute path of the `TrustedUserCaKeys` file gitea will manage. Default this `RUN_USER`/.ssh/gitea-trusted-user-ca-keys.pem If you're running your own ssh server and you want to use the gitea managed file you'll also need to modify your sshd_config to point to this file. The official docker image will automatically work without further configuration. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Absolute path of the `TrustedUserCaKeys` file gitea will manage. Default this `RUN_USER`/.ssh/gitea-trusted-user-ca-keys.pem If you're running your own ssh server and you want to use the gitea managed file you'll also need to modify your sshd_config to point to this file. The official docker image will automatically work without further configuration. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSH_EXPOSE_ANONYMOUS",
           "label": "[server] SSH_EXPOSE_ANONYMOUS",
-          "description": "Enable exposure of SSH clone URL to anonymous visitors, default is false Example: false. Leave blank for no override."
+          "description": "Enable exposure of SSH clone URL to anonymous visitors, default is false Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__server__SSH_PER_WRITE_TIMEOUT",
           "label": "[server] SSH_PER_WRITE_TIMEOUT",
-          "description": "Timeout for any write to ssh connections. (Set to -1 to disable all timeouts.) Will default to the PER_WRITE_TIMEOUT. Example: 30s. Leave blank for no override."
+          "description": "Timeout for any write to ssh connections. (Set to -1 to disable all timeouts.) Will default to the PER_WRITE_TIMEOUT. Example: 30s. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__SSH_PER_WRITE_PER_KB_TIMEOUT",
           "label": "[server] SSH_PER_WRITE_PER_KB_TIMEOUT",
-          "description": "Timeout per Kb written to ssh connections. Will default to the PER_WRITE_PER_KB_TIMEOUT. Example: 30s. Leave blank for no override."
+          "description": "Timeout per Kb written to ssh connections. Will default to the PER_WRITE_PER_KB_TIMEOUT. Example: 30s. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__MINIMUM_KEY_SIZE_CHECK",
           "label": "[server] MINIMUM_KEY_SIZE_CHECK",
-          "description": "Indicate whether to check minimum key size with corresponding type Example: false. Leave blank for no override."
+          "description": "Indicate whether to check minimum key size with corresponding type Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__server__ENABLE_ACME",

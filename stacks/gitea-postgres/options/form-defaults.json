@@ -2,5 +2,23 @@
   "general": {
     "APP_NAME": "Gitea: Git with a cup of tea",
     "RUN_MODE": "prod"
+  },
+  "server": {
+    "DISABLE_SSH": "false",
+    "HTTP_ADDR": "0.0.0.0",
+    "PORT_TO_REDIRECT": "80",
+    "PROTOCOL": "http",
+    "PROXY_PROTOCOL_ACCEPT_UNKNOWN": "false",
+    "PROXY_PROTOCOL_HEADER_TIMEOUT": "5s",
+    "PROXY_PROTOCOL_TLS_BRIDGING": "false",
+    "REDIRECT_OTHER_PORT": "false",
+    "SSH_AUTHORIZED_KEYS_BACKUP": "false",
+    "SSH_AUTHORIZED_PRINCIPALS_BACKUP": "true",
+    "SSH_CREATE_AUTHORIZED_KEYS_FILE": "true",
+    "SSH_CREATE_AUTHORIZED_PRINCIPALS_FILE": "true",
+    "SSH_EXPOSE_ANONYMOUS": "false",
+    "SSH_SERVER_USE_PROXY_PROTOCOL": "false",
+    "UNIX_SOCKET_PERMISSION": "666",
+    "USE_PROXY_PROTOCOL": "false"
   }
 }
