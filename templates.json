@@ -5886,7 +5886,7 @@
       "type": 3,
       "title": "Gitea Actions Runner",
       "description": "Runs trusted Gitea Actions workflows using the Docker daemon on a dedicated Linux host.",
-      "note": "Requires Gitea Actions, an existing Docker network, and a registration token file on the runner host. The Docker socket grants host-level control. Do not install on a shared production host or run untrusted workflows.",
+      "note": "Requires Gitea Actions, an existing Docker network, and a Gitea Actions registration token. The Docker socket grants host-level control. Do not install on a shared production host or run untrusted workflows.",
       "categories": [
         "CI/CD"
       ],
@@ -5915,9 +5915,9 @@
           "description": "Required. Use the full Gitea URL reachable from the runner and job containers. Example: https://git.example.org."
         },
         {
-          "name": "GITEA_RUNNER_TOKEN_FILE",
-          "label": "Token file on host",
-          "description": "Required. Absolute path on the Docker endpoint, not the token itself. Example: /etc/gitea-runner/registration-token."
+          "name": "GITEA_RUNNER_REGISTRATION_TOKEN",
+          "label": "Registration token",
+          "description": "Required. Paste the token from the Gitea Actions runner settings, not a file path or a personal access token. Operators with container inspection access can read this value."
         },
         {
           "name": "RUNNER_NAME",
