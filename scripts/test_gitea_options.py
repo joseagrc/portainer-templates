@@ -12,14 +12,37 @@ class AdvancedOptions(unittest.TestCase):
         self.assertGreater(len(fields), 750)
         self.assertEqual(len(fields), len({f['name'] for f in fields}))
         for f in fields:
-            self.assertNotIn("default", f)
+            self.assertIsInstance(f["default"], str)
             self.assertIn("Example:", f["description"])
+
+    def test_portainer_prefills(self):
+        entry = next(t for t in json.loads((ROOT / "templates.json").read_text())["templates"]
+                     if t.get("repository", {}).get("stackfile") == STACK)
+        defaults = {field["name"]: field["default"] for field in entry["env"]}
+        for key, expected in {
+            "TRAEFIK_ENTRYPOINT": "websecure", "OPT__database__SSL_MODE": "disable",
+            "OPT__mailer__ENABLED": "false", "OPT__database__MAX_OPEN_CONNS": "0",
+            "OPT__cache__ADAPTER": "memory", "OPT__cache__HOST": "",
+            "OPT__mailer__SMTP_ADDR": "", "OPT__mailer__PASSWD": "",
+            "OPT__security__SECRET_KEY_URI": "", "OPT__service_0X2E_explore__REQUIRE_SIGNIN_VIEW": "",
+            "DATABASE_PASSWORD": "", "DATABASE_ADMIN_PASSWORD": "", "GITEA_URL": "",
+            "GITEA_EXTRA_OPTIONS": "",
+        }.items():
+            self.assertEqual(defaults[key], expected, key)
+        defaults.update(GITEA_URL="git.example.test", DATABASE_PASSWORD="test-app",
+                        DATABASE_ADMIN_PASSWORD="test-admin")
+        result = render(**defaults)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        env = json.loads(result.stdout)["services"]["gitea"]["environment"]
+        self.assertEqual(env["OPT__mailer__ENABLED"], "false")
+        self.assertEqual(env["OPT__database__MAX_OPEN_CONNS"], "0")
+        self.assertEqual(env["OPT__cache__HOST"], "")
 
     def option_help(self, section, key):
         entry = next(t for t in json.loads((ROOT / "templates.json").read_text())["templates"]
                      if t.get("repository", {}).get("stackfile") == STACK)
         field = next(f for f in entry["env"] if f["label"] == f"[{section}] {key}")
-        self.assertNotIn("default", field)
+        self.assertIsInstance(field["default"], str)
         return field["description"]
 
     def test_ssl_mode_uses_postgres_example(self):
