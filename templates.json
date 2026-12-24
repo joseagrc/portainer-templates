@@ -2730,212 +2730,254 @@
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__WORK_IN_PROGRESS_PREFIXES",
           "label": "[repository.pull-request] WORK_IN_PROGRESS_PREFIXES",
-          "description": "List of prefixes used in Pull Request title to mark them as Work In Progress (matched in a case-insensitive manner) Example: WIP:,[WIP]. Leave blank for no override."
+          "description": "List of prefixes used in Pull Request title to mark them as Work In Progress (matched in a case-insensitive manner) Example: WIP:,[WIP]. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__CLOSE_KEYWORDS",
           "label": "[repository.pull-request] CLOSE_KEYWORDS",
-          "description": "List of keywords used in Pull Request comments to automatically close a related issue Example: close,closes,closed,fix,fixes,fixed,resolve,resolves,resolved. Leave blank for no override."
+          "description": "List of keywords used in Pull Request comments to automatically close a related issue Example: close,closes,closed,fix,fixes,fixed,resolve,resolves,resolved. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__REOPEN_KEYWORDS",
           "label": "[repository.pull-request] REOPEN_KEYWORDS",
-          "description": "List of keywords used in Pull Request comments to automatically reopen a related issue Example: reopen,reopens,reopened. Leave blank for no override."
+          "description": "List of keywords used in Pull Request comments to automatically reopen a related issue Example: reopen,reopens,reopened. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__DEFAULT_MERGE_STYLE",
           "label": "[repository.pull-request] DEFAULT_MERGE_STYLE",
-          "description": "Set default merge style for repository creating, valid options: merge, rebase, rebase-merge, squash, fast-forward-only Example: merge. Leave blank for no override."
+          "description": "Set default merge style for repository creating, valid options: merge, rebase, rebase-merge, squash, fast-forward-only Example: merge. Leave blank for no override.",
+          "default": "merge"
         },
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__DEFAULT_MERGE_MESSAGE_COMMITS_LIMIT",
           "label": "[repository.pull-request] DEFAULT_MERGE_MESSAGE_COMMITS_LIMIT",
-          "description": "In the default merge message for squash commits include at most this many commits Example: 50. Leave blank for no override."
+          "description": "In the default merge message for squash commits include at most this many commits Example: 50. Leave blank for no override.",
+          "default": "50"
         },
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__DEFAULT_MERGE_MESSAGE_SIZE",
           "label": "[repository.pull-request] DEFAULT_MERGE_MESSAGE_SIZE",
-          "description": "In the default merge message for squash commits limit the size of the commit messages to this Example: 5120. Leave blank for no override."
+          "description": "In the default merge message for squash commits limit the size of the commit messages to this Example: 5120. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__DEFAULT_MERGE_MESSAGE_ALL_AUTHORS",
           "label": "[repository.pull-request] DEFAULT_MERGE_MESSAGE_ALL_AUTHORS",
-          "description": "In the default merge message for squash commits walk all commits to include all authors in the Co-authored-by otherwise just use those in the limited list Example: false. Leave blank for no override."
+          "description": "In the default merge message for squash commits walk all commits to include all authors in the Co-authored-by otherwise just use those in the limited list Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__DEFAULT_MERGE_MESSAGE_MAX_APPROVERS",
           "label": "[repository.pull-request] DEFAULT_MERGE_MESSAGE_MAX_APPROVERS",
-          "description": "In default merge messages limit the number of approvers listed as Reviewed-by: to this many Example: 10. Leave blank for no override."
+          "description": "In default merge messages limit the number of approvers listed as Reviewed-by: to this many Example: 10. Leave blank for no override.",
+          "default": "10"
         },
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__DEFAULT_MERGE_MESSAGE_OFFICIAL_APPROVERS_ONLY",
           "label": "[repository.pull-request] DEFAULT_MERGE_MESSAGE_OFFICIAL_APPROVERS_ONLY",
-          "description": "In default merge messages only include approvers who are official Example: true. Leave blank for no override."
+          "description": "In default merge messages only include approvers who are official Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__POPULATE_SQUASH_COMMENT_WITH_COMMIT_MESSAGES",
           "label": "[repository.pull-request] POPULATE_SQUASH_COMMENT_WITH_COMMIT_MESSAGES",
-          "description": "In default squash-merge messages include the commit message of all commits comprising the pull request. Example: false. Leave blank for no override."
+          "description": "In default squash-merge messages include the commit message of all commits comprising the pull request. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__ADD_CO_COMMITTER_TRAILERS",
           "label": "[repository.pull-request] ADD_CO_COMMITTER_TRAILERS",
-          "description": "Add co-authored-by and co-committed-by trailers if committer does not match author Example: true. Leave blank for no override."
+          "description": "Add co-authored-by and co-committed-by trailers if committer does not match author Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__RETARGET_CHILDREN_ON_MERGE",
           "label": "[repository.pull-request] RETARGET_CHILDREN_ON_MERGE",
-          "description": "Retarget child pull requests to the parent pull request branch target on merge of parent pull request. It only works on merged PRs where the head and base branch target the same repo. Example: true. Leave blank for no override."
+          "description": "Retarget child pull requests to the parent pull request branch target on merge of parent pull request. It only works on merged PRs where the head and base branch target the same repo. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__DEFAULT_TITLE_SOURCE",
           "label": "[repository.pull-request] DEFAULT_TITLE_SOURCE",
-          "description": "Default source for the pull request title when opening a new PR. \"first-commit\" uses the oldest commit's summary. \"auto\" uses commit's summary if the PR only has one commit, normalizes the branch name if multiple commits. \"branch-name\" always uses the PR's branch name. Example: auto. Leave blank for no override."
+          "description": "Default source for the pull request title when opening a new PR. \"first-commit\" uses the oldest commit's summary. \"auto\" uses commit's summary if the PR only has one commit, normalizes the branch name if multiple commits. \"branch-name\" always uses the PR's branch name. Example: auto. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__DELAY_CHECK_FOR_INACTIVE_DAYS",
           "label": "[repository.pull-request] DELAY_CHECK_FOR_INACTIVE_DAYS",
-          "description": "Delay mergeable check until page view or API access, for pull requests that have not been updated in the specified days when their base branches get updated. Use \"-1\" to always check all pull requests (old behavior). Use \"0\" to always delay the checks. Example: 7. Leave blank for no override."
+          "description": "Delay mergeable check until page view or API access, for pull requests that have not been updated in the specified days when their base branches get updated. Use \"-1\" to always check all pull requests (old behavior). Use \"0\" to always delay the checks. Example: 7. Leave blank for no override.",
+          "default": "7"
         },
         {
           "name": "OPT__repository_0X2E_pull_0X2D_request__DEFAULT_DELETE_BRANCH_AFTER_MERGE",
           "label": "[repository.pull-request] DEFAULT_DELETE_BRANCH_AFTER_MERGE",
-          "description": "Set the default value for \"Delete pull request branch after merge by default\" for new repositories Example: false. Leave blank for no override."
+          "description": "Set the default value for \"Delete pull request branch after merge by default\" for new repositories Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_issue__LOCK_REASONS",
           "label": "[repository.issue] LOCK_REASONS",
-          "description": "List of reasons why a Pull Request or Issue can be locked Example: Too heated,Off-topic,Resolved,Spam. Leave blank for no override."
+          "description": "List of reasons why a Pull Request or Issue can be locked Example: Too heated,Off-topic,Resolved,Spam. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_issue__MAX_PINNED",
           "label": "[repository.issue] MAX_PINNED",
-          "description": "Maximum number of pinned Issues per repo Set to 0 to disable pinning Issues Example: 3. Leave blank for no override."
+          "description": "Maximum number of pinned Issues per repo Set to 0 to disable pinning Issues Example: 3. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_release__ALLOWED_TYPES",
           "label": "[repository.release] ALLOWED_TYPES",
-          "description": "Comma-separated list of allowed release attachment file extensions (`.zip`), mime types (`text/plain`) or wildcard type (`image/*`, `audio/*`, `video/*`). Empty value or `*/*` allows all types. Example: image/png. Leave blank for no override."
+          "description": "Comma-separated list of allowed release attachment file extensions (`.zip`), mime types (`text/plain`) or wildcard type (`image/*`, `audio/*`, `video/*`). Empty value or `*/*` allows all types. Example: image/png. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_release__DEFAULT_PAGING_NUM",
           "label": "[repository.release] DEFAULT_PAGING_NUM",
-          "description": "Number of releases that are displayed on release page Example: 10. Leave blank for no override."
+          "description": "Number of releases that are displayed on release page Example: 10. Leave blank for no override.",
+          "default": "10"
         },
         {
           "name": "OPT__repository_0X2E_release__FILE_MAX_SIZE",
           "label": "[repository.release] FILE_MAX_SIZE",
-          "description": "Max size of each release attachment file in megabytes. Defaults to 2GB Example: 2048. Leave blank for no override."
+          "description": "Max size of each release attachment file in megabytes. Defaults to 2GB Example: 2048. Leave blank for no override.",
+          "default": "2048"
         },
         {
           "name": "OPT__repository_0X2E_release__MAX_FILES",
           "label": "[repository.release] MAX_FILES",
-          "description": "Max number of release attachment files per upload. Defaults to 5 Example: 5. Leave blank for no override."
+          "description": "Max number of release attachment files per upload. Defaults to 5 Example: 5. Leave blank for no override.",
+          "default": "5"
         },
         {
           "name": "OPT__repository_0X2E_signing__SIGNING_KEY",
           "label": "[repository.signing] SIGNING_KEY",
-          "description": "GPG or SSH key to use to sign commits, Defaults to the default - that is the value of git config --get user.signingkey Depending on the value of SIGNING_FORMAT this is either: - openpgp: the GPG key ID - ssh: the path to the ssh public key \"/path/to/key.pub\": where \"/path/to/key\" is the private key, use ssh-keygen -t ed25519 to generate a new key pair without password run in the context of the RUN_USER Switch to none to stop signing completely Example: default. Leave blank for no override."
+          "description": "GPG or SSH key to use to sign commits, Defaults to the default - that is the value of git config --get user.signingkey Depending on the value of SIGNING_FORMAT this is either: - openpgp: the GPG key ID - ssh: the path to the ssh public key \"/path/to/key.pub\": where \"/path/to/key\" is the private key, use ssh-keygen -t ed25519 to generate a new key pair without password run in the context of the RUN_USER Switch to none to stop signing completely Example: default. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_signing__SIGNING_NAME",
           "label": "[repository.signing] SIGNING_NAME",
-          "description": "If a SIGNING_KEY ID is provided and is not set to default, use the provided Name and Email address as the signer and the signing format. These should match a publicized name and email address for the key. (When SIGNING_KEY is default these are set to the results of git config --get user.name, git config --get user.email and git config --default openpgp --get gpg.format respectively and can only be overridden by setting the SIGNING_KEY ID to the correct ID.) Example: Forge. Leave blank for no override."
+          "description": "If a SIGNING_KEY ID is provided and is not set to default, use the provided Name and Email address as the signer and the signing format. These should match a publicized name and email address for the key. (When SIGNING_KEY is default these are set to the results of git config --get user.name, git config --get user.email and git config --default openpgp --get gpg.format respectively and can only be overridden by setting the SIGNING_KEY ID to the correct ID.) Example: Forge. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_signing__SIGNING_EMAIL",
           "label": "[repository.signing] SIGNING_EMAIL",
-          "description": "Set SIGNING_EMAIL in the repository.signing configuration. Example: git@example.com. Leave blank for no override."
+          "description": "Set SIGNING_EMAIL in the repository.signing configuration. Example: git@example.com. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_signing__SIGNING_FORMAT",
           "label": "[repository.signing] SIGNING_FORMAT",
-          "description": "SIGNING_FORMAT can be one of: - openpgp (default): use GPG to sign commits - ssh: use SSH to sign commits Example: openpgp. Leave blank for no override."
+          "description": "SIGNING_FORMAT can be one of: - openpgp (default): use GPG to sign commits - ssh: use SSH to sign commits Example: openpgp. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_signing__DEFAULT_TRUST_MODEL",
           "label": "[repository.signing] DEFAULT_TRUST_MODEL",
-          "description": "Sets the default trust model for repositories. Options are: collaborator, committer, collaboratorcommitter Example: collaborator. Leave blank for no override."
+          "description": "Sets the default trust model for repositories. Options are: collaborator, committer, collaboratorcommitter Example: collaborator. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_signing__INITIAL_COMMIT",
           "label": "[repository.signing] INITIAL_COMMIT",
-          "description": "Determines when gitea should sign the initial commit when creating a repository Either: - never - pubkey: only sign if the user has a pubkey - twofa: only sign if the user has logged in with twofa - always options other than none and always can be combined as comma separated list Example: always. Leave blank for no override."
+          "description": "Determines when gitea should sign the initial commit when creating a repository Either: - never - pubkey: only sign if the user has a pubkey - twofa: only sign if the user has logged in with twofa - always options other than none and always can be combined as comma separated list Example: always. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_signing__CRUD_ACTIONS",
           "label": "[repository.signing] CRUD_ACTIONS",
-          "description": "Determines when to sign for CRUD actions - as above - parentsigned: requires that the parent commit is signed. Example: pubkey, twofa, parentsigned. Leave blank for no override."
+          "description": "Determines when to sign for CRUD actions - as above - parentsigned: requires that the parent commit is signed. Example: pubkey, twofa, parentsigned. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_signing__WIKI",
           "label": "[repository.signing] WIKI",
-          "description": "Determines when to sign Wiki commits - as above Example: never. Leave blank for no override."
+          "description": "Determines when to sign Wiki commits - as above Example: never. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_signing__MERGES",
           "label": "[repository.signing] MERGES",
-          "description": "Determines when to sign on merges - basesigned: require that the parent of commit on the base repo is signed. - commitssigned: require that all the commits in the head branch are signed. - approved: only sign when merging an approved pr to a protected branch Example: pubkey, twofa, basesigned, commitssigned. Leave blank for no override."
+          "description": "Determines when to sign on merges - basesigned: require that the parent of commit on the base repo is signed. - commitssigned: require that all the commits in the head branch are signed. - approved: only sign when merging an approved pr to a protected branch Example: pubkey, twofa, basesigned, commitssigned. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_signing__TRUSTED_SSH_KEYS",
           "label": "[repository.signing] TRUSTED_SSH_KEYS",
-          "description": "Determines which additional ssh keys are trusted for all signed commits regardless of the user This is useful for ssh signing key rotation. Exposes the provided SIGNING_NAME and SIGNING_EMAIL as the signer, regardless of the SIGNING_FORMAT value. Multiple keys should be comma separated. E.g.\"ssh-<algorithm> <key>\". or \"ssh-<algorithm> <key1>, ssh-<algorithm> <key2>\". Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Determines which additional ssh keys are trusted for all signed commits regardless of the user This is useful for ssh signing key rotation. Exposes the provided SIGNING_NAME and SIGNING_EMAIL as the signer, regardless of the SIGNING_FORMAT value. Multiple keys should be comma separated. E.g.\"ssh-<algorithm> <key>\". or \"ssh-<algorithm> <key1>, ssh-<algorithm> <key2>\". Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__repository_0X2E_mimetype_mapping___0X2E_apk",
           "label": "[repository.mimetype_mapping] .apk",
-          "description": "Custom MIME type mapping for downloadable files Example: application/vnd.android.package-archive. Leave blank for no override."
+          "description": "Custom MIME type mapping for downloadable files Example: application/vnd.android.package-archive. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__project__PROJECT_BOARD_BASIC_KANBAN_TYPE",
           "label": "[project] PROJECT_BOARD_BASIC_KANBAN_TYPE",
-          "description": "Default templates for project boards Example: To Do, In Progress, Done. Leave blank for no override."
+          "description": "Default templates for project boards Example: To Do, In Progress, Done. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__project__PROJECT_BOARD_BUG_TRIAGE_TYPE",
           "label": "[project] PROJECT_BOARD_BUG_TRIAGE_TYPE",
-          "description": "Set PROJECT_BOARD_BUG_TRIAGE_TYPE in the project configuration. Example: Needs Triage, High Priority, Low Priority, Closed. Leave blank for no override."
+          "description": "Set PROJECT_BOARD_BUG_TRIAGE_TYPE in the project configuration. Example: Needs Triage, High Priority, Low Priority, Closed. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__websocket__PUBSUB_TYPE",
           "label": "[websocket] PUBSUB_TYPE",
-          "description": "Backend used to fan out websocket events (notification count, stopwatch, logout). \"memory\" works for a single process, use \"redis\" when running multiple Gitea processes. Example: memory. Leave blank for no override."
+          "description": "Backend used to fan out websocket events (notification count, stopwatch, logout). \"memory\" works for a single process, use \"redis\" when running multiple Gitea processes. Example: memory. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__websocket__PUBSUB_CONN_STR",
           "label": "[websocket] PUBSUB_CONN_STR",
-          "description": "Redis connection string, used when PUBSUB_TYPE = redis e.g. redis://127.0.0.1:6379/0 When PUBSUB_TYPE is `redis` and this is left empty, it falls back to the shared [redis] CONN_STR. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Redis connection string, used when PUBSUB_TYPE = redis e.g. redis://127.0.0.1:6379/0 When PUBSUB_TYPE is `redis` and this is left empty, it falls back to the shared [redis] CONN_STR. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cors__ENABLED",
           "label": "[cors] ENABLED",
-          "description": "More information about CORS can be found here: https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#The_HTTP_response_headers enable cors headers (disabled by default) Example: false. Leave blank for no override."
+          "description": "More information about CORS can be found here: https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#The_HTTP_response_headers enable cors headers (disabled by default) Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cors__ALLOW_DOMAIN",
           "label": "[cors] ALLOW_DOMAIN",
-          "description": "list of requesting origins that are allowed, eg: \"https://*.example.com\" Example: *. Leave blank for no override."
+          "description": "list of requesting origins that are allowed, eg: \"https://*.example.com\" Example: *. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cors__METHODS",
           "label": "[cors] METHODS",
-          "description": "list of methods allowed to request Example: GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS. Leave blank for no override."
+          "description": "list of methods allowed to request Example: GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS. Leave blank for no override.",
+          "default": "GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS"
         },
         {
           "name": "OPT__cors__MAX_AGE",
           "label": "[cors] MAX_AGE",
-          "description": "max time to cache response Example: 10m. Leave blank for no override."
+          "description": "max time to cache response Example: 10m. Leave blank for no override.",
+          "default": "10m"
         },
         {
           "name": "OPT__cors__ALLOW_CREDENTIALS",
           "label": "[cors] ALLOW_CREDENTIALS",
-          "description": "allow request with credentials Example: false. Leave blank for no override."
+          "description": "allow request with credentials Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cors__HEADERS",
           "label": "[cors] HEADERS",
-          "description": "headers to permit Example: Content-Type,User-Agent. Leave blank for no override."
+          "description": "headers to permit Example: Content-Type,User-Agent. Leave blank for no override.",
+          "default": "Content-Type,User-Agent"
         },
         {
           "name": "OPT__ui__EXPLORE_PAGING_NUM",

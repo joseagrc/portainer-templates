@@ -7,6 +7,13 @@
     "ALWAYS": "false",
     "ENABLED": "false"
   },
+  "cors": {
+    "ALLOW_CREDENTIALS": "false",
+    "ENABLED": "false",
+    "HEADERS": "Content-Type,User-Agent",
+    "MAX_AGE": "10m",
+    "METHODS": "GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS"
+  },
   "database": {
     "AUTO_MIGRATION": "true",
     "CONN_MAX_LIFETIME": "0s",
@@ -75,6 +82,22 @@
     "PREFIX_ARCHIVE_FILES": "true",
     "SCRIPT_TYPE": "bash",
     "USER_MAX_CREATION_LIMIT": "-1"
+  },
+  "repository.pull-request": {
+    "ADD_CO_COMMITTER_TRAILERS": "true",
+    "DEFAULT_MERGE_MESSAGE_ALL_AUTHORS": "false",
+    "DEFAULT_MERGE_MESSAGE_COMMITS_LIMIT": "50",
+    "DEFAULT_MERGE_MESSAGE_MAX_APPROVERS": "10",
+    "DEFAULT_MERGE_MESSAGE_OFFICIAL_APPROVERS_ONLY": "true",
+    "DEFAULT_MERGE_STYLE": "merge",
+    "DELAY_CHECK_FOR_INACTIVE_DAYS": "7",
+    "POPULATE_SQUASH_COMMENT_WITH_COMMIT_MESSAGES": "false",
+    "RETARGET_CHILDREN_ON_MERGE": "true"
+  },
+  "repository.release": {
+    "DEFAULT_PAGING_NUM": "10",
+    "FILE_MAX_SIZE": "2048",
+    "MAX_FILES": "5"
   },
   "repository.upload": {
     "ENABLED": "true",
