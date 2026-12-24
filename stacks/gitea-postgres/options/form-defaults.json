@@ -181,5 +181,41 @@
     "RESET_PASSWD_CODE_LIVE_MINUTES": "180",
     "SHOW_MILESTONES_DASHBOARD_PAGE": "true",
     "USER_DELETE_WITH_COMMENTS_MAX_TIME": "0"
+  },
+  "ui": {
+    "AMBIGUOUS_UNICODE_DETECTION": "true",
+    "CODE_COMMENT_LINES": "4",
+    "DEFAULT_SHOW_FULL_NAME": "false",
+    "EXPLORE_PAGING_NUM": "20",
+    "FEED_MAX_COMMIT_NUM": "5",
+    "FEED_PAGING_NUM": "20",
+    "GRAPH_MAX_COMMIT_NUM": "100",
+    "ISSUE_PAGING_NUM": "20",
+    "MAX_DISPLAY_FILE_SIZE": "8388608",
+    "ONLY_SHOW_RELEVANT_REPOS": "false",
+    "PREFERRED_TIMESTAMP_TENSE": "mixed",
+    "REACTION_MAX_USER_NUM": "10",
+    "SEARCH_REPO_DESCRIPTION": "true",
+    "SHOW_USER_EMAIL": "true",
+    "SITEMAP_PAGING_NUM": "20"
+  },
+  "ui.admin": {
+    "NOTICE_PAGING_NUM": "25",
+    "ORG_PAGING_NUM": "50",
+    "REPO_PAGING_NUM": "50",
+    "USER_PAGING_NUM": "50"
+  },
+  "ui.csv": {
+    "MAX_FILE_SIZE": "524288",
+    "MAX_ROWS": "2500"
+  },
+  "ui.notification": {
+    "MAX_TIMEOUT": "60s",
+    "MIN_TIMEOUT": "10s",
+    "TIMEOUT_STEP": "10s"
+  },
+  "ui.user": {
+    "ORG_PAGING_NUM": "15",
+    "REPO_PAGING_NUM": "15"
   }
 }

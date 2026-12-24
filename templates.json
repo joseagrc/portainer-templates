@@ -2982,192 +2982,230 @@
         {
           "name": "OPT__ui__EXPLORE_PAGING_NUM",
           "label": "[ui] EXPLORE_PAGING_NUM",
-          "description": "Number of repositories that are displayed on one explore page Example: 20. Leave blank for no override."
+          "description": "Number of repositories that are displayed on one explore page Example: 20. Leave blank for no override.",
+          "default": "20"
         },
         {
           "name": "OPT__ui__ISSUE_PAGING_NUM",
           "label": "[ui] ISSUE_PAGING_NUM",
-          "description": "Number of issues that are displayed on one page Example: 20. Leave blank for no override."
+          "description": "Number of issues that are displayed on one page Example: 20. Leave blank for no override.",
+          "default": "20"
         },
         {
           "name": "OPT__ui__FEED_MAX_COMMIT_NUM",
           "label": "[ui] FEED_MAX_COMMIT_NUM",
-          "description": "Number of maximum commits displayed in one activity feed Example: 5. Leave blank for no override."
+          "description": "Number of maximum commits displayed in one activity feed Example: 5. Leave blank for no override.",
+          "default": "5"
         },
         {
           "name": "OPT__ui__FEED_PAGING_NUM",
           "label": "[ui] FEED_PAGING_NUM",
-          "description": "Number of items that are displayed in home feed Example: 20. Leave blank for no override."
+          "description": "Number of items that are displayed in home feed Example: 20. Leave blank for no override.",
+          "default": "20"
         },
         {
           "name": "OPT__ui__SITEMAP_PAGING_NUM",
           "label": "[ui] SITEMAP_PAGING_NUM",
-          "description": "Number of items that are displayed in a single subsitemap Example: 20. Leave blank for no override."
+          "description": "Number of items that are displayed in a single subsitemap Example: 20. Leave blank for no override.",
+          "default": "20"
         },
         {
           "name": "OPT__ui__GRAPH_MAX_COMMIT_NUM",
           "label": "[ui] GRAPH_MAX_COMMIT_NUM",
-          "description": "Number of maximum commits displayed in commit graph. Example: 100. Leave blank for no override."
+          "description": "Number of maximum commits displayed in commit graph. Example: 100. Leave blank for no override.",
+          "default": "100"
         },
         {
           "name": "OPT__ui__CODE_COMMENT_LINES",
           "label": "[ui] CODE_COMMENT_LINES",
-          "description": "Number of line of codes shown for a code comment Example: 4. Leave blank for no override."
+          "description": "Number of line of codes shown for a code comment Example: 4. Leave blank for no override.",
+          "default": "4"
         },
         {
           "name": "OPT__ui__MAX_DISPLAY_FILE_SIZE",
           "label": "[ui] MAX_DISPLAY_FILE_SIZE",
-          "description": "Max size of files to be displayed (default is 8MiB) Example: 8388608. Leave blank for no override."
+          "description": "Max size of files to be displayed (default is 8MiB) Example: 8388608. Leave blank for no override.",
+          "default": "8388608"
         },
         {
           "name": "OPT__ui__AMBIGUOUS_UNICODE_DETECTION",
           "label": "[ui] AMBIGUOUS_UNICODE_DETECTION",
-          "description": "Detect ambiguous unicode characters in file contents and show warnings on the UI Example: true. Leave blank for no override."
+          "description": "Detect ambiguous unicode characters in file contents and show warnings on the UI Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__ui__SHOW_USER_EMAIL",
           "label": "[ui] SHOW_USER_EMAIL",
-          "description": "Whether the email of the user should be shown in the Explore Users page Example: true. Leave blank for no override."
+          "description": "Whether the email of the user should be shown in the Explore Users page Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__ui__DEFAULT_THEME",
           "label": "[ui] DEFAULT_THEME",
-          "description": "Set the default theme for the Gitea install Example: gitea-auto. Leave blank for no override."
+          "description": "Set the default theme for the Gitea install Example: gitea-auto. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ui__THEMES",
           "label": "[ui] THEMES",
-          "description": "All available themes. Allow users select personalized themes regardless of the value of `DEFAULT_THEME`. Leave it empty to allow users to select any theme from \"{CustomPath}/public/assets/css/theme-*.css\" Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "All available themes. Allow users select personalized themes regardless of the value of `DEFAULT_THEME`. Leave it empty to allow users to select any theme from \"{CustomPath}/public/assets/css/theme-*.css\" Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ui__FILE_ICON_THEME",
           "label": "[ui] FILE_ICON_THEME",
-          "description": "The icon theme for files (basic/material) Example: material. Leave blank for no override."
+          "description": "The icon theme for files (basic/material) Example: material. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ui__FOLDER_ICON_THEME",
           "label": "[ui] FOLDER_ICON_THEME",
-          "description": "The icon theme for folders (basic/material) Example: basic. Leave blank for no override."
+          "description": "The icon theme for folders (basic/material) Example: basic. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ui__REACTIONS",
           "label": "[ui] REACTIONS",
-          "description": "All available reactions users can choose on issues/prs and comments. Values can be emoji alias (:smile:) or a unicode emoji. For custom reactions, add a tightly cropped square image to public/assets/img/emoji/reaction_name.png Example: +1, -1, laugh, hooray, confused, heart, rocket, eyes. Leave blank for no override."
+          "description": "All available reactions users can choose on issues/prs and comments. Values can be emoji alias (:smile:) or a unicode emoji. For custom reactions, add a tightly cropped square image to public/assets/img/emoji/reaction_name.png Example: +1, -1, laugh, hooray, confused, heart, rocket, eyes. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ui__REACTION_MAX_USER_NUM",
           "label": "[ui] REACTION_MAX_USER_NUM",
-          "description": "Change the number of users that are displayed in reactions tooltip (triggered by mouse hover). Example: 10. Leave blank for no override."
+          "description": "Change the number of users that are displayed in reactions tooltip (triggered by mouse hover). Example: 10. Leave blank for no override.",
+          "default": "10"
         },
         {
           "name": "OPT__ui__CUSTOM_EMOJIS",
           "label": "[ui] CUSTOM_EMOJIS",
-          "description": "Additional Emojis not defined in the utf8 standard By default we support gitea (:gitea:), to add more copy them to public/assets/img/emoji/emoji_name.png and add it to this config. Dont mistake it for Reactions. Example: gitea, codeberg, gitlab, git, github, gogs. Leave blank for no override."
+          "description": "Additional Emojis not defined in the utf8 standard By default we support gitea (:gitea:), to add more copy them to public/assets/img/emoji/emoji_name.png and add it to this config. Dont mistake it for Reactions. Example: gitea, codeberg, gitlab, git, github, gogs. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ui__ENABLED_EMOJIS",
           "label": "[ui] ENABLED_EMOJIS",
-          "description": "Comma separated list of enabled emojis, for example: smile, thumbsup, thumbsdown Leave it empty to enable all emojis. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Comma separated list of enabled emojis, for example: smile, thumbsup, thumbsdown Leave it empty to enable all emojis. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ui__DEFAULT_SHOW_FULL_NAME",
           "label": "[ui] DEFAULT_SHOW_FULL_NAME",
-          "description": "Whether the full name of the users should be shown where possible. If the full name isn't set, the username will be used. Example: false. Leave blank for no override."
+          "description": "Whether the full name of the users should be shown where possible. If the full name isn't set, the username will be used. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__ui__SEARCH_REPO_DESCRIPTION",
           "label": "[ui] SEARCH_REPO_DESCRIPTION",
-          "description": "Whether to search within description at repository search on explore page. Example: true. Leave blank for no override."
+          "description": "Whether to search within description at repository search on explore page. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__ui__ONLY_SHOW_RELEVANT_REPOS",
           "label": "[ui] ONLY_SHOW_RELEVANT_REPOS",
-          "description": "Whether to only show relevant repos on the explore page when no keyword is specified and default sorting is used. A repo is considered irrelevant if it's a fork or if it has no metadata (no description, no icon, no topic). Example: false. Leave blank for no override."
+          "description": "Whether to only show relevant repos on the explore page when no keyword is specified and default sorting is used. A repo is considered irrelevant if it's a fork or if it has no metadata (no description, no icon, no topic). Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__ui__EXPLORE_PAGING_DEFAULT_SORT",
           "label": "[ui] EXPLORE_PAGING_DEFAULT_SORT",
-          "description": "Change the sort type of the explore pages. Default is \"recentupdate\", but you also have \"alphabetically\", \"reverselastlogin\", \"newest\", \"oldest\". Example: recentupdate. Leave blank for no override."
+          "description": "Change the sort type of the explore pages. Default is \"recentupdate\", but you also have \"alphabetically\", \"reverselastlogin\", \"newest\", \"oldest\". Example: recentupdate. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ui__PREFERRED_TIMESTAMP_TENSE",
           "label": "[ui] PREFERRED_TIMESTAMP_TENSE",
-          "description": "The tense all timestamps should be rendered in. Possible values are `absolute` time (i.e. 1970-01-01, 11:59) and `mixed`. `mixed` means most timestamps are rendered in relative time (i.e. 2 days ago). Example: mixed. Leave blank for no override."
+          "description": "The tense all timestamps should be rendered in. Possible values are `absolute` time (i.e. 1970-01-01, 11:59) and `mixed`. `mixed` means most timestamps are rendered in relative time (i.e. 2 days ago). Example: mixed. Leave blank for no override.",
+          "default": "mixed"
         },
         {
           "name": "OPT__ui_0X2E_admin__USER_PAGING_NUM",
           "label": "[ui.admin] USER_PAGING_NUM",
-          "description": "Number of users that are displayed on one page Example: 50. Leave blank for no override."
+          "description": "Number of users that are displayed on one page Example: 50. Leave blank for no override.",
+          "default": "50"
         },
         {
           "name": "OPT__ui_0X2E_admin__REPO_PAGING_NUM",
           "label": "[ui.admin] REPO_PAGING_NUM",
-          "description": "Number of repos that are displayed on one page Example: 50. Leave blank for no override."
+          "description": "Number of repos that are displayed on one page Example: 50. Leave blank for no override.",
+          "default": "50"
         },
         {
           "name": "OPT__ui_0X2E_admin__NOTICE_PAGING_NUM",
           "label": "[ui.admin] NOTICE_PAGING_NUM",
-          "description": "Number of notices that are displayed on one page Example: 25. Leave blank for no override."
+          "description": "Number of notices that are displayed on one page Example: 25. Leave blank for no override.",
+          "default": "25"
         },
         {
           "name": "OPT__ui_0X2E_admin__ORG_PAGING_NUM",
           "label": "[ui.admin] ORG_PAGING_NUM",
-          "description": "Number of organizations that are displayed on one page Example: 50. Leave blank for no override."
+          "description": "Number of organizations that are displayed on one page Example: 50. Leave blank for no override.",
+          "default": "50"
         },
         {
           "name": "OPT__ui_0X2E_user__REPO_PAGING_NUM",
           "label": "[ui.user] REPO_PAGING_NUM",
-          "description": "Number of repos that are displayed on one page Example: 15. Leave blank for no override."
+          "description": "Number of repos that are displayed on one page Example: 15. Leave blank for no override.",
+          "default": "15"
         },
         {
           "name": "OPT__ui_0X2E_user__ORG_PAGING_NUM",
           "label": "[ui.user] ORG_PAGING_NUM",
-          "description": "Number of orgs that are displayed on profile page Example: 15. Leave blank for no override."
+          "description": "Number of orgs that are displayed on profile page Example: 15. Leave blank for no override.",
+          "default": "15"
         },
         {
           "name": "OPT__ui_0X2E_meta__AUTHOR",
           "label": "[ui.meta] AUTHOR",
-          "description": "Set AUTHOR in the ui.meta configuration. Example: Gitea - Git with a cup of tea. Leave blank for no override."
+          "description": "Set AUTHOR in the ui.meta configuration. Example: Gitea - Git with a cup of tea. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ui_0X2E_meta__DESCRIPTION",
           "label": "[ui.meta] DESCRIPTION",
-          "description": "Set DESCRIPTION in the ui.meta configuration. Example: Gitea (Git with a cup of tea) is a painless self-hosted Git service written in Go. Leave blank for no override."
+          "description": "Set DESCRIPTION in the ui.meta configuration. Example: Gitea (Git with a cup of tea) is a painless self-hosted Git service written in Go. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ui_0X2E_meta__KEYWORDS",
           "label": "[ui.meta] KEYWORDS",
-          "description": "Set KEYWORDS in the ui.meta configuration. Example: go,git,self-hosted,gitea. Leave blank for no override."
+          "description": "Set KEYWORDS in the ui.meta configuration. Example: go,git,self-hosted,gitea. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ui_0X2E_notification__MIN_TIMEOUT",
           "label": "[ui.notification] MIN_TIMEOUT",
-          "description": "Control how often the notification endpoint is polled to update the notification The timeout will increase to MAX_TIMEOUT in TIMEOUT_STEPs if the notification count is unchanged Set MIN_TIMEOUT to -1 to turn off Example: 10s. Leave blank for no override."
+          "description": "Control how often the notification endpoint is polled to update the notification The timeout will increase to MAX_TIMEOUT in TIMEOUT_STEPs if the notification count is unchanged Set MIN_TIMEOUT to -1 to turn off Example: 10s. Leave blank for no override.",
+          "default": "10s"
         },
         {
           "name": "OPT__ui_0X2E_notification__MAX_TIMEOUT",
           "label": "[ui.notification] MAX_TIMEOUT",
-          "description": "Set MAX_TIMEOUT in the ui.notification configuration. Example: 60s. Leave blank for no override."
+          "description": "Set MAX_TIMEOUT in the ui.notification configuration. Example: 60s. Leave blank for no override.",
+          "default": "60s"
         },
         {
           "name": "OPT__ui_0X2E_notification__TIMEOUT_STEP",
           "label": "[ui.notification] TIMEOUT_STEP",
-          "description": "Set TIMEOUT_STEP in the ui.notification configuration. Example: 10s. Leave blank for no override."
+          "description": "Set TIMEOUT_STEP in the ui.notification configuration. Example: 10s. Leave blank for no override.",
+          "default": "10s"
         },
         {
           "name": "OPT__ui_0X2E_svg__ENABLE_RENDER",
           "label": "[ui.svg] ENABLE_RENDER",
-          "description": "Whether to render SVG files as images.  If SVG rendering is disabled, SVG files are displayed as text and cannot be embedded in markdown files as images. Example: true. Leave blank for no override."
+          "description": "Whether to render SVG files as images.  If SVG rendering is disabled, SVG files are displayed as text and cannot be embedded in markdown files as images. Example: true. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__ui_0X2E_csv__MAX_FILE_SIZE",
           "label": "[ui.csv] MAX_FILE_SIZE",
-          "description": "Maximum allowed file size in bytes to render CSV files as table. (Set to 0 for no limit). Example: 524288. Leave blank for no override."
+          "description": "Maximum allowed file size in bytes to render CSV files as table. (Set to 0 for no limit). Example: 524288. Leave blank for no override.",
+          "default": "524288"
         },
         {
           "name": "OPT__ui_0X2E_csv__MAX_ROWS",
           "label": "[ui.csv] MAX_ROWS",
-          "description": "Maximum allowed rows to render CSV files. (Set to 0 for no limit) Example: 2500. Leave blank for no override."
+          "description": "Maximum allowed rows to render CSV files. (Set to 0 for no limit) Example: 2500. Leave blank for no override.",
+          "default": "2500"
         },
         {
           "name": "OPT__markdown__RENDER_OPTIONS_COMMENT",
