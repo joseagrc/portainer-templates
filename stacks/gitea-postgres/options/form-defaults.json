@@ -3,6 +3,11 @@
     "DEFAULT_EMAIL_NOTIFICATIONS": "enabled",
     "DISABLE_REGULAR_ORG_CREATION": "false"
   },
+  "attachment": {
+    "ENABLED": "true",
+    "MAX_FILES": "5",
+    "MAX_SIZE": "100"
+  },
   "audit": {
     "RECORD_OUTPUT": "disabled",
     "RETENTION_DAYS": "30"
@@ -25,6 +30,21 @@
     "HEADERS": "Content-Type,User-Agent",
     "MAX_AGE": "10m",
     "METHODS": "GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS"
+  },
+  "cron.archive_cleanup": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "OLDER_THAN": "24h",
+    "RUN_AT_START": "true",
+    "SCHEDULE": "@midnight"
+  },
+  "cron.update_mirrors": {
+    "ENABLED": "true",
+    "NOTICE_ON_SUCCESS": "false",
+    "PULL_LIMIT": "50",
+    "PUSH_LIMIT": "50",
+    "RUN_AT_START": "false",
+    "SCHEDULE": "@every 10m"
   },
   "database": {
     "AUTO_MIGRATION": "true",

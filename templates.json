@@ -3894,187 +3894,224 @@
         {
           "name": "OPT__attachment__ENABLED",
           "label": "[attachment] ENABLED",
-          "description": "Whether issue, pull-request and release attachments are enabled. Defaults to `true` ALLOWED_TYPES/MAX_SIZE/MAX_FILES in this section only affect issue and pull-request attachments, not release attachments. Release attachment has its own config options in [repository.release] section. Example: true. Leave blank for no override."
+          "description": "Whether issue, pull-request and release attachments are enabled. Defaults to `true` ALLOWED_TYPES/MAX_SIZE/MAX_FILES in this section only affect issue and pull-request attachments, not release attachments. Release attachment has its own config options in [repository.release] section. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__attachment__ALLOWED_TYPES",
           "label": "[attachment] ALLOWED_TYPES",
-          "description": "Comma-separated list of allowed issue/pull-request attachment file extensions (`.zip`), mime types (`text/plain`) or wildcard type (`image/*`, `audio/*`, `video/*`). Empty value or `*/*` allows all types. Example: .avif,.cpuprofile,.csv,.dmp,.docx,.fodg,.fodp,.fods,.fodt,.gif,.gz,.jpeg,.jpg,.json,.jsonc,.log,.md,.mov,.mp4,.odf,.odg,.odp,.ods,.odt,.patch,.pdf,.png,.pptx,.svg,.tgz,.txt,.webm,.webp,.xls,.xlsx,.zip. Leave blank for no override."
+          "description": "Comma-separated list of allowed issue/pull-request attachment file extensions (`.zip`), mime types (`text/plain`) or wildcard type (`image/*`, `audio/*`, `video/*`). Empty value or `*/*` allows all types. Example: .avif,.cpuprofile,.csv,.dmp,.docx,.fodg,.fodp,.fods,.fodt,.gif,.gz,.jpeg,.jpg,.json,.jsonc,.log,.md,.mov,.mp4,.odf,.odg,.odp,.ods,.odt,.patch,.pdf,.png,.pptx,.svg,.tgz,.txt,.webm,.webp,.xls,.xlsx,.zip. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__MAX_SIZE",
           "label": "[attachment] MAX_SIZE",
-          "description": "Max size of each issue/pull-request attachment file. Defaults to 100MB Example: 100. Leave blank for no override."
+          "description": "Max size of each issue/pull-request attachment file. Defaults to 100MB Example: 100. Leave blank for no override.",
+          "default": "100"
         },
         {
           "name": "OPT__attachment__MAX_FILES",
           "label": "[attachment] MAX_FILES",
-          "description": "Max number of issue/pull-request attachment files per upload. Defaults to 5 Example: 5. Leave blank for no override."
+          "description": "Max number of issue/pull-request attachment files per upload. Defaults to 5 Example: 5. Leave blank for no override.",
+          "default": "5"
         },
         {
           "name": "OPT__attachment__STORAGE_TYPE",
           "label": "[attachment] STORAGE_TYPE",
-          "description": "Storage type for attachments, `local` for local disk or `minio` for s3 compatible object storage service, default is `local`. Example: local. Leave blank for no override."
+          "description": "Storage type for attachments, `local` for local disk or `minio` for s3 compatible object storage service, default is `local`. Example: local. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__SERVE_DIRECT",
           "label": "[attachment] SERVE_DIRECT",
-          "description": "Allows the storage driver to redirect to authenticated URLs to serve files directly Currently, only `minio` and `azureblob` is supported. Example: false. Leave blank for no override."
+          "description": "Allows the storage driver to redirect to authenticated URLs to serve files directly Currently, only `minio` and `azureblob` is supported. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__PATH",
           "label": "[attachment] PATH",
-          "description": "Path for attachments. Defaults to `attachments`. Only available when STORAGE_TYPE is `local` Relative paths will be resolved to `${AppDataPath}/${attachment.PATH}` Example: attachments. Leave blank for no override."
+          "description": "Path for attachments. Defaults to `attachments`. Only available when STORAGE_TYPE is `local` Relative paths will be resolved to `${AppDataPath}/${attachment.PATH}` Example: attachments. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__MINIO_ENDPOINT",
           "label": "[attachment] MINIO_ENDPOINT",
-          "description": "Minio endpoint to connect only available when STORAGE_TYPE is `minio` Example: localhost:9000. Leave blank for no override."
+          "description": "Minio endpoint to connect only available when STORAGE_TYPE is `minio` Example: localhost:9000. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__MINIO_ACCESS_KEY_ID",
           "label": "[attachment] MINIO_ACCESS_KEY_ID",
-          "description": "Minio accessKeyID to connect only available when STORAGE_TYPE is `minio`. If not provided and STORAGE_TYPE is `minio`, will search for credentials in known environment variables (MINIO_ACCESS_KEY_ID, AWS_ACCESS_KEY_ID), credentials files (~/.mc/config.json, ~/.aws/credentials), and EC2 instance metadata. Example: <your private value>. Leave blank for no override."
+          "description": "Minio accessKeyID to connect only available when STORAGE_TYPE is `minio`. If not provided and STORAGE_TYPE is `minio`, will search for credentials in known environment variables (MINIO_ACCESS_KEY_ID, AWS_ACCESS_KEY_ID), credentials files (~/.mc/config.json, ~/.aws/credentials), and EC2 instance metadata. Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__MINIO_SECRET_ACCESS_KEY",
           "label": "[attachment] MINIO_SECRET_ACCESS_KEY",
-          "description": "Minio secretAccessKey to connect only available when STORAGE_TYPE is `minio` Example: <your private value>. Leave blank for no override."
+          "description": "Minio secretAccessKey to connect only available when STORAGE_TYPE is `minio` Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__MINIO_IAM_ENDPOINT",
           "label": "[attachment] MINIO_IAM_ENDPOINT",
-          "description": "Preferred IAM Endpoint to override Minio's default IAM Endpoint resolution only available when STORAGE_TYPE is `minio`. If not provided and STORAGE_TYPE is `minio`, will search for and derive endpoint from known environment variables (AWS_CONTAINER_AUTHORIZATION_TOKEN, AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE, AWS_CONTAINER_CREDENTIALS_RELATIVE_URI, AWS_CONTAINER_CREDENTIALS_FULL_URI, AWS_WEB_IDENTITY_TOKEN_FILE, AWS_ROLE_ARN, AWS_ROLE_SESSION_NAME, AWS_REGION), or the DefaultIAMRoleEndpoint if not provided otherwise. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Preferred IAM Endpoint to override Minio's default IAM Endpoint resolution only available when STORAGE_TYPE is `minio`. If not provided and STORAGE_TYPE is `minio`, will search for and derive endpoint from known environment variables (AWS_CONTAINER_AUTHORIZATION_TOKEN, AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE, AWS_CONTAINER_CREDENTIALS_RELATIVE_URI, AWS_CONTAINER_CREDENTIALS_FULL_URI, AWS_WEB_IDENTITY_TOKEN_FILE, AWS_ROLE_ARN, AWS_ROLE_SESSION_NAME, AWS_REGION), or the DefaultIAMRoleEndpoint if not provided otherwise. Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__MINIO_BUCKET",
           "label": "[attachment] MINIO_BUCKET",
-          "description": "Minio bucket to store the attachments only available when STORAGE_TYPE is `minio` Example: gitea. Leave blank for no override."
+          "description": "Minio bucket to store the attachments only available when STORAGE_TYPE is `minio` Example: gitea. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__MINIO_LOCATION",
           "label": "[attachment] MINIO_LOCATION",
-          "description": "Minio location to create bucket only available when STORAGE_TYPE is `minio` Example: us-east-1. Leave blank for no override."
+          "description": "Minio location to create bucket only available when STORAGE_TYPE is `minio` Example: us-east-1. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__MINIO_BASE_PATH",
           "label": "[attachment] MINIO_BASE_PATH",
-          "description": "Minio base path on the bucket only available when STORAGE_TYPE is `minio` Example: attachments/. Leave blank for no override."
+          "description": "Minio base path on the bucket only available when STORAGE_TYPE is `minio` Example: attachments/. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__MINIO_USE_SSL",
           "label": "[attachment] MINIO_USE_SSL",
-          "description": "Minio enabled ssl only available when STORAGE_TYPE is `minio` Example: false. Leave blank for no override."
+          "description": "Minio enabled ssl only available when STORAGE_TYPE is `minio` Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__MINIO_INSECURE_SKIP_VERIFY",
           "label": "[attachment] MINIO_INSECURE_SKIP_VERIFY",
-          "description": "Minio skip SSL verification available when STORAGE_TYPE is `minio` Example: false. Leave blank for no override."
+          "description": "Minio skip SSL verification available when STORAGE_TYPE is `minio` Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__MINIO_CHECKSUM_ALGORITHM",
           "label": "[attachment] MINIO_CHECKSUM_ALGORITHM",
-          "description": "Minio checksum algorithm: default (for MinIO or AWS S3) or md5 (for Cloudflare or Backblaze) Example: default. Leave blank for no override."
+          "description": "Minio checksum algorithm: default (for MinIO or AWS S3) or md5 (for Cloudflare or Backblaze) Example: default. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__MINIO_BUCKET_LOOKUP_TYPE",
           "label": "[attachment] MINIO_BUCKET_LOOKUP_TYPE",
-          "description": "Minio bucket lookup method defaults to auto mode; set it to `dns` for virtual host style or `path` for path style, only available when STORAGE_TYPE is `minio` Example: auto. Leave blank for no override."
+          "description": "Minio bucket lookup method defaults to auto mode; set it to `dns` for virtual host style or `path` for path style, only available when STORAGE_TYPE is `minio` Example: auto. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__AZURE_BLOB_ENDPOINT",
           "label": "[attachment] AZURE_BLOB_ENDPOINT",
-          "description": "Azure Blob endpoint to connect only available when STORAGE_TYPE is `azureblob`, e.g. https://accountname.blob.core.windows.net or http://127.0.0.1:10000/devstoreaccount1 Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Azure Blob endpoint to connect only available when STORAGE_TYPE is `azureblob`, e.g. https://accountname.blob.core.windows.net or http://127.0.0.1:10000/devstoreaccount1 Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__AZURE_BLOB_ACCOUNT_NAME",
           "label": "[attachment] AZURE_BLOB_ACCOUNT_NAME",
-          "description": "Azure Blob account name to connect only available when STORAGE_TYPE is `azureblob` Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override."
+          "description": "Azure Blob account name to connect only available when STORAGE_TYPE is `azureblob` Example: (empty — use Gitea's automatic or unset behavior). Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__AZURE_BLOB_ACCOUNT_KEY",
           "label": "[attachment] AZURE_BLOB_ACCOUNT_KEY",
-          "description": "Azure Blob account key to connect only available when STORAGE_TYPE is `azureblob` Example: <your private value>. Leave blank for no override."
+          "description": "Azure Blob account key to connect only available when STORAGE_TYPE is `azureblob` Example: <your private value>. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__AZURE_BLOB_CONTAINER",
           "label": "[attachment] AZURE_BLOB_CONTAINER",
-          "description": "Azure Blob container to store the attachments only available when STORAGE_TYPE is `azureblob` Example: gitea. Leave blank for no override."
+          "description": "Azure Blob container to store the attachments only available when STORAGE_TYPE is `azureblob` Example: gitea. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__attachment__AZURE_BLOB_BASE_PATH",
           "label": "[attachment] AZURE_BLOB_BASE_PATH",
-          "description": "override the azure blob base path if storage type is azureblob Example: attachments/. Leave blank for no override."
+          "description": "override the azure blob base path if storage type is azureblob Example: attachments/. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__time__DEFAULT_UI_LOCATION",
           "label": "[time] DEFAULT_UI_LOCATION",
-          "description": "Location the UI time display i.e. Asia/Shanghai Empty means server's location setting Example: UTC. Leave blank for no override."
+          "description": "Location the UI time display i.e. Asia/Shanghai Empty means server's location setting Example: UTC. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron__ENABLED",
           "label": "[cron] ENABLED",
-          "description": "Setting this to true will enable all cron tasks periodically with default settings. Example: false. Leave blank for no override."
+          "description": "Setting this to true will enable all cron tasks periodically with default settings. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron__RUN_AT_START",
           "label": "[cron] RUN_AT_START",
-          "description": "Setting this to true will run all enabled cron tasks when Gitea starts. Example: false. Leave blank for no override."
+          "description": "Setting this to true will run all enabled cron tasks when Gitea starts. Example: false. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__cron_0X2E_archive_cleanup__ENABLED",
           "label": "[cron.archive_cleanup] ENABLED",
-          "description": "Whether to enable the job Example: true. Leave blank for no override."
+          "description": "Whether to enable the job Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_archive_cleanup__RUN_AT_START",
           "label": "[cron.archive_cleanup] RUN_AT_START",
-          "description": "Whether to always run at least once at start up time (if ENABLED) Example: true. Leave blank for no override."
+          "description": "Whether to always run at least once at start up time (if ENABLED) Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_archive_cleanup__NOTICE_ON_SUCCESS",
           "label": "[cron.archive_cleanup] NOTICE_ON_SUCCESS",
-          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override."
+          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_archive_cleanup__SCHEDULE",
           "label": "[cron.archive_cleanup] SCHEDULE",
-          "description": "Time interval for job to run Example: @midnight. Leave blank for no override."
+          "description": "Time interval for job to run Example: @midnight. Leave blank for no override.",
+          "default": "@midnight"
         },
         {
           "name": "OPT__cron_0X2E_archive_cleanup__OLDER_THAN",
           "label": "[cron.archive_cleanup] OLDER_THAN",
-          "description": "Archives created more than OLDER_THAN ago are subject to deletion Example: 24h. Leave blank for no override."
+          "description": "Archives created more than OLDER_THAN ago are subject to deletion Example: 24h. Leave blank for no override.",
+          "default": "24h"
         },
         {
           "name": "OPT__cron_0X2E_update_mirrors__SCHEDULE",
           "label": "[cron.update_mirrors] SCHEDULE",
-          "description": "Set SCHEDULE in the cron.update_mirrors configuration. Example: @every 10m. Leave blank for no override."
+          "description": "Set SCHEDULE in the cron.update_mirrors configuration. Example: @every 10m. Leave blank for no override.",
+          "default": "@every 10m"
         },
         {
           "name": "OPT__cron_0X2E_update_mirrors__ENABLED",
           "label": "[cron.update_mirrors] ENABLED",
-          "description": "Enable running Update mirrors task periodically. Example: true. Leave blank for no override."
+          "description": "Enable running Update mirrors task periodically. Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__cron_0X2E_update_mirrors__RUN_AT_START",
           "label": "[cron.update_mirrors] RUN_AT_START",
-          "description": "Run Update mirrors task when Gitea starts. Example: false. Leave blank for no override."
+          "description": "Run Update mirrors task when Gitea starts. Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_update_mirrors__NOTICE_ON_SUCCESS",
           "label": "[cron.update_mirrors] NOTICE_ON_SUCCESS",
-          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override."
+          "description": "Whether to emit notice on successful execution too Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__cron_0X2E_update_mirrors__PULL_LIMIT",
           "label": "[cron.update_mirrors] PULL_LIMIT",
-          "description": "Limit the number of mirrors added to the queue to this number (negative values mean no limit, 0 will result in no result in no mirrors being queued effectively disabling pull mirror updating.) Example: 50. Leave blank for no override."
+          "description": "Limit the number of mirrors added to the queue to this number (negative values mean no limit, 0 will result in no result in no mirrors being queued effectively disabling pull mirror updating.) Example: 50. Leave blank for no override.",
+          "default": "50"
         },
         {
           "name": "OPT__cron_0X2E_update_mirrors__PUSH_LIMIT",
           "label": "[cron.update_mirrors] PUSH_LIMIT",
-          "description": "Limit the number of mirrors added to the queue to this number (negative values mean no limit, 0 will result in no mirrors being queued effectively disabling push mirror updating) Example: 50. Leave blank for no override."
+          "description": "Limit the number of mirrors added to the queue to this number (negative values mean no limit, 0 will result in no mirrors being queued effectively disabling push mirror updating) Example: 50. Leave blank for no override.",
+          "default": "50"
         },
         {
           "name": "OPT__cron_0X2E_repo_health_check__SCHEDULE",
