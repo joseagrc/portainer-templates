@@ -64,6 +64,17 @@
     "MODE": "console",
     "STACKTRACE_LEVEL": "None"
   },
+  "mailer": {
+    "EMBED_ATTACHMENT_IMAGES": "false",
+    "ENABLED": "false",
+    "ENABLE_HELO": "true",
+    "FORCE_TRUST_SERVER_CERT": "false",
+    "SENDMAIL_CONVERT_CRLF": "true",
+    "SENDMAIL_PATH": "sendmail",
+    "SENDMAIL_TIMEOUT": "5m",
+    "SEND_AS_PLAIN_TEXT": "false",
+    "USE_CLIENT_CERT": "false"
+  },
   "oauth2": {
     "ACCESS_TOKEN_EXPIRATION_TIME": "3600",
     "ENABLED": "true",
@@ -71,6 +82,10 @@
     "JWT_SIGNING_ALGORITHM": "RS256",
     "JWT_SIGNING_PRIVATE_KEY_FILE": "jwt/private.pem",
     "REFRESH_TOKEN_EXPIRATION_TIME": "730"
+  },
+  "oauth2_client": {
+    "ENABLE_AUTO_REGISTRATION": "false",
+    "UPDATE_AVATAR": "false"
   },
   "openid": {
     "ENABLE_OPENID_SIGNIN": "false"
@@ -239,5 +254,11 @@
   "ui.user": {
     "ORG_PAGING_NUM": "15",
     "REPO_PAGING_NUM": "15"
+  },
+  "webhook": {
+    "DELIVER_TIMEOUT": "5",
+    "PAGING_NUM": "10",
+    "QUEUE_LENGTH": "1000",
+    "SKIP_TLS_VERIFY": "false"
   }
 }
