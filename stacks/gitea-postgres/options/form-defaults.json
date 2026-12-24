@@ -1,4 +1,15 @@
 {
+  "database": {
+    "AUTO_MIGRATION": "true",
+    "CONN_MAX_LIFETIME": "0s",
+    "DB_RETRIES": "10",
+    "DB_RETRY_BACKOFF": "3s",
+    "ITERATE_BUFFER_SIZE": "50",
+    "LOG_SQL": "false",
+    "MAX_IDLE_CONNS": "2",
+    "MAX_OPEN_CONNS": "0",
+    "SSL_MODE": "disable"
+  },
   "general": {
     "APP_NAME": "Gitea: Git with a cup of tea",
     "RUN_MODE": "prod"

@@ -1392,77 +1392,92 @@
         {
           "name": "OPT__database__SSL_MODE",
           "label": "[database] SSL_MODE",
-          "description": "PostgreSQL connection security: disable, require, or verify-full. For verified TLS, configure the server certificate and trusted CA. Example: disable. Leave blank for no override."
+          "description": "PostgreSQL connection security: disable, require, or verify-full. For verified TLS, configure the server certificate and trusted CA. Example: disable. Leave blank for no override.",
+          "default": "disable"
         },
         {
           "name": "OPT__database__CHARSET_COLLATION",
           "label": "[database] CHARSET_COLLATION",
-          "description": "Set CHARSET_COLLATION in the database configuration. Example: ; Empty as default, Gitea will try to find a case-sensitive collation. Don't change it unless you clearly know what you need.. Leave blank for no override."
+          "description": "Set CHARSET_COLLATION in the database configuration. Example: ; Empty as default, Gitea will try to find a case-sensitive collation. Don't change it unless you clearly know what you need.. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__database__SCHEMA",
           "label": "[database] SCHEMA",
-          "description": "Set SCHEMA in the database configuration. Example: public. Leave blank for no override."
+          "description": "Set SCHEMA in the database configuration. Example: public. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__database__PATH",
           "label": "[database] PATH",
-          "description": "Set PATH in the database configuration. Example: ; defaults to data/gitea.db. Leave blank for no override."
+          "description": "Set PATH in the database configuration. Example: ; defaults to data/gitea.db. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__database__SQLITE_TIMEOUT",
           "label": "[database] SQLITE_TIMEOUT",
-          "description": "Set SQLITE_TIMEOUT in the database configuration. Example: ; Query timeout in milliseconds, defaults to: 20000. Leave blank for no override."
+          "description": "Set SQLITE_TIMEOUT in the database configuration. Example: ; Query timeout in milliseconds, defaults to: 20000. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__database__SQLITE_JOURNAL_MODE",
           "label": "[database] SQLITE_JOURNAL_MODE",
-          "description": "Set SQLITE_JOURNAL_MODE in the database configuration. Example: ; defaults to sqlite database default (often DELETE), can be used to enable WAL mode. https://www.sqlite.org/pragma.html#pragma_journal_mode. Leave blank for no override."
+          "description": "Set SQLITE_JOURNAL_MODE in the database configuration. Example: ; defaults to sqlite database default (often DELETE), can be used to enable WAL mode. https://www.sqlite.org/pragma.html#pragma_journal_mode. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__database__ITERATE_BUFFER_SIZE",
           "label": "[database] ITERATE_BUFFER_SIZE",
-          "description": "For iterate buffer, default is 50 Example: 50. Leave blank for no override."
+          "description": "For iterate buffer, default is 50 Example: 50. Leave blank for no override.",
+          "default": "50"
         },
         {
           "name": "OPT__database__LOG_SQL",
           "label": "[database] LOG_SQL",
-          "description": "Show the database generated SQL Example: false. Leave blank for no override."
+          "description": "Show the database generated SQL Example: false. Leave blank for no override.",
+          "default": "false"
         },
         {
           "name": "OPT__database__DB_RETRIES",
           "label": "[database] DB_RETRIES",
-          "description": "Maximum number of DB Connect retries Example: 10. Leave blank for no override."
+          "description": "Maximum number of DB Connect retries Example: 10. Leave blank for no override.",
+          "default": "10"
         },
         {
           "name": "OPT__database__DB_RETRY_BACKOFF",
           "label": "[database] DB_RETRY_BACKOFF",
-          "description": "Backoff time per DB retry (time.Duration) Example: 3s. Leave blank for no override."
+          "description": "Backoff time per DB retry (time.Duration) Example: 3s. Leave blank for no override.",
+          "default": "3s"
         },
         {
           "name": "OPT__database__MAX_IDLE_CONNS",
           "label": "[database] MAX_IDLE_CONNS",
-          "description": "Max idle database connections on connection pool, default is 2 Example: 2. Leave blank for no override."
+          "description": "Max idle database connections on connection pool, default is 2 Example: 2. Leave blank for no override.",
+          "default": "2"
         },
         {
           "name": "OPT__database__CONN_MAX_LIFETIME",
           "label": "[database] CONN_MAX_LIFETIME",
-          "description": "Database connection max life time, default is 0 or 3s mysql (See #6804 & #7071 for reasoning) Example: 3s. Leave blank for no override."
+          "description": "Database connection max life time, default is 0 or 3s mysql (See #6804 & #7071 for reasoning) Example: 3s. Leave blank for no override.",
+          "default": "0s"
         },
         {
           "name": "OPT__database__MAX_OPEN_CONNS",
           "label": "[database] MAX_OPEN_CONNS",
-          "description": "Database maximum number of open connections, default is 0 meaning no maximum Example: 0. Leave blank for no override."
+          "description": "Database maximum number of open connections, default is 0 meaning no maximum Example: 0. Leave blank for no override.",
+          "default": "0"
         },
         {
           "name": "OPT__database__AUTO_MIGRATION",
           "label": "[database] AUTO_MIGRATION",
-          "description": "Whether execute database models migrations automatically Example: true. Leave blank for no override."
+          "description": "Whether execute database models migrations automatically Example: true. Leave blank for no override.",
+          "default": "true"
         },
         {
           "name": "OPT__database__SLOW_QUERY_THRESHOLD",
           "label": "[database] SLOW_QUERY_THRESHOLD",
-          "description": "Set SLOW_QUERY_THRESHOLD in the database configuration. Example: 5s. Leave blank for no override."
+          "description": "Set SLOW_QUERY_THRESHOLD in the database configuration. Example: 5s. Leave blank for no override.",
+          "default": ""
         },
         {
           "name": "OPT__security__SECRET_KEY",
