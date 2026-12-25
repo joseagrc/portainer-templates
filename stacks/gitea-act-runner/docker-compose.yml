@@ -2,7 +2,33 @@ services:
   runner:
     image: "${GITEA_ACT_RUNNER_IMAGE:-docker.io/gitea/runner}:${GITEA_ACT_RUNNER_TAG:-6.2.1}"
     restart: unless-stopped
+    # Prepare an ephemeral config; upstream run.sh still owns registration and daemon startup.
+    entrypoint: ["/sbin/tini", "--", "/bin/sh", "-ec"]
+    command:
+      - |
+        # Strip the leading zero prefix as text, not shell (octal) arithmetic.
+        capacity=$${GITEA_RUNNER_CAPACITY#"$${GITEA_RUNNER_CAPACITY%%[!0]*}"}
+        case "$$capacity" in
+          ''|*[!0-9]*) echo "Parallel jobs must be a positive whole number (example: 2)." >&2; exit 1 ;;
+        esac
+        runtime_config=/run/gitea-runner/config.yaml
+        (umask 077; : > "$$runtime_config")
+        if [ -n "$$CONFIG_FILE" ]; then
+          test -f "$$CONFIG_FILE" || { echo "Runner config file is missing." >&2; exit 1; }
+          cat -- "$$CONFIG_FILE" > "$$runtime_config"
+        else
+          printf '{}\n' > "$$runtime_config"
+        fi
+        if ! gitea-runner --config "$$runtime_config" config set runner.capacity "$$capacity" >/dev/null 2>&1; then
+          echo "Cannot apply Parallel jobs to the runner configuration." >&2
+          exit 1
+        fi
+        export CONFIG_FILE="$$runtime_config"
+        exec run.sh
+    tmpfs:
+      - /run/gitea-runner:mode=0700
     environment:
+      GITEA_RUNNER_CAPACITY: "${GITEA_RUNNER_CAPACITY:-1}"
       GITEA_INSTANCE_URL: "${GITEA_INSTANCE_URL:?Set GITEA_INSTANCE_URL to the reachable Gitea URL}"
       GITEA_RUNNER_REGISTRATION_TOKEN: "${GITEA_RUNNER_REGISTRATION_TOKEN:?Enter the registration token from Gitea Actions}"
       GITEA_RUNNER_NAME: "${RUNNER_NAME:-server1-runner}"
