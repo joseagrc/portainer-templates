@@ -35,10 +35,56 @@ services:
     security_opt:
       - no-new-privileges:true
 
+  # Adapt the template from the exact same image, not from a host checkout.
+  ingress-config:
+    image: ${WEBLATE_IMAGE}:${WEBLATE_TAG}
+    restart: "no"
+    network_mode: none
+    read_only: true
+    user: "0:0"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      LISTEN_IP: ${WEBLATE_INGRESS_IP:?Set the dedicated Weblate IPv4 address}
+      PROXY_IP: ${WEBLATE_TRAEFIK_IP:?Set the dedicated Traefik IPv4 address}
+      SITE_DOMAIN: ${WEBLATE_SITE_DOMAIN:?Set the public DNS hostname}
+    volumes:
+      - ingress-config:/output
+    entrypoint: ["/app/venv/bin/python", "-B", "-c"]
+    command:
+      - |
+        import ipaddress, os, re
+        from pathlib import Path
+        ip, peer = (ipaddress.IPv4Address(os.environ[k]) for k in ("LISTEN_IP", "PROXY_IP"))
+        if ip == peer or any(a.is_loopback or a.is_unspecified or a.is_multicast or a.is_reserved for a in (ip, peer)):
+            raise SystemExit("Use distinct unicast IPv4 addresses on the dedicated bridge")
+        domain = os.environ["SITE_DOMAIN"]
+        if len(domain) > 253 or not all(re.fullmatch(r"[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?", label) for label in domain.split(".")):
+            raise SystemExit("Use a DNS hostname without scheme, port, or path")
+        src = Path("/etc/nginx/default.tpl").read_text()
+        v4, v6 = "listen 8080 default_server;", "listen [::]:8080 default_server;"
+        expected = sorted([v4, v6] * 2 + ["listen 4443 ssl;", "listen [::]:4443 ssl;"])
+        listeners = sorted(line.strip() for line in src.splitlines() if line.lstrip().startswith("listen "))
+        if listeners != expected or src.count("server {") != 2:
+            raise SystemExit("Unrecognized image listener template; inspect it before upgrading")
+        src = src.replace(v4, f"listen {ip}:8080 default_server;\n    listen 127.0.0.1:8080 default_server;")
+        src = src.replace(v6, "listen [::1]:8080 default_server;")
+        # Match the original TCP peer, not the client IP advertised by a proxy.
+        allowed = str(peer).replace(".", "[.]")
+        guard = f'if ($$realip_remote_addr !~ "^(127[.]0[.]0[.]1|::1|{allowed})$$") {{ return 444; }}'
+        src = src.replace("server {", "server {\n    " + guard)
+        dst = Path("/output/default.tpl")
+        tmp = dst.with_suffix(".new")
+        tmp.write_text(src)
+        tmp.chmod(0o644)
+        tmp.replace(dst)
+
   weblate:
     image: ${WEBLATE_IMAGE}:${WEBLATE_TAG}
     restart: unless-stopped
     depends_on:
+      ingress-config:
+        condition: service_completed_successfully
       database:
         condition: service_healthy
       cache:
@@ -57,7 +103,7 @@ services:
       WEBLATE_LOGLEVEL: ${WEBLATE_LOGLEVEL}
       WEBLATE_SITE_TITLE: ${WEBLATE_SITE_TITLE}
       WEBLATE_SITE_DOMAIN: ${WEBLATE_SITE_DOMAIN}
-      WEBLATE_ALLOWED_HOSTS: ${WEBLATE_ALLOWED_HOSTS}
+      WEBLATE_ALLOWED_HOSTS: ${WEBLATE_SITE_DOMAIN}
       WEBLATE_ADMIN_NAME: ${WEBLATE_ADMIN_NAME}
       WEBLATE_ADMIN_EMAIL: ${WEBLATE_ADMIN_EMAIL}
       WEBLATE_ADMIN_PASSWORD: ${WEBLATE_ADMIN_PASSWORD}
@@ -68,14 +114,24 @@ services:
       WEBLATE_TIME_ZONE: ${WEBLATE_TIME_ZONE}
       WEBLATE_OFFLOAD_INDEXING: ${WEBLATE_OFFLOAD_INDEXING}
       WEBLATE_WORKERS: ${WEBLATE_WORKERS}
-      WEBLATE_ENABLE_HTTPS: "0"
+      WEBLATE_ENABLE_HTTPS: "1"
+      WEBLATE_SECURE_PROXY_SSL_HEADER: HTTP_X_FORWARDED_PROTO,https
       WEBLATE_IP_PROXY_HEADER: HTTP_X_FORWARDED_FOR
+      WEBLATE_TRUSTED_PROXY_ADDRESSES: ${WEBLATE_TRAEFIK_IP}
       CLIENT_MAX_BODY_SIZE: ${CLIENT_MAX_BODY_SIZE}
     volumes:
       - weblate-data:/app/data
+      - type: volume
+        source: ingress-config
+        target: /etc/nginx/default.tpl
+        read_only: true
+        volume:
+          nocopy: true
+          subpath: default.tpl
     networks:
-      - backend
-      - proxy
+      backend: {}
+      ingress:
+        ipv4_address: ${WEBLATE_INGRESS_IP}
     healthcheck:
       test: ["CMD-SHELL", "curl --silent --fail --max-time 10 http://localhost:8080/healthz/ >/dev/null"]
       interval: 30s
@@ -89,11 +145,12 @@ services:
       - "traefik.http.routers.${COMPOSE_PROJECT_NAME:-weblate}.tls=true"
       - "traefik.http.routers.${COMPOSE_PROJECT_NAME:-weblate}.tls.certresolver=${TRAEFIK_CERT_RESOLVER:-letsencrypt}"
       - "traefik.http.services.${COMPOSE_PROJECT_NAME:-weblate}.loadbalancer.server.port=8080"
-      - "traefik.docker.network=${NETWORK}"
+      - "traefik.docker.network=${WEBLATE_INGRESS_NETWORK:?Set the exclusive external network}"
     security_opt:
       - no-new-privileges:true
 
 volumes:
+  ingress-config: {}
   weblate-data:
     name: ${WEBLATE_DATA_VOLUME}
   postgres-data:
@@ -105,6 +162,6 @@ networks:
   backend:
     name: ${COMPOSE_PROJECT_NAME}-backend
     internal: true
-  proxy:
+  ingress:
     external: true
-    name: ${NETWORK}
+    name: ${WEBLATE_INGRESS_NETWORK}
