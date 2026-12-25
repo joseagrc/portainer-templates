@@ -1,0 +1,11 @@
+# Add to the existing Traefik Compose project; never deploy as a standalone stack.
+services:
+  traefik:
+    networks:
+      weblate-ingress:
+        ipv4_address: ${WEBLATE_TRAEFIK_IP:-172.30.240.2}
+        gw_priority: -1
+networks:
+  weblate-ingress:
+    external: true
+    name: ${WEBLATE_INGRESS_NETWORK:-weblate-ingress}

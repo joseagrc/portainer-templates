@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -55,14 +57,50 @@ def line_number(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
 
 
+def validate_weblate_ingress(path: Path) -> list[str]:
+    """Check the resolved service/network relationship, not a label substring."""
+    rel = path.relative_to(ROOT).as_posix()
+    templates = json.loads(TEMPLATES_JSON.read_text(encoding="utf-8"))["templates"]
+    entries = [t for t in templates if (t.get("repository") or {}).get("stackfile") == rel]
+    if len(entries) != 1:
+        return [f"{rel}: expected one Weblate catalog entry."]
+    values = {e["name"]: str(e.get("default", "validation-only")) for e in entries[0]["env"]}
+    default = next((e.get("default") for e in entries[0]["env"] if e["name"] == "WEBLATE_INGRESS_NETWORK"), None)
+    if not default or default.strip().lower() == "proxy":
+        return [f"{rel}: Weblate requires a dedicated ingress network, not the shared proxy."]
+    # A non-default value catches hard-coded labels and mismatched interpolation.
+    name = "weblate-validation-ingress"
+    values["WEBLATE_INGRESS_NETWORK"] = name
+    try:
+        result = subprocess.run(
+            ["docker", "compose", "-p", "weblate-validation", "-f", str(path), "config", "--format", "json"],
+            env={**os.environ, **values}, capture_output=True, text=True, check=True, timeout=30,
+        )
+        spec = json.loads(result.stdout)
+        app = spec["services"]["weblate"]
+        ingress = spec["networks"]["ingress"]
+        if (app["labels"].get("traefik.docker.network") == name
+                and set(app["networks"]) == {"backend", "ingress"}
+                and ingress.get("name") == name and ingress.get("external") is True
+                and all("ingress" not in svc.get("networks", {}) for key, svc in spec["services"].items() if key != "weblate")):
+            return []
+    except (KeyError, ValueError, OSError, subprocess.SubprocessError):
+        pass
+    return [f"{rel}: Weblate must use its dedicated external WEBLATE_INGRESS_NETWORK for both attachment and Traefik routing."]
+
+
 def validate_file(path: Path) -> list[str]:
     rel = path.relative_to(ROOT)
     template_name = path.parent.name
     text = path.read_text(encoding="utf-8")
     errors: list[str] = []
 
+    is_weblate = rel.as_posix() == "stacks/weblate/docker-compose.yml"
+    if is_weblate:
+        errors.extend(validate_weblate_ingress(path))
+
     if "traefik.enable" in text:
-        if not re.search(r"traefik\.docker\.network[:=]\s*\$\{(?:PROXY_)?NETWORK", text):
+        if not is_weblate and not re.search(r"traefik\.docker\.network[:=]\s*\$\{(?:PROXY_)?NETWORK", text):
             errors.append(f"{rel}: Traefik-enabled template should set traefik.docker.network from NETWORK.")
 
         for match in TRAEFIK_OBJECT_RE.finditer(text):

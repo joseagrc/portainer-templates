@@ -7706,8 +7706,8 @@
       "id": 26,
       "type": 3,
       "title": "Weblate",
-      "description": "Weblate is a Web based localization tool with tight version control integration",
-      "note": "Deploys Weblate with pinned numeric image versions, PostgreSQL Alpine, Redis Alpine, persistent volumes and Traefik HTTPS.",
+      "description": "Translation management with PostgreSQL, Redis, and HTTPS behind Traefik.",
+      "note": "Prerequisite: create a dedicated external Docker bridge and attach Traefik with a reserved address before deploying. Only Traefik and Weblate belong on this bridge. PostgreSQL and Redis stay private. See the Weblate stack README for setup and upgrades.",
       "categories": [
         "Computer-assisted translation"
       ],
@@ -7785,7 +7785,8 @@
         {
           "default": "translate.tryton.org.do",
           "label": "Weblate site domain",
-          "name": "WEBLATE_SITE_DOMAIN"
+          "name": "WEBLATE_SITE_DOMAIN",
+          "description": "Public hostname only, for example translate.example.com. Used for routing and allowed hosts; do not enter https://, a port, or a path."
         },
         {
           "default": "Administrador",
@@ -7810,11 +7811,6 @@
           "default": "admin@tryton.org.do",
           "label": "Weblate default from email",
           "name": "WEBLATE_DEFAULT_FROM_EMAIL"
-        },
-        {
-          "default": "translate.tryton.org.do",
-          "label": "Weblate allowed hosts",
-          "name": "WEBLATE_ALLOWED_HOSTS"
         },
         {
           "default": "0",
@@ -7861,14 +7857,27 @@
           "name": "CLIENT_MAX_BODY_SIZE"
         },
         {
-          "default": "proxy",
-          "label": "Network name",
-          "name": "NETWORK"
-        },
-        {
           "name": "TRAEFIK_CERT_RESOLVER",
           "label": "Traefik certificate resolver",
           "default": "letsencrypt"
+        },
+        {
+          "name": "WEBLATE_INGRESS_NETWORK",
+          "label": "Dedicated Traefik network",
+          "default": "weblate-ingress",
+          "description": "Existing external bridge shared only by Traefik and this Weblate instance. Do not use the general proxy network."
+        },
+        {
+          "name": "WEBLATE_TRAEFIK_IP",
+          "label": "Traefik ingress IPv4",
+          "default": "172.30.240.2",
+          "description": "Address reserved for Traefik on the dedicated bridge. Must match the Traefik stack."
+        },
+        {
+          "name": "WEBLATE_INGRESS_IP",
+          "label": "Weblate ingress IPv4",
+          "default": "172.30.240.3",
+          "description": "Distinct address reserved for Weblate on the same bridge, outside its automatic allocation pool."
         }
       ]
     },
