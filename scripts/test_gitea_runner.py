@@ -25,8 +25,8 @@ class RunnerTemplate(unittest.TestCase):
         service = json.loads(render().stdout)["services"]["runner"]
         self.assertEqual(service, json.loads(render(**defaults).stdout)["services"]["runner"])
         self.assertEqual(service["image"], "docker.io/gitea/runner:6.2.1")
-        self.assertIsNone(service.get("entrypoint"))
-        self.assertIsNone(service.get("command"))
+        self.assertEqual(service["entrypoint"][:2], ["/sbin/tini", "--"])
+        self.assertTrue(service["command"][0].rstrip().endswith("exec run.sh"))
         self.assertFalse(any(service.get(key) for key in ("privileged", "ports", "dns")))
         mounts = {v["target"]: v for v in service["volumes"]}
         self.assertEqual(mounts["/data"]["source"], "data")
@@ -35,6 +35,26 @@ class RunnerTemplate(unittest.TestCase):
         self.assertEqual(set(mounts), {"/data", "/var/run/docker.sock"})
         self.assertEqual(env["GITEA_RUNNER_REGISTRATION_TOKEN"], "test-only-token")
         self.assertNotIn("GITEA_RUNNER_REGISTRATION_TOKEN_FILE", env)
+
+    def test_runtime_config_tmpfs_is_private(self):
+        result = render()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        runner = json.loads(result.stdout)["services"]["runner"]
+        target = "/run/gitea-runner"
+        options = [mount.partition(":")[2] for mount in runner.get("tmpfs", [])
+                   if mount.partition(":")[0] == target]
+        self.assertEqual(len(options), 1, f"Expected exactly one tmpfs at {target}")
+        modes = [opt for opt in options[0].split(",") if opt.startswith("mode=")]
+        self.assertIn(modes, (["mode=0700"], ["mode=700"]), f"Expected mode 0700 at {target}")
+
+    def test_parallel_jobs(self):
+        fields = [item for item in ENTRY["env"] if item["name"] == "GITEA_RUNNER_CAPACITY"]
+        self.assertEqual([item.get("default") for item in fields], ["1"])
+        for overrides, expected in (({}, "1"), ({"GITEA_RUNNER_CAPACITY": ""}, "1"),
+                                    ({"GITEA_RUNNER_CAPACITY": "4"}, "4")):
+            with self.subTest(overrides=overrides):
+                env = json.loads(render(**overrides).stdout)["services"]["runner"]["environment"]
+                self.assertEqual(env["GITEA_RUNNER_CAPACITY"], expected)
 
     def test_catalog_token_field(self):
         fields = [item for item in ENTRY["env"] if "TOKEN" in item["name"]]

@@ -5938,9 +5938,15 @@
           "default": "ubuntu-latest:docker://docker.gitea.com/runner-images:ubuntu-latest,ubuntu-24.04:docker://docker.gitea.com/runner-images:ubuntu-24.04,ubuntu-22.04:docker://docker.gitea.com/runner-images:ubuntu-22.04"
         },
         {
+          "name": "GITEA_RUNNER_CAPACITY",
+          "label": "Parallel jobs",
+          "description": "Maximum simultaneous jobs on this runner. Enter a positive whole number; 02 is treated as 2. This overrides runner.capacity in an optional config file.",
+          "default": "1"
+        },
+        {
           "name": "GITEA_RUNNER_CONFIG",
           "label": "Runner config file",
-          "description": "Optional container path to a prepared runner config. Example: /data/custom.yaml. Leave blank for upstream defaults."
+          "description": "Optional container path to a prepared runner config. Example: /data/custom.yaml. Leave blank to use upstream defaults for settings other than Parallel jobs."
         }
       ]
     },
